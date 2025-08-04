@@ -1,0 +1,1647 @@
+ic Oracle V3 quick-start repository and install the dependencies:
+
+Copy
+```
+git clone https://github.com/UMAprotocol/dev-quickstart-oov3.git
+cd dev-quickstart-oov3
+forge install
+```
+
+### Contract implementation
+The contract discussed in this tutorial can be found at dev-quickstart-oov3/src/DataAsserter.sol (here) within the repo.
+
+#### Contract creation and initialization
+To initialize the state variables of the contract, the constructor takes two parameters:
+
+1. _defaultCurrency parameter in the constructor identifies the token used for bonds of data assertions. This token should be approved as whitelisted UMA collateral. Please check Approved Collateral Types for production networks or call getWhitelist() on the Address Whitelist contract for any of the test networks. Note that the deployed Optimistic Oracle V3 instance already has its defaultCurrency added to the whitelist, so it can also be used by the Data Asserter contract. Alternatively, you can approve a new token address with addToWhitelist method in the Address Whitelist contract if working in a sandboxed UMA environment.
+2. _optimisticOracleV3 is used to locate the address of UMA Optimistic Oracle V3. Address of OptimisticOracleV3 contact can be fetched from the relevant networks file, if you are on a live network, or you can provide your own contract instance if deploying UMA Oracle contracts in your own sandboxed testing environment.
+
+Copy
+```
+constructor(address _defaultCurrency, address _optimisticOracleV3) {
+        defaultCurrency = IERC20(_defaultCurrency);
+        oo = OptimisticOracleV3Interface(_optimisticOracleV3);
+        defaultIdentifier = oo.defaultIdentifier();
+    }
+```
+
+#### Asserting data
+assertDataFor method allows any data provider to assert some value of data for the associated dataId. The caller sets the asserter as the address that will receive bonds at resolution of the data assertion (this could be their address as well).
+
+Copy
+```
+function assertDataFor(
+        bytes32 dataId,
+        bytes32 data,
+        address asserter
+    ) public returns (bytes32 assertionId) { ... }
+```
+
+Internally, this function pulls the associated assertion bond (global for all assertions within the DataAssertion contract) from the caller, makes an assertion call to the Optimistic Oracle V3 and stores the assertion within the contracts internal assertionsData mapping. Lastly, an event is emitted.
+
+For the context of this example we will be considering the dataId simply as the URL that would be called to fetch the weather data from wttr.in and the data value as the result from this call. Both are bytes32 encoded.
+
+The call to the Optimistic Oracle V3 looks as follows:
+
+Copy
+```
+assertionId = oo.assertTruth(
+            abi.encodePacked(
+                "Data asserted: 0x", // in the example data is type bytes32 so we add the hex prefix 0x.
+                ClaimData.toUtf8Bytes(data),
+                " for dataId: 0x",
+                ClaimData.toUtf8Bytes(dataId),
+                " and asserter: 0x",
+                ClaimData.toUtf8BytesAddress(asserter),
+                " at timestamp: ",
+                ClaimData.toUtf8BytesUint(block.timestamp),
+                " in the DataAsserter contract at 0x",
+                ClaimData.toUtf8BytesAddress(address(this)),
+                " is valid."
+            ),
+            asserter,
+            address(this), // Callback recipient
+            address(0), // No sovereign security.
+            assertionLiveness,
+            defaultCurrency,
+            bond,
+            defaultIdentifier,
+            bytes32(0) // No domain.
+        );
+```
+
+Lets break this down step by step:
+
+• First, the value for the claim filed is constructed to be a human readable string as the concatenation of a number of different data points. This is meant to be parsable by the validation network and enable both Humans and software verifiers alike to assess the correctness of the claim. Note that within the Optimistic Oracle V3 the claim field (this prop in this function call) is not stored on-chain; it is simply emitted and is used by off-chain actors to verify the correctness of the claim.
+• Next, the asserter field is passed in from this function call. This is who will receive the bonds back at resolution of the assertion, assuming the asserter was correct.
+• Next, we have the callback recipient set to address(this). The OOV3 has the concept of callbacks wherein at the settlement of an assertion the asserter can choose to optionally call out from the OO into another contract. In this context, we want the OOV3 to call back into the Data Asserter contract when the assertion is settled (this will become clearer in the following section).
+• We have no Sovereign security enabled here (this is an advanced topic and does not need to be covered here).
+• Default liveness, bond and identifier are set.
+• No domain is set (this is an external concept that helps 3rd parties identify assertions).
+
+#### Resolving and subsequently fetching data assertions
+Once data has been asserted, the act of verifying it is passed over to the Optimistic Oracle V3 and the associated network of data verifiers. Due to the presence of a bond (reward for catching invalid assertions), we can be confident that in real world someone would verify this assertion (if the bond is high enough, and the liveness is long enough we have high guarantees of this).
+
+If the assertion passes the assertionLiveness without dispute then it can be settled. The data assertion contract showcases the OOV3's concept of assertionResolvedCallback which enables the OOV3 to settle downstream contracts that are dependent on the resolution of an assertion. Once an assertion is settleable (it has: a) passed liveness and b) not been disputed) anyone can call settleAssertion on the OOV3. This function acts to settle the assertion within the OO and call into the callback recipient, set during the assertDataFor function call.
+
+Looking within the Data Asserter contract, we can see what happens when the assertionResolvedCallback is hit from the OOV3 on settlement:
+
+Copy
+```
+// OptimisticOracleV3 resolve callback.
+    function assertionResolvedCallback(bytes32 assertionId, bool assertedTruthfully) public {
+        require(msg.sender == address(oo));
+        // If the assertion was true, then the data assertion is resolved.
+        if (assertedTruthfully) {
+            assertionsData[assertionId].resolved = true;
+            DataAssertion memory dataAssertion = assertionsData[assertionId];
+            emit DataAssertionResolved(dataAssertion.dataId, dataAssertion.data, dataAssertion.asserter, assertionId);
+            // Else delete the data assertion if it was false to save gas.
+        } else delete assertionsData[assertionId];
+    }
+```
+
+This function effectively:
+
+• enforce the inbound caller is the OOV3. Else, revert
+• If the assertion was resolved as truthful (it would not be if it was disputed and the dispute proved to be correct) then:set the data assertion status to true,remove the data from the temporary dataAssertion structure
+• if it was resolved as not truthful (deleted) then simply delete it from the temp structure assertionsData
+
+Once settled, we can now call the getData function with the assertionId.This will return the data value and the accompanying resolution status (was it resolved truthfully, or not).
+
+#### Disputing data assertions
+If we want to dispute an asserted data point one must simply call the disputeAssertion(bytes32 assertionId, address disputer) method on the OOV3. In here, you provide the associated assertionId (the same field that was returned when calling assertDataand the disputer address (the address that will receive the bonds back at the resolution of the dispute).
+
+### Tests and deployment
+All the unit tests covering the functionality described above are available here. To execute all of them, run:
+
+Copy
+```
+forge test --match-path *DataAsserter*
+```
+
+#### Deployment
+Before deploying and interacting with the contracts export the required environment variables. Note that there are a number of ways to interact with these contracts. The simplest setup is to fork Goerli testnet into a local development environment, using Anvil, and run the steps against the fork. To create an Anvil fork run the following:
+
+Copy
+```
+anvil --fork-url https://goerli.infura.io/v3/xxx
+```
+
+Replacing xxx with your infura key. This will create a local fork of the Goerli testnet, running on 127.0.0.1:8545. It will also expose a test mnemonic that you can use which has pre-loaded Eth within the fork.
+
+(Note: to set environment variables, as those listed below, use the export syntax in your shell. for example export ETH_RPC_URL=XXX
+
+• ETHERSCAN_API_KEY: your secret API key used for contract verification on Etherscan if deploying on a public network (not required if you want to do this against a local testnet).
+• ETH_RPC_URL: your RPC node used to interact with the selected network. For this tutorial it will be easiest to do this against the Goerli fork by setting ETH_RPC_URL=http://127.0.0.1:8545
+• MNEMONIC: your passphrase used to derive private keys of deployer (index 0) and any other addresses interacting with the contracts. The simplest setup with this is to re-use the Anvil default unlocked accounts, if you are using the local testnet environment, you can have:Copyexport MNEMONIC="test test test test test test test test test test test junk"
+• FINDER_ADDRESS: address of the Finder contract used to locate other UMA ecosystem contracts (in order to resolve disputes you would need to use the one from a sandboxed environment). For Goerli, you can use:Copyexport FINDER_ADDRESS=0xE60dBa66B85E10E7Fd18a67a6859E241A243950e
+
+Use cast command from Foundry to locate the address of Optimistic Oracle V3 and its default bonding token:
+
+Copy
+```
+export OOV3_ADDRESS=$(cast call $FINDER_ADDRESS "getImplementationAddress(bytes32)(address)" \
+	$(cast --format-bytes32-string "OptimisticOracleV3"))
+export DEFAULT_CURRENCY_ADDRESS=$(cast call $OOV3_ADDRESS "defaultCurrency()(address)")
+```
+
+You should be able to see both of these values set in your env with echo $OOV3_ADDRESS and echo $DEFAULT_CURRENCY_ADDRESS
+
+To deploy the Data Asserter contract, run forge create command.
+
+(Note if you hit an error like Error accessing local wallet. Did you set a private key, mnemonic or keystore? then you might be hitting a foundry related issue that should be resolved by updating your foundry installation with foundryup.
+
+Copy
+```
+export DATA_ASSERTER=$(forge create --json src/DataAsserter.sol:DataAsserter \
+	--mnemonic "$MNEMONIC" \
+	--constructor-args $DEFAULT_CURRENCY_ADDRESS $OOV3_ADDRESS \
+	| jq -r .deployedTo)
+```
+
+Finally, we can verify the deployed (if deployed to a public network) contract with forge verify-contract:
+
+Copy
+```
+forge verify-contract \
+	--chain-id $(cast chain-id) \
+	--constructor-args $(cast abi-encode "constructor(address,address)" \
+	$DEFAULT_CURRENCY_ADDRESS $OOV3_ADDRESS) $DATA_ASSERTER DataAsserter
+```
+
+### Interacting with deployed contract
+The following section provides instructions on how to interact with the deployed contract from the foundry cast tool, though one can also use it for guidance for interacting through another interface (e.g. Remix or Etherscan).
+
+#### Initial setup
+Export derivation index for the asserting user that will be needed when signing transactions:
+
+Copy
+```
+export ASSERTER_ID=1
+```
+
+Make sure the user address above have sufficient funding for the gas to execute the transactions.
+
+Next, set up the bytes32 encoding for the dataId and data, as discussed in the Asserting Data section. The dataId field will be the simplest command that can be re-produced by independent verifiers. We use bc (arbitrary-precision arithmetic language and calculator) that should be available on most operating systems:
+
+Copy
+```
+export DATA_ID=$(cast --format-bytes32-string "echo '69+420' | bc")
+echo "DATA_ID=$(echo $DATA_ID)"
+```
+
+The data field will be the asserted output of the above bc command:
+
+Copy
+```
+export DATA=$(cast --format-bytes32-string $(echo '69+420' | bc))
+echo "DATA=$(echo $DATA)"
+```
+
+Note that at any point you can look at your env by running printenv within your console to see the things we've set up to this point.
+
+#### Asserting the data point
+Next, we will call the Data Asserter contract and assert the data point and data ID that we set within our environment. Note that on the Goerli testnet the default bond for the default currency is set to 0. This is done to somewhat simplify the interactions: you don't need to mint yourself any USDC and you don't need to approve the Data Asserter to pull it from your account. Clearly, this is different to how this would be structured in reality but for demonstration purposes it keeps thing easier.
+
+Copy
+```
+export ASSERTION_TX=$(cast send --json \
+	--mnemonic "$MNEMONIC" --mnemonic-index $ASSERTER_ID \
+	$DATA_ASSERTER \
+	"assertDataFor(bytes32,bytes32,address)" $DATA_ID $DATA $DATA_ASSERTER \
+	| jq -r .transactionHash)
+```
+
+What we are doing here is calling the assertDataFor(bytes32,bytes32,address)with the props DATA_ID, DATA and DATA_ASSERTER, that we set earlier. We are taking the output of the transaction and storing the transactionHash within the ASSERTION_TX variable.
+
+We can fetch the associated assertionId from the DataAssertionResolved event that should be the last event in the assertion transaction. The emitted event has the structure:
+
+Copy
+```
+event DataAssertionResolved(
+        bytes32 indexed dataId,
+        bytes32 data,
+        address indexed asserter,
+        bytes32 indexed assertionId
+    );
+```
+
+We can fetch indexed props from cast by using the receipt function in conjunction with jq. To fetch the 3rd indexed prop (assertionId) from the last event, we would run:
+
+Copy
+```
+export ASSERTION_ID=$(cast receipt --json $ASSERTION_TX | jq -r .logs[-1].topics[3])
+```
+
+Next, we can view the data asserted object using the --abi-decode call. This will return the props in the assertionData mapping, relating to this structure:
+
+Copy
+```
+struct DataAssertion {
+        bytes32 dataId; // The dataId that was asserted.
+        bytes32 data; // This could be an arbitrary data type.
+        address asserter; // The address that made the assertion.
+        bool resolved; // Whether the assertion has been resolved.
+    }
+```
+
+Copy
+```
+cast --abi-decode "assertionsData(bytes32)(bytes32,bytes32,address,bool)" \
+	$(cast call $DATA_ASSERTER "assertionsData(bytes32)" $ASSERTION_ID)
+```
+
+The last prop in the output (resolved) should be false at this moment.
+
+#### Settling the assertion
+Now, let's move forward 2 hours to go pass the challenge window of the assertion:
+
+Copy
+```
+cast rpc evm_increaseTime 7200
+cast rpc evm_mine
+```
+
+Now, we can submit the settlement transaction to the OOV3 as we've passed liveness:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $OOV3_ADDRESS "settleAssertion(bytes32)" $ASSERTION_ID
+```
+
+If we call the assertionData mapping again, we'll see that the assertion has settled. The last prop in the output (resolved) should be true:
+
+Copy
+```
+cast --abi-decode "assertionsData(bytes32)(bytes32,bytes32,address,bool)" \
+	$(cast call $DATA_ASSERTER "assertionsData(bytes32)" $ASSERTION_ID)
+```
+
+We can now call the getData method directly and store output in IS_RESOLVED and RESOLVED_DATA variables:
+
+Copy
+```
+read -r IS_RESOLVED RESOLVED_DATA \
+	< <(cast --abi-decode "getData(bytes32)(bool,bytes32)" \
+	$(cast call $DATA_ASSERTER "getData(bytes32)" $ASSERTION_ID) \
+	| awk '{s=(NR==1?s:s " ")$0}END{print s}')
+```
+
+IS_RESOLVED should now be true:
+
+Copy
+```
+echo $IS_RESOLVED
+```
+
+The decoded value of RESOLVED_DATA should be 489 as originally asserted:
+
+Copy
+```
+cast --parse-bytes32-string $RESOLVED_DATA
+```
+
+### Conclusion
+This tutorial has shown you how to use the Data Asserter sample tutorial, along with the Optimistic Oracle V3. This is meant to act as a starting point for further contracts to be built on. Next steps should be looking at the other OOV3 tutorials or trying to build your own integration! If you have questions please message us on Discord or create a Github issue and we'll happily help you with your integration.
+
+/$[PreviousQuick start](/developers/optimistic-oracle-v3/quick-start)[NextEscalation Managers](/developers/optimistic-oracle-v3/escalation-managers)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Escalation Managers
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle-v3/escalation-managers
+Extraction Method: playwright
+Components: code_block(4)
+
+1. Developers
+2. Optimistic Oracle v3
+
+# Escalation Managers
+Using the full policy escalation manager as an example for modular functionality you could implement with custom escalation managers
+
+$
+### Table of Contents
+
+1. Introduction
+2. Use Cases
+3. Events
+4. Functions
+5. Getting Started
+
+### Introduction
+The Full Policy Escalation Manager is an example implementation of Escalation Manager that allows for a high level of control over the arbitration process in the Optimistic Oracle V3. It can be used to set various policy parameters such as who is able to assert truths, who is able to file disputes, and whether disputes should be arbitrated via the escalation manager or the  UMA Data Verification Mechanism (DVM). By using the Escalation Managers, such as the  Full Policy Escalation Manager, users can better tailor the arbitration process to suit their specific needs and security requirements.
+
+An Escalation Manager is a smart contract that is used in the Optimistic Oracle V3 to handle the escalation policy for assertions and can also be used to arbitrate disputes. When one party makes an assertion, it might be challenged by another, known as the disputer. In the event of a dispute, the Escalation Manager is used to decide how the dispute should be handled and how the Optimistic Oracle V3 should respond to it.
+
+The Full Policy Escalation Manager is an Escalation Manager implementation that allows the contract owner to set all policy parameters and store arbitration resolutions for the Escalation Manager.
+
+Some of the key functionality that the Full Policy Escalation Manager allows are:
+
+• Enabling a whitelist of asserting callers, asserters and disputers. This allows the owner to limit who can assert truths, and who can dispute assertions.
+• Determining whether disputes should be arbitrated by the Escalation Manager or by the Data Verification Mechanism (DVM).
+• Determining whether the resolution of a potential dispute arbitrated by the Oracle should be disregarded (i.e a disputed assertion defaults to false outcome).
+• Storing and managing the arbitration resolutions for a given identifier, time and ancillary data.
+
+This smart contract is ideal for use cases where a high degree of control over the behaviour of the Escalation Manager is needed, and where the owner wants to have a say in how disputes are handled and acts as a good starting point for projects that want to build their own escalation managers that implement custom logic.
+
+### Use Cases
+The FullPolicyEscalationManager can be used in a variety of ways depending on the specific needs of the project. Below are a few examples of possible use cases and how to configure the escalation manager for each:
+
+• Blocking assertions by untrusted parties: In this case, the project may want to prevent assertions from being made by certain parties that are not trusted. To accomplish this, the blockByAssertingCaller and/or blockByAsserter parameters can be set to true and the corresponding whitelists can be populated with trusted parties using the setAssertingCallerWhitelist and setAsserterWhitelist functions.
+• Validation of disputers: In some cases, the project may want to prevent disputes from being filed by untrusted parties. To accomplish this, the validateDisputers parameter can be set to true and the whitelistedDisputeCallers whitelist can be populated with trusted parties using the setDisputeCallerWhitelist function.
+• Allowing arbitration via the escalation manager: By default, disputes are arbitrated via the UMA DVM. However, in some cases, the project may want to use the escalation manager to arbitrate disputes instead. To accomplish this, the arbitrateViaEscalationManager parameter can be set to true.
+• Discarding the oracle resolution: In some cases, the project may want to disregard the oracle's resolution when arbitrating disputes. To accomplish this, the discardOracle parameter can be set to true.
+• Custom arbitration resolution: If the project wants to define a custom resolution for a given identifier, time, and ancillary data, it can be set using the setArbitrationResolution function.
+• Mixing different options: The FullPolicyEscalationManager can be customized to mix different options, such as allowing arbitration via the escalation manager, but also blocking assertions by untrusted parties, or validating disputers but also allowing custom arbitration resolution.
+
+It's important to note that the values of blockByAssertingCaller, blockByAsserter, validateDisputers, arbitrateViaEscalationManager, discardOracle are set to false by default.
+
+### Events
+
+• EscalationManagerConfigured: Emitted when the escalation manager is configured using the configureEscalationManager function. The event contains the following parameters:blockByAssertingCaller: A boolean indicating whether assertions are allowed only by whitelisted asserting callers.blockByAsserter: A boolean indicating whether assertions are allowed only by whitelisted asserters.validateDisputers: A boolean indicating whether the escalation managershould validate disputers via the whitelistedDisputeCallers mapping.arbitrateViaEscalationManager: A boolean indicating whether it is determined that the escalation manager should arbitrate disputes.discardOracle: A boolean indicating whether the escalation manager should disregard the Oracle’s resolution of disputes.
+• ArbitrationResolutionSet: Emitted when an arbitration resolution is set using the setArbitrationResolution function. The event contains the following parameters:identifier: The identifier of the assertion.time: The time of the assertion.ancillaryData: The ancillary data of the assertion.resolution: The resolution of the arbitration.
+• DisputeCallerWhitelistSet: Emitted when a dispute caller is added or removed from the whitelistedDisputeCallers mapping using the addDisputeCallerToWhitelist and removeDisputeCallerFromWhitelist functions. The event contains the following parameters:disputeCaller: The address of the dispute caller that was added or removed from the whitelist.whitelisted: A boolean indicating whether the dispute caller was added (true) or removed (false) from the whitelist.
+• AssertingCallerWhitelistSet: Emitted when an asserting caller is added or removed from the whitelistedAssertingCallers mapping using the addAssertingCallerToWhitelist and removeAssertingCallerFromWhitelist functions. The event contains the following parameters:assertingCaller: The address of the asserting caller that was added or removed from the whitelist.whitelisted: A boolean indicating whether the asserting caller was added (true) or removed (false) from the whitelist.
+• AsserterWhitelistSet: Emitted when an asserter is added or removed from the whitelistedAsserters mapping using the addAsserterToWhitelist and removeAsserterFromWhitelist functions. The event contains the following parameters:asserter: The address of the asserter to add.whitelisted: true represents adding and false represents removing the asserter from the whitelist.
+
+### Functions
+
+### getAssertionPolicy
+This function returns the Assertion Policy defined by the contract's parameters and functions.
+
+Parameters
+
+• assertionId: the ID of the assertion to get the policy for.
+
+Returns
+
+• AssertionPolicy memory: an object that contains the following properties:blockAssertion: a boolean indicating whether the assertion is blocked or not.arbitrateViaEscalationManager: a boolean indicating whether the arbitration should be done via the escalation manager if it is configured.discardOracle: a boolean indicating whether to ignore the Oracle (DVM or EM) resolution if it is configured.validateDisputers: a boolean indicating whether to validate disputers if it is configured.
+
+Notes
+
+If no configuration is done after deployment, this function returns an all false default policy.
+
+### getPrice
+The getPrice function allows developers to retrieve the resolved price for a given identifier and timestamp. It replicates the interface of the corresponding DVM function to allow the user to use his own dispute arbitration system when arbitrating via the escalation manager in a DVM-compatible manner. It is useful when you want to get the resolved price for a specific request.
+
+Parameters
+
+• identifier: A unique identifier that identifies the price requested.
+• time: A unix timestamp of the price request.
+• ancillaryData: Arbitrary data appended to a price request to give the voters more info from the caller.
+
+Returns
+
+• int256: representing the resolved price for the given identifier and timestamp.
+
+Notes
+
+If the price is not available, the method reverts. Also, the function requires that the arbitration resolution has been set before calling it.
+
+### isDisputeAllowed
+This function returns whether a given disputerCaller is authorized to dispute a given assertionId or not.
+
+Parameters
+
+• assertionId: The ID of the assertion to check the disputerCaller for.
+• disputeCaller: The address of the disputeCaller to check.
+
+Returns
+
+• bool: true if the disputerCaller is authorized to dispute the assertion, false otherwise.
+
+Notes
+
+• In order for this function to be used by the Optimistic Oracle V3, validateDisputers must be set to true.
+• The whitelistedDisputeCallers is a mapping that contains the addresses of the authorized disputers, which are set through the setDisputeCallerInWhitelist function.
+
+### configureEscalationManager
+This function is used to configure the escalation manager and define the assertion policy for each configuration's rules.
+
+#### Parameters
+
+• _blockByAssertingCaller: A boolean value that indicates if assertions are allowed only by whitelisted asserting callers.
+• _blockByAsserter: A boolean value that indicates if assertions are allowed only by whitelisted asserters.
+• _validateDisputers: A boolean value that indicates if the escalation manager should validate disputers via whitelistedDisputeCallers.
+• _arbitrateViaEscalationManager: A boolean value that indicates if the escalation manager should arbitrate instead of the DVM.
+• _discardOracle: A boolean value that indicates if the escalation manager should disregard the Oracle's (DVM or EM) resolution.
+
+Notes
+
+• This function can only be called by the contract's owner.
+• It is important to note that this function only activates the rules that will be executed, each rule must additionally be defined using the other functions.
+• The _blockByAsserter must be true if _blockByAssertingCaller is true.
+• When this function is called, an event EscalationManagerConfigured is emitted with the parameters of the function call.
+
+### setArbitrationResolution
+This function is used to set the arbitration resolution for a given identifier, time, and ancillary data. This function should be used by the contract owner whenever a dispute arises and it should be arbitrated by the Escalation Manager. The owner of the contract is responsible for determining how to resolve the dispute.
+
+#### Parameters
+
+• identifier: A unique identifier that represents the price requested. This is used to identify the price request in question.
+• time: A unix timestamp of the price request.
+• ancillaryData: Arbitrary data that is appended to a price request to give the voters more information from the caller.
+• arbitrationResolution: A boolean value that indicates if the assertion should be resolved as true (true) or false (false).
+
+#### Notes
+
+• This function is only callable by the owner of the contract.
+• This function requires that the arbitrationResolutions[requestId].valueSet is equal to false, otherwise the function will revert with the error message "Arbitration already resolved".
+• A ArbitrationResolutionSet event is emitted with the parameters identifier, time, ancillaryData, and arbitrationResolution when this function is called.
+• The getRequestId function is used to generate a requestId to uniquely identify the price request. The requestId is generated from the identifier, time, and ancillaryData parameters.
+
+### setDisputeCallerInWhitelist
+The setDisputeCallerInWhitelist function allows the owner of the FullPolicyEscalationManager contract to add or remove a given address (disputeCaller) to the whitelist of addresses that are able to file disputes.
+
+#### Parameters
+
+• disputeCaller: The address of the dispute caller to add or remove from the whitelist.
+• value: A boolean value that represents whether the disputeCaller is being added (true) or removed (false) from the whitelist.
+
+#### Notes
+This function is only used if the validateDisputers parameter is set to true. When a dispute caller is added or removed from the whitelist, the DisputeCallerWhitelistSet event is emitted with the disputeCaller and value as the arguments.
+
+### setWhitelistedAssertingCallers
+This function allows the owner of the contract to add or remove an address from the whitelist of asserting callers that are authorized to make assertions.
+
+#### Parameters
+
+• assertingCaller: The address of the asserting caller to add or remove from the whitelist.
+• value: A boolean value that represents whether the asserting caller is being added (true) or removed (false) from the whitelist.
+
+#### Notes
+
+• This function can only be called by the owner of the contract.
+• An event AssertingCallerWhitelistSet is emitted upon the successful execution of this function, which includes the assertingCaller and the value as the arguments.
+• The whitelist of asserting callers is used when the blockByAssertingCaller configuration is set to true. In this case, only addresses in the whitelist are allowed to make assertions.
+
+### setWhitelistedAsserters
+This function allows an owner to add or remove an address from the whitelist of authorized asserters.
+
+Parameters
+
+• asserter: The address of the asserter to add or remove from the whitelist.
+• value: A boolean value that determines whether the asserter is added or removed from the whitelist. true represents adding the asserter to the whitelist and false represents removing the asserter from the whitelist.
+
+Notes
+
+• This function can only be called by the contract owner.
+• This function must be used in conjunction with setWhitelistedAssertingCallers in order to have an effect. This means that if setWhitelistedAssertingCallers is set to true, the assertion will only be made by an address that is in both whitelists whitelistedAssertingCallers and whitelistedAsserters.
+• When an asserter is added or removed from the whitelist, an event AsserterWhitelistSet is emitted with the asserter and value as the arguments.
+
+### Getting started
+To get started with the Full Policy Escalation Manager, the first step is to deploy the contract on the EVM network. This can be done using hardhat and a library such as ethers.js. Here is an example of how to deploy the contract:
+
+Copy
+```
+const hre = require("hardhat");
+
+import { FullPolicyEscalationManagerEthers__factory } from "@uma/contracts-node";
+
+const { getContractFactory } = hre.ethers;
+
+const { getAddress } = require("@uma/contracts-node");
+
+async function main() {
+  console.log("Running FullPolicyEscalationManager Deployments🔥");
+
+  const networkId = Number(await hre.getChainId());
+
+  const optimisticOracleV3 = getAddress("OptimisticOracleV3", networkId);
+
+  const fullPolicyEscalationManagerFactory: FullPolicyEscalationManagerEthers__factory = await getContractFactory(
+    "FullPolicyEscalationManager"
+  );
+
+  const fullPolicyEscalationManager = await fullPolicyEscalationManagerFactory.deploy(optimisticOracleV3);
+
+  console.log("Deployed FullPolicyEscalationManager: ", fullPolicyEscalationManager.address);
+}
+
+main()
+  .then(() => process.exit(0))
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+```
+
+Once the contract is deployed, it can be configured to handle disputes in different ways, depending on the use case. The configureEscalationManager function can be used to set the rules for how disputes should be handled. Here are some examples of how to configure the contract for different use cases:
+
+Example 1:
+
+Copy
+```
+//Configure the contract to block assertions by asserting callers that are not whitelisted
+await fullPolicyEscalationManager.configureEscalationManager(true, false, false, false, false);
+
+//Whitelist an asserting caller and asserter
+await fullPolicyEscalationManager.setWhitelistedAssertingCallers("0x123456789abcdef0123456789abcdef0123456789", true);
+```
+
+Example 2:
+
+Copy
+```
+//Configure the contract to validate disputers and arbitrate via the escalation manager
+await fullPolicyEscalationManager.configureEscalationManager(false, false, true, true, false);
+
+//Whitelist a dispute caller
+await fullPolicyEscalationManager.setDisputeCallerInWhitelist("0x123456789abcdef0123456789abcdef0123456789", true);
+```
+
+Example 3:
+
+Copy
+```
+//Configure the contract to disregard the oracle's resolution
+await fullPolicyEscalationManager.configureEscalationManager(false, false, false, false, true);
+```
+
+The Full Policy Escalation Manager can be configured for a variety of use cases depending on the requirements. The examples above show how to deploy the contract, configure it for different use cases and whitelist asserting callers, asserters and disputers. Keep in mind that the contract can only be configured by the owner and that the parameters of configureEscalationManager function must be set according to the desired use case.
+
+/$[PreviousData Asserter](/developers/optimistic-oracle-v3/data-asserter)[NextSandboxed Oracle Environment](/developers/optimistic-oracle-v3/sandboxed-oracle-environment)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Sandboxed Oracle Environment
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle-v3/sandboxed-oracle-environment
+Extraction Method: playwright
+Components: code_block(16)
+
+1. Developers
+2. Optimistic Oracle v3
+
+# Sandboxed Oracle Environment
+Only required for testing the dispute flow
+
+$Whenever the assertion is disputed on a production network this triggers DVM request to be resolved by UMA voters. This might be impractical to fully simulate this in a testing environment, hence, developers can use mocked oracle contract to resolve requests as they had been returned by DVM.
+
+Interacting with Optimistic Oracle requires having whitelisted price identifier and bonding currency. In production networks these are approved by UMA token holders as part of governance voting. When testing, it might be easier for developers to use their own set of UMA ecosystem contracts where they have full control over such whitelisting process.
+
+Follow the written tutorial below or check out the video tutorial on Youtube.
+
+### Deploying sandboxed Oracle environment
+A set of sandboxed UMA ecosystem contracts can be deployed using forge script from Optimistic Oracle V3 developers quick-start repository.
+
+After cloning the repository make sure you have the latest Foundry version by running foundryup command (see more installation details on Foundry book). From the root of the repository install dependencies with:
+
+Copy
+```
+forge install
+```
+
+All script parameters are controlled through environment variables that should be exported before running the script:
+
+• ETH_RPC_URL: URL of the RPC node to use for broadcasting deployment transactions on the desired test network.
+• MNEMONIC: Mnemonic of the account to use for deployment (derived account with 0 index will be used by default).
+• ETHERSCAN_API_KEY: API key for Etherscan, used for verifying deployed contracts.
+• DEFAULT_IDENTIFIER: Default identifier used by Optimistic Oracle V3 when resolving disputes. If not provided, this defaults to ASSERT_TRUTH identifier. The script will also whitelist this identifier.
+• DEFAULT_LIVENESS: Default liveness in seconds used by Optimistic Oracle V3 when settling assertions. If not provided, this defaults to 7200 seconds.
+• DEFAULT_CURRENCY: Default currency used by Optimistic Oracle V3 when bonding assertions and disputes. The script will also whitelist this currency. If not provided, the script would also deploy a mintable ERC20 token and use it as the default currency based on following parameters:DEFAULT_CURRENCY_NAME: Name of the new token. If not provided, this defaults to Default Bond Token.DEFAULT_CURRENCY_SYMBOL: Symbol of the new token. If not provided, this defaults to DBT.DEFAULT_CURRENCY_DECIMALS: Number of decimals of the new token. If not provided, this defaults to 18.
+• MINIMUM_BOND: Minimum bond amount in Wei of default currency required by Optimistic Oracle V3 when accepting new assertions. If not provided, this defaults to 100e18 Wei.
+
+Once all required environment variables are setup, deploy and verify the set of sandboxed UMA ecosystem contracts with:
+
+Copy
+```
+forge script \
+--broadcast \
+--fork-url $ETH_RPC_URL \
+--mnemonics "$MNEMONIC" \
+--sender $(cast wallet address --mnemonic "$MNEMONIC") \
+--verify \
+script/OracleSandbox.s.sol
+```
+
+At the top of the script output the addresses of the deployed contracts should be logged:
+
+• Finder: Used to locate other UMA ecosystem contract addresses. Deployment script will have added new Store, AddressWhitelist, IdentifierWhitelist, MockOracleAncillary and OptimisticOracleV3 implementations.
+• Store: Stores final fees of bonding currencies. The script will have set the final fee of default currency to half of provided minimum bond amount since Optimistic Oracle V3 calculates minimum bond twice the value of this final fee.
+• AddressWhitelist: Stores approved currency addresses that can be used for bonding assertions and disputes. The script will have already whitelisted the default currency.
+• IdentifierWhitelist: Stores approved identifiers that can be used to resolve disputes at DVM. The script will have already whitelisted the default identifier.
+• MockOracleAncillary: Optimistic Oracle will use this contract to resolve disputes equivalent to DVM voting on mainnet. Once requested, anyone can push desired test price through this mock oracle contract.
+• TestnetERC20: Unless existing default currency was provided the script will have deployed this new token that is whitelisted as a bonding currency. Anyone can mint new tokens by calling its allocateTo(address ownerAddress, uint256 value) method.
+• OptimisticOracleV3: Optimistic Oracle that resolves assertions made by integrating contracts.
+
+### Resolving dispute requests
+Whenever the assertion is disputed, Optimistic Oracle V3 calls requestPrice method on the Oracle that triggers DVM vote on mainnet. In the sandboxed environment this would resolve to MockOracleAncillary contract instead.
+
+The disputed request is uniquely identified by its identifier, timestamp and ancillary data that should be referenced by the testing developer pushing resolved price to the mocked oracle. The MockOracleAncillary contract will emit PriceRequestAdded event with following parameters:
+
+• address indexed requester: Address of the calling contract (Optimistic Oracle V3 in the sandboxed setup).
+• bytes32 indexed identifier: Identifier referencing the rules on how the request should be resolved. By default Optimistic Oracle V3 uses ASSERT_TRUTH identifier unless the integrating contract provided other value.
+• uint256 time: Optimistic Oracle V3 will set this to timestamp when the original assertion was made.
+• bytes ancillaryData: Optimistic Oracle V3 will put the assertionId and address of the asserter referencing the disputed assertion.
+• bytes32 indexed requestId: This is hashed value of identifier, time and ancillary data provided by the MockOracleAncillary contract just as convenient method to resolve request by one parameter instead of three separate parameters.
+
+Note that production voting contract on mainnet emits this differently and above PriceRequestAdded is provided only as a convenience for developers when interacting with the MockOracleAncillary contract in their testing environment.
+
+MockOracleAncillary contract provides two alternative methods for testing developers to resolve request:
+
+• pushPrice(bytes32 identifier, uint256 time, bytes memory ancillaryData, int256 price) where request is referenced by its individual parameters.
+• pushPriceByRequestId(bytes32 requestId, int256 price) where request is referenced by the hashed value of its identifying parameters.
+
+While testing developer can pass any int256 price value, Optimistic Oracle V3 can only interpret value of 1e18 to represent truthful assertion. Any other value would settle assertion as being false. Also note that MockOracleAncillary contract will only accept the first pushed price to resolve a given request.
+
+### Example dispute flow
+As an illustration to the section above this example walks through resolving disputed assertion with cast tool from Foundry. This also requires jq being installed for parsing returned values.
+
+Just for the sake of simplicity set MINIMUM_BOND environment variable to 0 when running forge script command as discussed in the sandbox deployment section. This would allow to skip minting and approving assertion/dispute bonds. Take a note of deployed contracts log and export Optimistic Oracle V3 address to OOV3_ADDRESS and MockOracleAncillary address to MOCK_ORACLE_ADDRESS environment variables.
+
+Also to keep this simple perform all steps from the same address:
+
+Copy
+```
+export USER_ADDRESS=$(cast wallet address --mnemonic "$MNEMONIC")
+```
+
+Start with generating test assertion and grab the resulting assertionId emitted by Optimistic Oracle V3 (corresponds to topic index 1 in the AssertionMade event):
+
+Copy
+```
+export ASSERTION_TX=$(cast send --mnemonic "$MNEMONIC" --json $OOV3_ADDRESS "assertTruthWithDefaults(bytes,address)" $(cast --from-utf8 "test claim") $USER_ADDRESS | jq -r '.transactionHash')
+export ASSERTION_ID=$(cast receipt --json $ASSERTION_TX | jq -r --arg OOV3_LOWERCASE $(echo $OOV3_ADDRESS | tr [:upper:] [:lower:]) '.logs[] | select(.address==$OOV3_LOWERCASE).topics[1]')
+```
+
+Dispute the above assertion and grab the resulting requestId emitted by MockOracleAncillary (corresponds to topic index 3 in the PriceRequestAdded event):
+
+Copy
+```
+export DISPUTE_TX=$(cast send --mnemonic "$MNEMONIC" --json $OOV3_ADDRESS "disputeAssertion(bytes32,address)" $ASSERTION_ID $USER_ADDRESS | jq -r '.transactionHash')
+export REQUEST_ID=$(cast receipt --json $DISPUTE_TX | jq -r --arg MOCK_LOWERCASE $(echo $MOCK_ORACLE_ADDRESS | tr [:upper:] [:lower:]) '.logs[] | select(.address==$MOCK_LOWERCASE).topics[3]')
+```
+
+Now resolve the disputed assertion as truthful by pushing 1e18 as price to MockOracleAncillary contract:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $MOCK_ORACLE_ADDRESS "pushPriceByRequestId(bytes32,int256)" $REQUEST_ID $(cast --to-wei 1)
+```
+
+This allows us to settle the assertion at Optimistic Oracle V3:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $OOV3_ADDRESS "settleAssertion(bytes32)" $ASSERTION_ID
+```
+
+Finally, you can verify that Optimistic Oracle V3 has correctly settled the assertion (this should return true):
+
+Copy
+```
+cast call $OOV3_ADDRESS "getAssertionResult(bytes32)(bool)" $ASSERTION_ID
+```
+
+### Further sandbox configuration
+The deployment script documented in the section above covers most common use cases and should be sufficient to test example contracts from the Optimistic Oracle V3 integration quickstart repository. Though, when developing your own integrating contracts it might be required to further configure the sandboxed oracle environment.
+
+#### Whitelisting of bonding currencies
+In case the integrating contract requires handling assertion bonds in multiple currencies all of them should be approved at the AddressWhitelist contract. On production this should go through UMA governance while in the sandboxed environment the deployer owns this contract and can call addToWhitelist method directly. Assuming the address of AddressWhitelist contract is exported to ADDRESS_WHITELIST and required bonding currency is exported to BONDING_CURRENCY environment variables, this can be done by:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $ADDRESS_WHITELIST "addToWhitelist(address)" $BONDING_CURRENCY
+```
+
+In order to test the scenario on how the integrating contracts would behave if UMA governance removed support for a particular bonding currency, you can test this by calling removeFromWhitelist method on the AddressWhitelist contract:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $ADDRESS_WHITELIST "removeFromWhitelist(address)" $BONDING_CURRENCY
+```
+
+Note that Optimistic Oracle V3 is caching whitelisted bonding currencies. Hence, before testing impact on the integrating contracts somebody should sync the contract cache (anyone has authority to do this):
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $OOV3_ADDRESS "syncUmaParams(bytes32,address)" $(cast --format-bytes32-string "") $BONDING_CURRENCY
+```
+
+#### Changing the final fee
+In case the UMA governance was to change the configured final fee for a particular bonding currency this would also change the minimum assertion bond required by Optimistic Oracle V3. In order to test such impact on integrating contracts in the testing environment, the deployer would need to call setFinalFee on the Store contract (exported as STORE_ADDRESS). E.g. to set final fee to 1000e18, you would call:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $STORE_ADDRESS "setFinalFee(address,(uint256))" $BONDING_CURRENCY "($(cast --to-wei 1000))"
+```
+
+Again, before testing impact on integrating contracts someone would need to sync new final fee at the Optimistic Oracle V3:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $OOV3_ADDRESS "syncUmaParams(bytes32,address)" $(cast --format-bytes32-string "") $BONDING_CURRENCY
+```
+
+#### Whitelisting of identifiers
+If the integrating contract plans to make assertions with multiple identifiers, the developer would need to add them to IdentifierWhitelist contract (exported as IDENTIFIER_ADDRESS) in the sandboxed environment, e.g. adding CUSTOM_IDENTIFIER:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $IDENTIFIER_ADDRESS "addSupportedIdentifier(bytes32)" $(cast --format-bytes32-string "CUSTOM_IDENTIFIER")
+```
+
+In order to test the scenario on how the integrating contracts would behave if UMA governance removed support for a particular identifier, you can test this by calling removeSupportedIdentifier method on the IdentifierWhitelist contract:
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $IDENTIFIER_ADDRESS "removeSupportedIdentifier(bytes32)" $(cast --format-bytes32-string "CUSTOM_IDENTIFIER")
+```
+
+Note that Optimistic Oracle V3 is caching whitelisted identifiers. Hence, before testing impact on the integrating contracts somebody should sync the contract cache (anyone has authority to do this):
+
+Copy
+```
+cast send --mnemonic "$MNEMONIC" $OOV3_ADDRESS "syncUmaParams(bytes32,address)" $(cast --format-bytes32-string "CUSTOM_IDENTIFIER") 0x0000000000000000000000000000000000000000
+```
+
+/$[PreviousEscalation Managers](/developers/optimistic-oracle-v3/escalation-managers)[NextoSnap](/developers/osnap)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# oSnap
+
+Source: https://docs.uma.xyz/developers/osnap
+Extraction Method: playwright
+
+1. Developers
+
+# oSnap
+$Welcome to the oSnap documentation! This section showcases oSnap, which executes the results of DAO Snapshot votes via a Safe with validation by UMA. This is made possible by having a published set of rules and public information secured by UMA’s optimistic oracle.
+
+• oSnap Quick Start
+• oSnap Deployment Tutorial
+• Snapshot tutorial to set-up your Snapshot space, configure, and execute transactions with Snapshot proposals
+• An overview on verifying and disputing proposed transactions
+• Standard oSnap Configuration Parameters
+• Updating oSnap parameters using oSnap Configuration Parameters
+• How to setup an oSnap Monitoring Bot
+
+Questions? Ready for next steps? Chat with the team for more info.
+
+/$[PreviousSandboxed Oracle Environment](/developers/optimistic-oracle-v3/sandboxed-oracle-environment)[NextoSnap Quick Start](/developers/osnap/osnap-quick-start)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# oSnap Quick Start
+
+Source: https://docs.uma.xyz/developers/osnap/osnap-quick-start
+Extraction Method: playwright
+
+1. Developers
+2. oSnap
+
+# oSnap Quick Start
+Get Started with oSnap in 2 Minutes
+
+oSnap Deployment Speed RunWelcome to the oSnap Quick Start guide: a high-level overview to start using oSnap!
+
+“oSnap” is short for Optimistic Snapshot Execution.
+
+oSnap enables DAOs to propose transactions, conduct an off-chain governance vote, and have the transaction data executed in a trustless fashion.
+
+## Prerequisites
+
+• Snapshot Space
+• Safe with Multi-Sig (or Safe with on-chain governance)
+
+## Step-by-step instructions for using oSnap
+
+1. Create a Safe and Snapshot Space (or use existing accounts)
+2. Navigate to Snapshot Space Advanced Settings
+3. Add 'oSnap by UMA' plugin
+4. Add your Safe treasury
+5. Save revised Snapshot space settings by signing a message
+6. Click 'Activate oSnap' from Treasury to access the oSnap Safe App
+7. Sign transaction in Safe
+
+## Create Your First Proposal
+
+• Create a new Snapshot proposal with the transactions to execute if the proposal passes and is verified by UMA. ❗Note: Currently, oSnap supports basic voting.
+• Invite the community to vote on the proposal.
+• If the proposal passes and default settings are enabled, UMA bots will execute a transaction proposing execution of the transactions and post a bond to UMA's Optimistic.
+• After the Optimistic Oracle verifies that the transactions and associated transactions are valid, UMA bots will execute these transactions for oSnap modules using default settings, provided they require less than 500,000 gas.
+
+## Get in Touch with UMA
+
+• Drop a message in the UMA Discord Server
+• Send an email to integrations@umaproject.org
+• Or drop your details in this form and we'll reach out
+
+[PreviousoSnap](/developers/osnap)[NextoSnap Deployment Tutorial](/developers/osnap/osnap-deployment-tutorial)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# oSnap Deployment Tutorial
+
+Source: https://docs.uma.xyz/developers/osnap/osnap-deployment-tutorial
+Extraction Method: playwright
+
+1. Developers
+2. oSnap
+
+# oSnap Deployment Tutorial
+$Welcome to the oSnap Deployment Tutorial. In this tutorial, you'll find detailed, step-by-step instructions on deploying oSnap for fully decentralized governance.
+
+Before deploying oSnap, you must set-up a Snapshot space and Safe with Multi-Sig (or Safe with on-chain governance).
+
+## Create a Safe
+Visit https://app.safe.global/ to deploy and access your Safe.
+
+If you do not have a Safe created, select the ‘Create new Safe’ button and follow these instructions to deploy a safe. Select ‘Add existing Safe’ if you would like to use an existing safe with your oSnap module.
+
+❗Note: Confirm your wallet is set to the appropriate network if the safe isn’t displayed.
+
+## Create a Snapshot Space
+Visit https://snapshot.org/ to access your Snapshot space.
+
+If you do not have a Snapshot space created, follow these instructions to get started.
+
+## Deploy oSnap
+Now that your Safe and Snapshot space are set up, you can deploy oSnap.
+
+In your Snapshot space, click 'Settings' then 'Advanced' on the left sidebar.
+
+In the Plugins container, click 'Add plugin'. In the modal that opens, click the 'oSnap by UMA' option.
+
+Next, in the treasury container, click 'Add Treasury'. Then, select the network, and enter the name and contract address of your Safe treasury.
+
+❗Note: Make sure you have the correct chain selected or oSnap installation will not work. See supported networks here.
+
+Scroll down, click 'Save' and sign the message.
+
+Once saved, in the treasury container, click 'Activate oSnap'.
+
+In the modal that opens, click 'Activate oSnap'.
+
+Next, you will be redirected to the Safe App, click 'Activate oSnap'.
+
+Execute the generated transaction on your Safe.
+
+Once the transaction is confirmed, you should see that oSnap is activated in two places:
+
+First, confirm it's activated in the Safe App.
+
+Next, confirm it is activated in the Snapshot advanced settings in the treasury container.
+
+You're finished! Time to create your first proposal.
+
+/$[PreviousoSnap Quick Start](/developers/osnap/osnap-quick-start)[NextSnapshot Proposal + Transaction Tutorial](/developers/osnap/snapshot-tutorial)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Snapshot Proposal + Transaction Tutorial
+
+Source: https://docs.uma.xyz/developers/osnap/snapshot-tutorial
+Extraction Method: playwright
+
+1. Developers
+2. oSnap
+
+# Snapshot Proposal + Transaction Tutorial
+Snapshot Space Set-up and Transaction Builder
+
+$Welcome to the Snapshot Proposal + Transaction Tutorial. This guide provides detailed, step-by-step instructions on how configure proposals and transactions in your Snapshot space using oSnap.
+
+## Create a Proposal in Snapshot with oSnap
+In your Snapshot space:
+
+1. Click 'New Proposal'
+2. Fill in the title, description, and discussion link
+3. Click 'Continue'
+4. Click the checkbox to use oSnap. Please note, this will restrict to basic voting.
+5. Set the voting period to meet the Safe oSnap module's minimum requirements.
+6. Click 'Continue'
+
+For more information on creating a proposal, please refer to the Snapshot documentation.
+
+## Add Transactions to Your Snapshot Proposal
+The oSnap transaction builder allows DAOs to add transactions when creating a Snapshot proposal. The transaction builder has forms for transferring funds, transferring collectables, contract interactions or raw transaction data.
+
+The example proposal below proposes a funds transfer of 0.000005 ETH.
+
+## Tenderly Transaction Simulation
+Before publishing your transaction, oSnap includes a built-in Tenderly simulation to simulate the transaction beforehand.
+
+First, build your transaction.
+
+Then, click simulate transaction. This will simulate the transaction and return a transaction passed or transaction failed result.
+
+You can also view the results of the simulation in Tenderly.
+
+## Automatic Transaction Execution on Mainnets
+For Snapshot proposals that pass on mainnets, UMA bots send a transaction requesting execution of the transactions and post a bond to UMA's Optimistic.
+
+After the Optimistic Oracle verifies that the transactions and associated transactions are valid, UMA bots will execute these transactions for oSnap modules using default settings, provided they require less than 500,000 gas. 
+
+For testnet transaction execution, see the section below.
+
+## Manual Transaction Execution on Testnets
+After the voting period has ended, if the proposal passes and meets the criteria set in the rules of the oSnap module, the 0.000005 ETH transfer can be proposed. Anyone can propose the transactions by clicking the 'Request execution' button.
+
+Requesting execution requires sending a transaction along with a bond (bonds are not required on testnets). This starts the Optimistic Oracle liveness period, during which anyone can dispute the proposal.
+
+After requesting execution, the Snapshot proposal displays the date and time when the liveness period will expire. If the request is not disputed by this time, the requester's bond will be returned and the transactions will be able to be executed.
+
+After the challenge period has been completed, the Snapshot proposal gives the user the option to 'Execute transaction batch'. Signing this transaction will execute the transactions and return the bond to the requester.
+
+After executing our example proposal, the below shows the 0.000005 ETH transfer being executed.
+
+/$[PreviousoSnap Deployment Tutorial](/developers/osnap/osnap-deployment-tutorial)[NextoSnap Proposal Verification](/developers/osnap/osnap-proposal-verification)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# oSnap Proposal Verification
+
+Source: https://docs.uma.xyz/developers/osnap/osnap-proposal-verification
+Extraction Method: playwright
+
+1. Developers
+2. oSnap
+
+# oSnap Proposal Verification
+oSnap Proposal Verification with UMA's Optimistic Oracle
+
+$
+## Verifying Proposals
+After transactions have been requested for execution, the challenge period begins. The challenge period length is set by the oSnap Safe module advanced settings. Invalid requests must be disputed within the challenge period. oSnap requests can be reviewed in the Optimistic Oracle dApp's Verify tab.
+
+After selecting a request, a sidebar will show additional request details including the bond amount, when the challenge period ends, a dispute button (when a wallet is connected), a link to the corresponding Snapshot proposal, the oSnap rules that the request should be reviewed against (including minimum quorum and voting period for the Snapshot proposal), and links to relevant block explorer pages.
+
+The explanation includes an IPFS hash that is a unique identifier for the Snapshot proposal and can be used to retrieve details of the proposal. For example, https://ipfs.io/ipfs/bafkreie2hujdeenwz7dcbqcvwq37vjgu6g3alvkk5ysxbm4yqpeahm37xa.
+
+## oSnap Proposal Pass Criteria
+An oSnap proposal's voting results must meet both criteria below to be considered passed:
+
+1. Quorum: FOR + AGAINST + ABSTAIN ≥ Required Quorum
+2. 'FOR' majority: FOR > 50% * (FOR + AGAINST + ABSTAIN)
+
+## Disputing Proposals
+If the oSnap request does not meet the Rules, it should be disputed. Disputed requests can not be executed no matter how UMA resolves the dispute. This section outlines the steps to dispute an invalid oSnap request, or any other invalid assertions to UMA's Optimistic Oracle.
+
+/$[PreviousSnapshot Proposal + Transaction Tutorial](/developers/osnap/snapshot-tutorial)[NextoSnap Configuration Parameters](/developers/osnap/osnap-configuration-parameters)Last updated 6 months ago
+
+Was this helpful?
+
+================================================================================
+
+# oSnap Configuration Parameters
+
+Source: https://docs.uma.xyz/developers/osnap/osnap-configuration-parameters
+Extraction Method: playwright
+
+1. Developers
+2. oSnap
+
+# oSnap Configuration Parameters
+Overview of oSnap Configuration Parameters
+
+$The parameters below are independent parameters on the oSnap module that can be updated after deployment in the SAFE advanced settings.
+
+• Collateral: The ERC20 token used for the bond. The options are USDC and WETH.
+• Bond: The bond value is the amount proposers (and disputers) are required to post in the collateral currency. The minimum recommended bond values are 1,500 USDC and 1 WETH.
+• Liveness: The length of time a proposal can be disputed. The minimum recommended liveness period is 6 hours to allow disputers to verify a proposal follows the rules.
+
+The parameters below are defined within a single ‘rules’ string on oSnap modules that follow recommended settings. The 'rules' string can be updated after deployment.
+
+• Voting Quorum: The minimum number of vote participation required for a valid proposal. For example, the proposal should not be considered valid if the voting quorum parameter is 50% and the proposal only had 30% voter participation. This is inherited from Snapshot.
+• Voting Period: The minimum voting period that should be set in the Snapshot proposal. Any voting period set for a proposal that is less than the parameter set in the rules will not be considered a valid proposal.
+• Challenge Period: The challenge period, also referred to as the liveness period, is the challenge window where disputers can dispute a proposal, and is another knob you can turn to increase security (while accepting UX trade-offs). You can find your oSnap configuration parameters in the advanced settings, by navigating to the oSnap SAFE App. Click on the gears.
+
+The configuration parameters will be displayed in the fields below. Please adjust with caution.
+
+/$[PreviousoSnap Proposal Verification](/developers/osnap/osnap-proposal-verification)[NextMigrate to oSnap Safe App](/developers/osnap/osnap-configuration-parameters-1)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Migrate to oSnap Safe App
+
+Source: https://docs.uma.xyz/developers/osnap/osnap-configuration-parameters-1
+Extraction Method: playwright
+
+1. Developers
+2. oSnap
+
+# Migrate to oSnap Safe App
+Step-by-step instructions on migrating from the Gnosis SafeSnap to the oSnap Safe App.
+
+$The most recent version of oSnap, also referred to as the oSnap Safe App, was launched on December 4, 2023. This new version enables smoother onboarding while maintaining the familiar user experience you already know.
+
+If you installed oSnap before December 4, 2023, you are likely using the Gnosis SafeSnap version. We recommend migrating to the oSnap Safe App, as it is actively maintained by UMA.
+
+To migrate, navigate to your Snapshot space, click 'Settings' then 'Advanced' on the left sidebar.
+
+In the plugins container, click the white 'x' to remove the existing plugin.
+
+Click 'Add plugin'. In the modal that opens, click the 'oSnap by UMA' option.
+
+Scroll down, click 'Save' and sign the transaction.
+
+Finally, refresh your browser.
+
+After your browser is refreshed, you should see that oSnap is activated in the treasury container.
+
+You're finished!
+
+/$[PreviousoSnap Configuration Parameters](/developers/osnap/osnap-configuration-parameters)[NextMonitoring Bot Setup](/developers/osnap/monitoring-bot-setup)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Monitoring Bot Setup
+
+Source: https://docs.uma.xyz/developers/osnap/monitoring-bot-setup
+Extraction Method: playwright
+Components: code_block(7)
+
+1. Developers
+2. oSnap
+
+# Monitoring Bot Setup
+Overview of How To Set-up and Run an oSnap Monitoring Bot
+
+$The oSnap Monitoring Bot monitors all transactions to your oSnap module. It also verifies that proposed transactions are valid according to the rules of the oSnap module (ie. the snapshot quorum and voting period meet the oSnap rules). Any unverified proposed transactions should be reviewed further and possibly disputed.
+
+All oSnap propsals are already monitored by bots run by UMA's core team and a decentralized group of human verifiers. You may wish to run this bot so you can monitor your oSnap module yourself.
+
+This tutorial walks through an example of how to setup the oSnap monitoring bot from UMA's protocol repository that watches for emitted contract events and sends alerts.
+
+The Node package method described below is also available on Youtube.
+
+### Installation
+
+#### Docker method
+The instructions assume you have Docker installed and its server daemon is running.
+
+Get the latest UMA protocol image that among others includes the required monitoring bot:
+
+Copy
+```
+docker pull umaprotocol/protocol:latest
+```
+
+#### Node package method
+The instructions assume you have already the latest long term support version of Node.js.
+
+Initialize new project directory and install @uma/monitor-v2 package that contains the oSnap monitoring bot:
+
+Copy
+```
+mkdir monitor-osnap
+cd monitor-osnap
+npm init -y
+npm install @uma/monitor-v2
+```
+
+### Basic configuration
+All configuration for the monitor bot should be set in a .env file in your working directory. Please see basic configuration variables below:
+
+Copy
+```
+# Note on formatting: Do not enclose variable values in quotes as this is not supported when running the bot in Docker container.
+
+# Name of the bot identifier as shown in alerts.
+BOT_IDENTIFIER=oSnap Monitor Bot
+
+# the address of the deployed Optimistic Governor that this bot will monitor. This does not necessarily need to be deployed through factory.
+OG_ADDRESS=
+
+# network number (ie. Ethereum mainnet = 1)
+CHAIN_ID=
+
+# a single RPC node URL replacing `X` in variable name with `CHAIN_ID`. This is considered only if matching `NODE_URLS_X` in the advanced config section is not provided.
+NODE_URL_X=
+
+# boolean enabling/disabling monitoring transactions proposed (`false` by default).
+TRANSACTIONS_PROPOSED_ENABLED=true
+
+# boolean enabling/disabling monitoring transactions executed (`false` by default).
+TRANSACTIONS_EXECUTED_ENABLED=true
+
+# boolean enabling/disabling monitoring proposal executed (`false` by default).
+PROPOSAL_EXECUTED_ENABLED=true 
+
+# boolean enabling/disabling monitoring proposal deleted (`false` by default).
+PROPOSAL_DELETED_ENABLED=true 
+
+# boolean enabling/disabling monitoring set collateral and bond amount (`false` by default).
+SET_COLLATERAL_BOND_ENABLED=true 
+
+# boolean enabling/disabling monitoring set rules (`false` by default).
+SET_RULES_ENABLED=true 
+
+# boolean enabling/disabling monitoring set liveness (`false` by default).
+SET_LIVENESS_ENABLED=true 
+
+# boolean enabling/disabling monitoring set identifier (`false` by default).
+SET_IDENTIFIER_ENABLED=true 
+
+# boolean enabling/disabling monitoring set escalation manager (`false` by default).
+SET_ESCALATION_MANAGER_ENABLED=true 
+
+  # used to simulate proposed transaction execution on Tenderly. If any of these are missing, the bot will skip the simulation.
+  TENDERLY_USER=
+  TENDERLY_PROJECT=
+  TENDERLY_ACCESS_KEY=
+```
+
+### Running the bot
+
+#### Docker method
+Instruct docker to run the oSnap monitor bot by appending COMMAND environment variable to the same .env file where other configuration is stored:
+
+Copy
+```
+# Command to run when starting docker container:
+COMMAND=node ./packages/monitor-v2/dist/monitor-og/index.js
+```
+
+Start the monitoring bot from the same working directory where the .env configuration file is located:
+
+Copy
+```
+docker run -d --env-file .env --name osnap-monitor --rm umaprotocol/protocol:latest
+```
+
+This should start the oSnap module monitoring bot in a looping mode detached from console where all configured events will be sent to the provided notification channels.
+
+Stop the running bot container with:
+
+Copy
+```
+docker stop -t 0 osnap-monitor
+```
+
+#### Node package method
+Start the monitoring bot from the root of your project directory where node package was installed and .env configuration file is stored:
+
+Copy
+```
+node node_modules/@uma/monitor-v2/dist/monitor-og/index.js
+```
+
+This starts the oSnap module monitoring bot in a looping mode where all configured events will be logged in the console.
+
+/$[PreviousMigrate to oSnap Safe App](/developers/osnap/osnap-configuration-parameters-1)[NextSetting Custom Bond and Liveness Parameters](/developers/setting-custom-bond-and-liveness-parameters)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Setting Custom Bond and Liveness Parameters
+
+Source: https://docs.uma.xyz/developers/setting-custom-bond-and-liveness-parameters
+Extraction Method: playwright
+
+1. Developers
+
+# Setting Custom Bond and Liveness Parameters
+Overview of Setting Customer Bond and Liveness Parameter in UMA's Optimistic Oracle
+
+$Every request to UMA's Optimistic Oracle includes bond and liveness settings that specify the size of the bond that proposers (and disputers) are required to post, the token used for bonding, and the liveness window, which is the challenge period during which a proposal can be challenged.
+
+The minimum bond is the same as final fee for Optimistic Oracle V2 (OOV2) or can be queried by calling getMinimumBond(token) for Optimistic Oracle V3 (OOV3). The default liveness window is two hours. For many cases, you may want to customize these values. The primary reason to increase the bond size or challenge window is to increase your security for complex requests or requests that could move large amounts of money.
+
+### How to think about proposer and disputer bonds
+In most cases, you will want to set a bond higher than the minimum. The reason for this is that the bond provides a financial incentive for disputers to dispute invalid proposals. Disputers receive half of the proposer bond in the case of a successful dispute in the OOV3. For the OOV2, it's half of the excess above the final fee.
+
+The part of the bond that doesn't go to the disputer in a successful dispute goes to the UMA Store contract. The reason the disputer does not get the full amount is to prevent a malicious proposer from making a bad proposal and then front-running an honest disputer to dispute themselves if they get caught.
+
+#### Example bond payouts (OOV3)
+As an example, imagine an application that requires a 10,000 USDC bond to assert a claim via OOV3.
+
+To make an assertion, a proposer must post a 10,000 USDC bond, which they will get back after the liveness window if the assertion is not disputed. To make a dispute, a disputer must also post a 10,000 USDC bond.
+
+If the disputer wins, they receive 15,000 USDC (10,000 USDC disputer bond + 5,000 USDC from the excess proposer bond) and the Store receives 5,000 USDC.
+
+If the proposer wins, they receive 15,000 USDC (10,000 USDC proposer bond + 5,000 USDC from the disputer bond) and the Store receives 5,000 USDC (half of the disputer bond).
+
+#### Higher or lower bonds?
+If data received from the oracle could potentially move large amounts of value, you may want to set a higher bond to make it more costly for an attacker to attempt to steal funds through a false proposal. (Remember that the proposer will lose their entire bond if they are disputed and found to be incorrect.)
+
+The tradeoff to setting a higher bond is that it may be more difficult to run a project that requires frequent proposals, since good proposers will have funds locked up for at least the length of the challenge window. Another tradeoff is that a very high bond may make it difficult for disputers to post bonds to challenge bad proposals. Remember also that disputers will lose their bond if they are incorrect, so the disputer has a capital cost and a risk of loss.
+
+Before launching your contract, you should think about who you expect to be proposers and disputers, whether they have adequate access to capital, how much value the oracle is securing, how many requests you expect to make in a given day, and whether you should add a proposer reward (to incentivize independent proposers to take on the capital cost and risk of proposing answers to your requests).
+
+There are no exact answers to how high or low your bond should be, although it is almost always a good idea to set a bond that is larger than the final fee so that disputers have an incentive to dispute bad proposals.
+
+### How to think about liveness
+The liveness period is the challenge window where disputers can dispute a proposal, and is another knob you can turn to increase security (while accepting UX trade-offs).
+
+A typical challenge period is two hours, which is usually plenty of time for disputers to recognize and dispute bad proposals. In some cases, you may want to increase the length of the challenge period. A classic example is an insurance contract, since insurance contracts usually have these qualities:
+
+1. Large amounts of value are at stake.
+2. Payouts are rare.
+3. Proposals and disputes require a greater amount of thought and consideration.
+4. Payouts are not very time sensitive, and a long delay (even a day or more) to allow proposers and disputers to think through the situation will not seriously inconvenience users.
+
+You may want to consider a two-hour challenge window in these situations:
+
+1. Requests happen frequently and proposers and disputers will need to reuse their capital regularly for bonding.
+2. The dollar value secured by a request is lower.
+3. The request is easy to reason about (and proposals and disputes could potentially be automated).
+4. Users are sensitive to the settlement time.
+
+At this time, it is generally not recommended to set a challenge window shorter than two hours.
+
+If your users are very sensitive to settlement time, you may want to consider a smart contract architecture that allows a particular type of user to fully insure a piece of data that is acted on instantly, and then waiting to be reimbursed after the challenge window. Think of this user as a "designated waiter," who is probably compensated in some way.
+
+A good example is the relayer in the Across protocol. Users of the Across bridge receive their funds almost instantly, because a relayer sends them funds on the receiving chain and then submits for reimbursement from the protocol, and has to wait for several hours for their relay to be bundled with other relays, proposed, and then settled after the challenge window.
+
+In this case, the UX for most users is excellent (nearly instant transfers) but the protocol is still secured by a long challenge window that is absorbed by a less time sensitive user type (the relayer) who is paid fees for their trouble.
+
+/$[PreviousMonitoring Bot Setup](/developers/osnap/monitoring-bot-setup)[NextHow does UMA's Oracle work?](/protocol-overview/how-does-umas-oracle-work)Last updated 10 months ago
+
+Was this helpful?
+
+================================================================================
+
+# How does UMA's Oracle work?
+
+Source: https://docs.uma.xyz/protocol-overview/how-does-umas-oracle-work
+Extraction Method: playwright
+
+1. Protocol Overview
+
+# How does UMA's Oracle work?
+$UMA's Optimistic Oracle allows contracts to quickly request and receive data information. The Optimistic Oracle acts as a generalized escalation game between contracts that initiate a price request and UMA's dispute resolution system known as the Data Verification Mechanism (DVM). Prices proposed by the Optimistic Oracle will not be sent to the DVM unless it is disputed.
+
+If a dispute is raised, a request is sent to the DVM. All contracts built on UMA use the DVM as a backstop to resolve disputes. Disputes sent to the DVM will be resolved within a few days - after UMA tokenholders vote on what the correct outcome should have been.
+
+Oracle system diagram
+### Optimistic Oracle
+The first part of UMA's oracle system is the Optimistic Oracle. This is a layer that is designed to optimistically verify pieces of data quickly. It is secured by the UMA DVM, because disputes can be escalated from the Optimistic Oracle layer to the DVM for dispute arbitration. The main lifecycle of the OO looks like this, and is detailed in the Asserter and Disputer rows within the diagram above.
+
+1. An Asserter will post a bonded assertion about the state of the world. This assertion will :identifier: price identifier being requested.timestamp: timestamp of the fact being asserted.claim: ancillary data containing additional information about the assertion currency: ERC20 token used for payment of rewards and fees. Must be approved for use with the DVM.bond: a bond size that represents the stake the asserter is putting on their statement being correct.
+2. Disputers can refute a piece of data submitted by an Asserter within the assertion liveness period by referencing their own off-chain price feeds and determination methodologies. The liveness period is a pre-defined amount of time a that an assertion can be disputed.
+3. If Disputers do not refute the price submitted by the Asserter within the proposal liveness period, the assertion is optimistically treated as being correct.
+4. If an assertion is disputed, the assertion will be submitted to UMA’s DVM for dispute arbitration.
+
+### UMA's Data Verification Mechanism
+The Data Verification Mechanism (DVM) provides a backstop to the UMA OO by resolving disputes that happen when a proposed/asserted piece of data is disputed.
+
+1. In the event of a dispute, a price request is submitted to the DVM which proposes a vote to UMA tokenholders to report the price of the asset at a specific timestamp.
+2. The vote will conclude after a 48-96 hour voting period.
+3. UMA tokenholders will reference the price identifier's UMIP to determine how to arrive at a vote result via off-chain price feeds and methodologies.
+4. The DVM will aggregate votes from UMA tokenholders to determine the final price of the asset for a given timestamp.
+
+The DVM is powerful because it encompasses an element of human judgment to ensure contracts are securely and correctly managed when issues arise from volatile (and sometimes manipulatable) markets.
+
+UMA's oracle system is constructed with economic guarantees around the cost of corrupting the DVM to ensure it will cost more to corrupt the oracle (i.e., obtain 51% or more UMA tokens) than the amount someone could profit from corrupting the oracle (i.e. stealing funds within contracts on UMA).
+
+/$[PreviousSetting Custom Bond and Liveness Parameters](/developers/setting-custom-bond-and-liveness-parameters)[NextExample Projects](/protocol-overview/example-projects)Last updated 1 month ago
+
+Was this helpful?
+
+================================================================================
+
+# Example Projects
+
+Source: https://docs.uma.xyz/protocol-overview/example-projects
+Extraction Method: playwright
+
+1. Protocol Overview
+
+# Example Projects
+Integrations use the Optimistic Oracle for various use cases.
+
+$For a complete list of all current integrations see: projects.uma.xyz
+
+IntegrationsDescriptionAcross
+
+Across protocol is a novel bridging method that combines UMA's Optimistic Oracle with bonded relayers and single-sided liquidity pools to provide decentralized instant transactions from rollup chains to Ethereum mainnet.
+
+Polymarket
+
+Polymarket is an information markets platform that lets you trade on the world’s most highly-debated topics. Polymarket supports UMA and its Optimistic Oracle as a resolution source for its markets.
+
+Jarvis Network
+
+Jarvis Network is a set of protocols on Ethereum allowing anyone to gain exposure to the price of any traditional or digital assets with stablecoins, against liquidity pools. Jarvis leverages UMA's Optimistic Oracle and DVM as its liquidation and dispute mechanism to ensure that jFIATs are properly collateralized.
+
+Sherlock
+
+Sherlock is a protocol on the Ethereum blockchain that protects users from smart contract exploits with proprietary security analysis and protocol-level coverage. UMA acts as an unbiased, decentralized arbiter for Sherlock where disputes are escalated to UMA's DVM and voted on to be resolved.
+
+Domination Finance
+
+Domination Finance is a decentralized exchange (DEX) deployed on Ethereum and Polygon. Domination Finance uses UMA's Optimistic Oracle to enable users to speculate on popular market dominance metrics, such as Bitcoin Dominance (BTCDOM).
+
+Yam Synths
+
+Yam Synths is a powerful platform from the Yam DAO community providing easily accessible and innovative synthetic assets. UMA's Optimistic Oracle helps Yam to allow anyone in the world to access and trade cutting-edge synthetic products.
+
+Hats.finance
+
+Hats.finance is a proactive bounty protocol for white hat hackers and auditors, where projects, community members, and stakeholders incentivize protocol security and responsible disclosure. Hats.finance and UMA have collaborated on a product called protected tokens which enable users to recover funds in the event of a hack, bug, or other cause of lost funds.
+
+### 
+/$[PreviousHow does UMA's Oracle work?](/protocol-overview/how-does-umas-oracle-work)[NextDVM 2.0](/protocol-overview/dvm-2.0)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# DVM 2.0
+
+Source: https://docs.uma.xyz/protocol-overview/dvm-2.0
+Extraction Method: playwright
+
+1. Protocol Overview
+
+# DVM 2.0
+The next iteration of the UMA DVM
+
+$The UMA DVM is the arbitrator for the Optimistic Oracle and other UMA ecosystem contracts. It facilitates dispute resolution wherein UMA token holders vote in a commit reveal schelling point mechanism. For an overview of how the DVM see here. The DVM has been rebuilt with the new iteration being released in Q1 of 2023.
+
+At a high level, the upgrade adds a new staking and slashing mechanism wherein voters earn a pro-rata share of emissions for staking and are slashed for voting wrong (or not voting). This upgrade also reworks a number of other DVM contracts such as the governor, proposer contract and a new designated voting contract. Finally, this upgrade adds a new emergency recovery mechanism to the DVM that enables admin proposals to bypass the DVM's schelling point oracle system in the event of an emergency. More detail on the individual changes are broken down in the sections that follow.
+
+This doc page outlines some of the changes between DVM 1.0 and DVM 2.0 and some other relevant implementation details.
+
+### Mechanism changes & UMA tokenomics update
+The DVM2.0 introduces three key changes to how the UMA token interacts with DVM system:
+
+1. Voters now must stake UMA in the DVM to participate in the schelling point and to receive rewards.
+2. Voters now earn a pro-rata share of a fixed emission rate simply for staking their tokens. Staking rewards are emitted at a constant rate per block. This means you can work out the overall UMA inflation over time and stakers can easily work out their APY for staking in the system. In comparison to the previous inflation system, the total inflation rate is no longer a factor of the number of votes held by the DVM. The pro-rata share of tokens received by stakers is independent of their voting performance. The emissions rate is set through UMA governance.
+3. Voters' staked balances are also now  susceptible to slashing. The slashing mechanism redistributes tokens from inactive and wrong voters to the stakers who voted correctly. This hardens the schelling point by adding a more punitive cost function to being wrong. Governance votes are treated as a special price request category where the slashing mechanism is not applied.
+
+### Vote Delegation
+First class vote delegation support enabling a 1 to 1 relationship between the delegator and delegate wallets. This lets a voter delegate from a secure cold storage wallet to a hot wallet. The hot wallet can commit, reveal and claim and re-stake their rewards but cannot access the underlying stake. If desired, more complex delegation systems (pooled UMA staking with delegate voting etc) can be built on top of this externally to the core UMA contracts.
+
+### Emergency recovery system
+The DVM 2.0 now has an emergency recovery mechanism where bonded emergency proposals can be executed to short-circuiting and bypass the normal voting mechanism. This enables the DVM to recover from any kind of internal failure mode that could occur (breakage in the commit reveal system, contract issues or other) through a permissionless upgrade flow.
+
+### Other system wide changes
+There are a number of other changes made, including:
+
+1. Governance proposals now include ancillary data enabling better identifying information to be passed along to voters.
+2. Price requests now contain a unique identifier, enabling easier tracking and support in front ends.
+3. A number of gas optimizations were made throughout the protocol.
+
+### Implementation details
+The sections below contain some details on nuanced implementation details of the DVM2.0 system.
+
+#### Staking APY
+Staking rewards (and the associated APY) consists of two discrete components: a) rewards from being staked and b) balance changes from slashing. The net staking APY you receive considers both of these values. Let's consider them separately.
+
+Staking rewards are a pro-rata share of a fixed emission rate, calculated on a per block basis. The rewards you are entitled to, from the last time you claimed, are calculated as follows:
+
+stakingRewards=stakedDuration∗stake∗emissionsPerBlockcumulativeStakestakingRewards = \frac{stakedDuration*stake*emissionsPerBlock}{cumulativeStake}stakingRewards=cumulativeStakestakedDuration∗stake∗emissionsPerBlock​Slashing rewards & penalties at the time of DVM 2.0 launch are designed to be as simple as possible, with the ability to update them at a later point through the use of a Slashing Library. At launch, slashing penalties will be approximately equal to the rewards one would have earned for an estimated stake duration. This has been targeted based off historical DVM 1.0 vote frequency, and means that someone who stakes but does not participate in any votes (or gets all votes wrong) should have their slashed stake and accumulated rewards cancel out for a 0% APY. This amounts to losing 0.1% of your staked amount per vote that is incorrect or missed. Note that each voting round (48 hour commit-reveal cycle) can have multiple votes in it (for example multiple price requests or governance actions). The amount you earn for voting correctly is the voters pro-rata share of the slashing of the incorrect voters. This can be calculated per voter per round as follows:
+
+slashPerVoterPerRound=∑stake∗numberOfIncorrectVotes∗0.001slashPerVoterPerRound = \sum stake * numberOfIncorrectVotes * 0.001slashPerVoterPerRound=∑stake∗numberOfIncorrectVotes∗0.001Then, the total amount slashed per round is the sum of all voters slash for that round:
+
+totalSlashPerRound=∑slashPerVoterPerRoundtotalSlashPerRound = \sum slashPerVoterPerRoundtotalSlashPerRound=∑slashPerVoterPerRoundA voter, who was correct, will then earn a pro-rater share of the totalSlashPerRound as:
+
+positiveSlashForCorrectVotePerRound=totalSlashPerRound∗stakecumlativeCorrectVoteStakepositiveSlashForCorrectVotePerRound=\frac{totalSlashPerRound*stake}{cumlativeCorrectVoteStake}positiveSlashForCorrectVotePerRound=cumlativeCorrectVoteStaketotalSlashPerRound∗stake​A staker's net APY is therefore the sum of their stakingRewards and positiveSlashForCorrectVotePerRound annualized over a 1 year period.
+
+#### Rolled votes
+Under some situations votes can "roll". We define a rolled vote as a vote that was not resolved in one vote round and was moved into the subsequent voting round due to not successfully reaching the two types of needed quorums. These quorums are known as GAT (God Awful Threshold) and SPAT (Schelling Point Activation Threshold).
+
+The GAT within the DVM 2.0 is a constant amount of UMA that must vote on any given vote for it to not roll. In the DVM 1.0, this was set as a percentage of circulating UMA. At the time of DVM 2.0 initial deployment, the required GAT per vote is a constant 5 million UMA.
+
+The SPAT is a new concept from the DVM 2.0. It is a percentage of staked tokens that must vote and agree in order for a vote to not roll. At the time of DVM 2.0 initial deployment, the required SPAT is 50% of staked tokens.
+
+If a vote does not satisfy both of these constraints, it will roll.
+
+#### Vote Deletion
+There are certain situations in the DVM 2.0 where voters may want to delete votes. A good example of this would be in the case of spam deletion, where needless price requests are submitted in order by an attacker to try to create some sort of desired slashing conditions.
+
+In the DVM 2.0, votes are deleted once they have rolled a certain number of times. So if voters choose to not vote on the resolution of price requests, and either the GAT or SPAT are not met for a set number of voting rounds, those price requests will become deletable. At the time of DVM 2.0 initial deployment, the number of times a vote is rolled before being deleted is 4.
+
+/$[PreviousExample Projects](/protocol-overview/example-projects)[NextDVM 2.0 FAQ](/protocol-overview/dvm-2.0-faq)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# DVM 2.0 FAQ
+
+Source: https://docs.uma.xyz/protocol-overview/dvm-2.0-faq
+Extraction Method: playwright
+
+1. Protocol Overview
+
+# DVM 2.0 FAQ
+Frequently asked questions about the new UMA DVM 2.0
+
+$
+### What kind of APY can I expect to receive for staking?
+To learn more about how exact APY is calculated, you can refer here.
+
+At a high level though, all UMA voters on average will receive an APY determined by the annual UMA emissions amount divided by the average total UMA staked over the year.
+
+Before the DVM 2.0 upgrade, approximately 18-20mm UMA was voting on average for each vote. If this holds relatively constant, it means that average UMA voter APYs will be approximately 28-32%. This can of course fluctuate on an individual voter basis dependent on voter performance.
+
+### How do I maximize my APY?
+Maximizing your APY should be simple. To maximize APY you should:
+
+• Remain staked within the system.
+• Claim and restake your rewards at times when it makes sense based off balancing your increased stake’s additional future rewards received against gas costs of claiming and restaking.
+• Vote consistently and carefully. Incorrect or absent voter stakes are slashed and distributed to correct / participating voters after each voting round.
+
+### What is the current UMA voter rewards emission rate?
+The UMA emission rate is currently 0.155 UMA/second. This will be distributed pro-rata to all stakers within the UMA system on a per second basis. The UMA emissions rate is controlled by UMA governance and can be updated at any time by a DVM vote.
+
+### What is the unstake timer? Why does this exist?
+The unstake timer is a set amount of time that a staker must wait before they can execute a request to unstake from the UMA system. With the initial DVM 2.0 upgrade, this unstake timer was set to 7 days.
+
+The unstake timer exists to make the UMA voting system more hardened against attempted manipulation attacks. UMA has always had an assumption that if a malicious attacker could manage to either vote with or bribe a majority of voters to vote incorrectly on a dispute, the UMA token would go to zero in value. This is known as the UMA cost of corruption.
+
+In practice, this is probably not entirely true as markets are not entirely efficient. Attackers could likely dump voted with tokens for some amount of value after a successful attack. Having a required 7 hold period more strongly enforces that UMA’s cost of corruption is enforced by the market if a manipulation attempt is successful.
+
+### What kind of things does the DVM vote on?
+The Optimistic Oracle & DVM can provide all kinds of different data, from crypto prices, to sports, to verifying if a bridging transaction was valid, with new use cases being added all the time, so its hard to anticipate precisely what you might be asked to vote on, however all questions will be asking something about the state of the world at a particular time, indicated by the timestamp.
+
+### How should I determine what I should vote?
+There are two primary data sources to assist a voter in determining what value they should vote with.
+
+First, the UMIP that the DVM request references. This will tell you general information about how that question should be answered. The second place to check is the ancillary data of the question. This will provide more context for the question and is likely to include a source, which a link that will take you to a place where that data is likely to be published.
+
+Disputes are also discussed at length in the UMA Discord #voting-chat and #evidence-rationale channels.
+
+### Why do I have to commit and reveal votes?
+The commit/reveal cycle prevents people from seeing how others have voted by encrypting all initial votes and only decrypting them once all votes are cast.  The oracle is built on Schelling Point theory, which indicates that the most likely consensus of non-colluding participants is the truth.  By obscuring how other people have voted, this ensures that each tokenholder votes independently.
+
+### Can I vote with tokens that haven’t been staked?
+No. Only tokens that have been staked can be voted with. If you have already initiated the unstaking process for any or all of your coins, they also will not receive rewards or be able to be voted with. However if you have unstaked coins when a vote starts, you can stake your coins any time up to the end of the commit period, and they will be eligible to vote with.
+
+### Can I vote while I am unstaking?
+Unstaked tokens cannot vote. This includes tokens that are in the “cooldown period” after an unstake request has been submitted.
+
+### Can I cancel an unstake request while it is pending?
+You cannot. Unstake requests cannot be canceled once submitted. If you once again wish for those tokens to be staked, you can wait for the unstake period to finish, claim your tokens and restake them.
+
+### Can I get someone else to vote on my behalf?
+It is possible to delegate your staked UMA in one wallet to a different wallet, allowing voters to keep their UMA on a cold wallet and vote with hot wallet, however there is a 1-1 relationship between voting wallets and staking wallets, therefore it is not possible for one person to vote on behalf of multiple other people.
+
+### Do I still get gas rebates?
+Yes! Risk Labs will still be continuing with the existing voting gas rebate program.
+
+### I still don't know how this works - where can I get help?
+Jump into our discord and ask questions about anything that you are unsure of.
+
+/$[PreviousDVM 2.0](/protocol-overview/dvm-2.0)[NextGovernance](/community/governance)Last updated 3 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Governance
+
+Source: https://docs.uma.xyz/community/governance
+Extraction Method: playwright
+
+1. Community
+
+# Governance
+$The UMA token is primarily a governance token used to contribute to UMA protocol decisions, such as voting on UMA Improvement Proposals (UMIPs), price requests, and disputes made to UMA's Data Verification Mechanism (DVM).
+
+### Governing the UMA ecosystem
+The UMA token is an integral part of the UMA ecosystem as it guarantees the economic security of UMA smart contracts and its oracle system. The objective of the UMA token is to enable the optimistic oracle to remain secure utilizing a fully decentralized and permissionless method.
+
+UMA's DVM is designed with an economic guarantee around the cost it would take to corrupt the oracle and the profit someone would receive. The DVM ensures the price to obtain 51% of UMA tokens is greater than the profit from corrupting the DVM, as measured by the collateral stored in UMA's financial contracts. This is achieved through an inflationary reward (currently 0.05% of total network token supply), distributed pro-rata by stake to voters who participate and vote correctly. As long as there is an honest majority, voters will vote correctly.
+
+As the total value of collateral locked in UMA grows, the UMA token is required to increase in value to ensure the security of the DVM. To ensure this inequality holds, the DVM may charge fees to financial contracts which the DVM would use to buy UMA tokens.
+
+### Voting
+The UMA voting process requires tokenholders to commit and reveal their votes in two separate stages. Each stage is open for 24 hours, so each voting period is 48 hours.
+
+• UMA Tokenholders can discuss their votes in the #voting channel of the UMA Discord before voting
+• UMA tokenholders can use the Voter dApp to vote on protocol decisions
+
+Examples of governance proposals include:
+
+• Approving new price identifiers and collateral currencies
+• Price requests and disputes
+• Upgrading the core DVM protocol and / or modify DVM parameters
+• Registering and de-registering contract templates
+• Shutting down contract instantiations (in rare circumstances)
+
+/$[PreviousDVM 2.0 FAQ](/protocol-overview/dvm-2.0-faq)[NextThe UMIP Process](/community/governance/the-umip-process)Last updated 3 years ago
+
+Was this helpful?
+
+================================================================================
+
+# The UMIP Process
+
+Source: https://docs.uma.xyz/community/governance/the-umip-process
+Extraction Method: playwright
+
+1. Community
+2. Governance
+
+# The UMIP Process
+$UMA Improvement Proposals (UMIPs) are design documents used to propose changes to the UMA ecosystem. UMIPs are intended to be the primary mechanism for proposing new features, collecting community input on an issue, and for documenting the design decisions that have gone into the UMA protocol.
+
+UMIPs are a convenient way to track the progress of an implementation. Examples of common UMIPS include adding a new price identifier or collateral currency to be supported by the DVM. UMIPs are presented to UMA tokenholders for voting through the voting dapp to determine whether they will be accepted or rejected.
+
+UMIPs need to provide a concise technical specification of the feature and a rationale for the feature. They are modeled after EIPs and ZEIPs. See here for an EIP template and ZEIP template.
+
+/$[PreviousGovernance](/community/governance)[NextDAO Proposals](/community/governance/dao-proposals)Last updated 3 years ago
+
+Was this helpful?
+
+================================================================================
+
+# DAO Proposals
+
+Source: https://docs.uma.xyz/community/governance/dao-proposals
+Extraction Method: playwright
+
+1. Community
+2. Governance
+
+# DAO Proposals
+$The UMA DAO accepts proposals for on-chain actions that require tokenholders approval. An example would be a request for funding from the UMA treasury. The steps to complete a proposal:
+
+Step 1: Post to Discourse
+
+The first step is making a post in the UMA discourse under non-technical UMIPs. The post should outline the key components of a proposal and give the community a chance to submit feedback and recommend changes.
+
+An example submission is Polymarket's Liquidity Mining Program.
+
+Step 2: Snapshot Vote
+
+When the proposal appears ready, a Snapshot vote can be created by the proposer with a 5 day close. Should it receive majority support at the end of 5 days, it will then pass to snapshot for an indicative vote prior to being put to an on-chain vote.
+
+Proposals that require movement of treasury funds require a 4,000 UMA bond to be posted which is returned if the proposal is successful in an on-chain vote of tokenholders.
+
+RiskLabs, the foundation which established UMA, has indicated its willingness to handle the on-chain proposal and cover the bond payment for proposals which attract majority support on a snapshot poll of tokenholders.
+
+Here is the snapshot for Polymarket's Liquidity Mining Program.
+
+Step 3: On-chain Vote
+
+After a Snapshot vote has successfully passed, an on-chain vote is held to transfer the funds. If the vote is successful, the funds are transferred to the recipient wallet address.
+
+/$[PreviousThe UMIP Process](/community/governance/the-umip-process)[NextVoting Walkthrough](/using-uma/voting-walkthrough)Last updated 3 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Voting Walkthrough
+
+Source: https://docs.uma.xyz/using-uma/voting-walkthrough
+Extraction Method: playwright
+
+1. Using UMA
+
+# Voting Walkthrough
+How to stake tokens, vote, and claim rewards
+
+$This tutorial describes how to vote using the UMA voter dApp. For context, each voting period is 48hrs. Voting takes 3 steps:
+
+• Commit Vote: the first 24hrs of a voting period allows you to encrypt and commit your vote
+• Reveal vote: the second 24hrs of a voting period allows you to decrypt and reveal your vote. Votes are tallied by a DVM smart contract at the end of the reveal period.
+• Claim rewards: staking rewards are constantly accrued. You can claim + restake or just claim them to your wallet whenever you like.
+
+The purpose behind using the Commit/Reveal scheme is that it allows votes to remain private.
+
+### Instructions:
+
+1. Go to http://vote.uma.xyz.
+2. Connect your wallet.
+3. In order to vote, you must stake your tokens. Click "Stake/Unstake" then follow the instructions in the module. Staking your tokens does three things:Your tokens will immediately start to earn a prorated portion of the $UMA token emissions, which is reflected as an APY on the dapp.You will be able to vote with those tokensYou will have a 7-day cooldown period in order to unstake those tokens. During that period, your tokens will not be earning any rewards or be eligible for voting.
+
+Indicate that you understand the cooldown period, approve, then stake your $UMA
+1. You can only vote when there is a live vote(s), and during the Commit period.
+2. Choose your vote(s) from the dropdown menu, then click "Commit vote" and send the transaction.
+3. Each voting round consists of a 24-hour commit period, followed by a 24-hour reveal period. In order for your vote(s) to count, you need to return and reveal your vote(s) during the reveal period.
+4. During the reveal period, return to the Dapp and choose "Reveal" to reveal your vote(s).
+
+Once the dapp shows your vote as "Revealed," you are done with the voting process. The vote(s) will be finalized when the reveal period ends, at which point you will be able to see if you voted correctly. If you did, you will receive a bonus. If you voted inaccurately or failed to vote, you will have a penalty applied to your stake. This penalty amount is redistributed to accurate voters.
+
+Protocol Parameters (adjustable by governance)
+
+Emissions: .18 $UMA/second
+
+Missed vote penalty: .05% of staked balance
+
+Withdraw cooldown period: 7 days
+
+### Claim rewards
+Emission rewards begin to accrue automatically when you stake $UMA. You may claim these rewards to your wallet, or claim-and-stake to your staked balance.
+
+Rewards associat

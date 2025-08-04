@@ -1,0 +1,3732 @@
+# Gitbook Documentation Export
+Source: https://hyperliquid.gitbook.io
+Platform: Gitbook (confidence: 1.0)
+Exported: 2025-06-24 13:56:25
+Total Pages: 69
+Failed Pages: 1
+
+================================================================================
+
+## Table of Contents
+
+1. [About Hyperliquid](https://hyperliquid.gitbook.io)
+2. [Core contributors](https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid/core-contributors)
+3. [Onboarding](https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding)
+4. [How to start trading](https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/how-to-start-trading)
+5. [How to use the HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/how-to-use-the-hyperevm)
+6. [Connect mobile via QR code](https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/connect-mobile-via-qr-code)
+7. [Export your email wallet](https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/export-your-email-wallet)
+8. [Testnet faucet](https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/testnet-faucet)
+9. [HyperCore](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore)
+10. [Overview](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview)
+11. [Bridge](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/bridge)
+12. [API servers](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/api-servers)
+13. [Clearinghouse](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/clearinghouse)
+14. [Oracle](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/oracle)
+15. [Order book](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/order-book)
+16. [Staking](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking)
+17. [Vaults](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults)
+18. [Protocol vaults](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/protocol-vaults)
+19. [For vault leaders](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/for-vault-leaders)
+20. [For vault depositors](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/for-vault-depositors)
+21. [Multi-sig](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/multi-sig)
+22. [HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm)
+23. [Tools for HyperEVM builders](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm/tools-for-hyperevm-builders)
+24. [Hyperliquid Improvement Proposals (HIPs)](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips)
+25. [HIP-1: Native token standard](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard)
+26. [HIP-2: Hyperliquidity](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-2-hyperliquidity)
+27. [HIP-3: Builder-Deployed Perpetuals](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals)
+28. [Frontend checks](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/frontend-checks)
+29. [Trading](https://hyperliquid.gitbook.io/hyperliquid-docs/trading)
+30. [Perpetual assets](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/perpetual-assets)
+31. [Contract specifications](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/contract-specifications)
+32. [Margin tiers](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/margin-tiers)
+33. [Fees](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees)
+34. [Builder codes](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes)
+35. [Order book](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-book)
+36. [Order types](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-types)
+37. [Take profit and stop loss orders (TP/SL)](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl)
+38. [Margining](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/margining)
+39. [Liquidations](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations)
+40. [Entry price and pnl](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/entry-price-and-pnl)
+41. [Funding](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding)
+42. [Miscellaneous UI](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/miscellaneous-ui)
+43. [Auto-deleveraging](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/auto-deleveraging)
+44. [Robust price indices](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/robust-price-indices)
+45. [Self-trade prevention](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/self-trade-prevention)
+46. [Portfolio graphs](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/portfolio-graphs)
+47. [Hyperps](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/hyperps)
+48. [Market making](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/market-making)
+49. [Validators](https://hyperliquid.gitbook.io/hyperliquid-docs/validators)
+50. [Running a validator](https://hyperliquid.gitbook.io/hyperliquid-docs/validators/running-a-validator)
+51. [Delegation program](https://hyperliquid.gitbook.io/hyperliquid-docs/validators/delegation-program)
+52. [Referrals](https://hyperliquid.gitbook.io/hyperliquid-docs/referrals)
+53. [Staking referral program](https://hyperliquid.gitbook.io/hyperliquid-docs/referrals/staking-referral-program)
+54. [Points](https://hyperliquid.gitbook.io/hyperliquid-docs/points)
+55. [Historical data](https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data)
+56. [Risks](https://hyperliquid.gitbook.io/hyperliquid-docs/risks)
+57. [Bug bounty program](https://hyperliquid.gitbook.io/hyperliquid-docs/bug-bounty-program)
+58. [Audits](https://hyperliquid.gitbook.io/hyperliquid-docs/audits)
+59. [Brand kit](https://hyperliquid.gitbook.io/hyperliquid-docs/brand-kit)
+60. [API](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api)
+61. [HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm)
+62. [Dual-block architecture](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/dual-block-architecture)
+63. [Raw HyperEVM block data](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/raw-hyperevm-block-data)
+64. [Interacting with HyperCore](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/interacting-with-hypercore)
+65. [HyperCore <> HyperEVM transfers](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers)
+66. [Wrapped HYPE](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/wrapped-hype)
+67. [JSON-RPC](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/json-rpc)
+68. [Nodes](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/nodes)
+69. [L1 Data Schemas](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/nodes/l1-data-schemas)
+
+================================================================================
+
+# About Hyperliquid
+
+Source: https://hyperliquid.gitbook.io
+Extraction Method: playwright
+
+# About Hyperliquid
+$
+### What is Hyperliquid?
+Hyperliquid is a performant blockchain built with the vision of a fully onchain open financial system. Liquidity, user applications, and trading activity synergize on a unified platform that will ultimately house all of finance.
+
+### Technical overview
+Hyperliquid is a layer one blockchain (L1) written and optimized from first principles.
+
+Hyperliquid uses a custom consensus algorithm called HyperBFT inspired by Hotstuff and its successors. Both the algorithm and networking stack are optimized from the ground up to support the unique demands of the L1.
+
+Hyperliquid state execution is split into two broad components: HyperCore and the HyperEVM. HyperCore includes fully onchain perpetual futures and spot order books. Every order, cancel, trade, and liquidation happens transparently with one-block finality inherited from HyperBFT. HyperCore currently supports 200k orders / second, with throughput constantly improving as the node software is further optimized.
+
+The HyperEVM brings the familiar general-purpose smart contract platform pioneered by Ethereum to the Hyperliquid blockchain. With the HyperEVM, the performant liquidity and financial primitives of HyperCore are available as permissionless building blocks for all users and builders. See the HyperEVM documentation section for more technical details.
+
+/$[NextCore contributors](/hyperliquid-docs/about-hyperliquid/core-contributors)Last updated 3 months ago
+
+================================================================================
+
+# Core contributors
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid/core-contributors
+Extraction Method: playwright
+
+1. About Hyperliquid
+
+# Core contributors
+$Hyperliquid Labs is a core contributor supporting the growth of Hyperliquid, led by Jeff and iliensinc, who are classmates from Harvard. Other members of the team are from Caltech and MIT and previously worked at Airtable, Citadel, Hudson River Trading, and Nuro.
+
+The team used to do proprietary market making in crypto in 2020 and expanded into defi in the summer of 2022. Existing platforms were plagued with issues, such as poor market design, bad tech, and clunky UX. It was easy to make money trading on these protocols, but disappointing to see how far behind defi was compared to its centralized counterparts. The team set out to build a product that could solve these issues and provide users with a seamless trading experience.
+
+Designing a performant decentralized L1 with an order book DEX built-in requires an intimate understanding of quantitative trading, cutting-edge blockchain technology, and clean UX, which the team is well-positioned to deliver. The team actively engages with and listens to the community; you are welcome to join the Discord server to ask questions and share feedback.
+
+Lastly, Hyperliquid Labs is self-funded and has not taken any external capital, which allows the team to focus on building a product they believe in without external pressure.
+
+/$[PreviousAbout Hyperliquid](/hyperliquid-docs)[NextOnboarding](/hyperliquid-docs/onboarding)Last updated 3 months ago
+
+================================================================================
+
+# Onboarding
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding
+Extraction Method: playwright
+
+# Onboarding
+[How to start trading](/hyperliquid-docs/onboarding/how-to-start-trading)[How to use the HyperEVM](/hyperliquid-docs/onboarding/how-to-use-the-hyperevm)[Connect mobile via QR code](/hyperliquid-docs/onboarding/connect-mobile-via-qr-code)[Export your email wallet](/hyperliquid-docs/onboarding/export-your-email-wallet)[Testnet faucet](/hyperliquid-docs/onboarding/testnet-faucet)[PreviousCore contributors](/hyperliquid-docs/about-hyperliquid/core-contributors)[NextHow to start trading](/hyperliquid-docs/onboarding/how-to-start-trading)Last updated 8 months ago
+
+================================================================================
+
+# How to start trading
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/how-to-start-trading
+Extraction Method: playwright
+
+1. Onboarding
+
+# How to start trading
+$
+### What do I need to trade on Hyperliquid?
+You can trade on Hyperliquid with a normal defi wallet or by logging in with your email address.
+
+If you choose to use a normal defi wallet, you need:
+
+1. An EVM walletIf you don’t already have an EVM wallet (e.g., Rabby, MetaMask, WalletConnect, Coinbase Wallet), you can set one up easily at https://rabby.io/. After downloading a wallet extension for your browser, create a new wallet.Your wallet has a secret recovery phrase – anyone with access to your password or seed phrase can access your funds. Do not share your private key with anyone. Best practice is to record your seed phrase and store it in a safe physical location.
+2. CollateralUSDC and ETH (gas to deposit) on Arbitrum, orBTC on Bitcoin, ETH on Ethereum, or SOL or FARTCOIN on Solana, which can be traded for USDC on the Hyperliquid order books
+
+### How do I onboard to Hyperliquid?
+If you choose to log in with email:
+
+1. Click the "Connect" button and enter your email address. After you press "Submit," within a few seconds, a 6 digit code will be sent to your email. Type in the 6 digit code to login.
+2. Now you're connected. All that's left is to deposit. A new blockchain address is created for your email address. You can send USDC over Arbitrum, BTC over Bitcoin, ETH over Ethereum, or SOL or FARTCOIN over Solana. It’s easy to do from a centralized exchange or another defi wallet.
+
+If you choose to onboard with a defi wallet:
+
+1. Once you have an EVM wallet and collateral, go to https://app.hyperliquid.xyz/trade
+2. Click the “Connect” button and choose a wallet to connect. A pop-up will appear in your wallet extension asking you to connect to Hyperliquid. Press “Connect.”
+3. Click the “Enable Trading” button. A pop-up will appear in your wallet extension asking you to sign a gas-less transaction. Press "Sign."
+4. Deposit to Hyperliquid, choosing between USDC on Arbitrum, BTC on Bitcoin, ETH on Ethereum, and SOL or FARTCOIN on Solana. For USDC: enter the amount you want to deposit and click “Deposit.” Confirm the transaction in your EVM wallet. For BTC, ETH, SOL, and FARTCOIN: send the spot asset to the destination address shown. Note that only USDC is used as trading collateral, so you will have to sell this asset for USDC to trade perpetuals or other spot assets.
+5. You're now ready to trade
+
+$
+### How do I trade perpetuals on Hyperliquid?
+/$$With perpetual contracts, you use USDC as collateral to long or short the token instead of buying the token itself, like in spot trading.
+
+/$$
+1. Using the token selector, choose a token that you want to open a position in.
+2. Decide if you want to long or short that token. If you expect the token price to go up, you want to long. If you expect the token price to go down, you want to short.
+3. Use the slider or type in the size of your position. Position size = your leverage amount * your collateral
+4. Lastly, click Place Order. Click Confirm in the modal that appears. You can check the “Don’t show this again” box so you don’t have to confirm each order in the future.
+
+/$$
+### How do I bridge USDC onto Hyperliquid?
+/$$
+1. You will need ETH and USDC on the Arbitrum network, since Hyperliquid’s native bridge is between Hyperliquid and Arbitrum. ETH will only be used as gas for transactions to deposit USDC. Trading on Hyperliquid does not cost gas.You can use various bridges, such as https://bridge.arbitrum.io/, https://app.debridge.finance/, https://swap.mayan.finance/, https://app.across.to/bridge?, https://routernitro.com/swap, https://jumper.exchange/, and https://synapseprotocol.com/Alternatively, you can move funds directly to Arbitrum from a centralized exchange, if you’re already using one.
+2. Once you have ETH and USDC on Arbitrum, you can deposit by clicking the “Deposit” button on https://app.hyperliquid.xyz/trade
+
+/$$
+### How do I withdraw USDC from Hyperliquid?
+/$$
+1. On https://app.hyperliquid.xyz/trade, click the “Withdraw” button in the bottom right.
+2. Enter the amount of USDC you would like to withdraw and click “Withdraw to Arbitrum.” This transaction does not cost gas. There is a $1 withdrawal fee instead.
+
+/$/$[PreviousOnboarding](/hyperliquid-docs/onboarding)[NextHow to use the HyperEVM](/hyperliquid-docs/onboarding/how-to-use-the-hyperevm)Last updated 28 days ago
+
+================================================================================
+
+# How to use the HyperEVM
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/how-to-use-the-hyperevm
+Extraction Method: playwright
+
+1. Onboarding
+
+# How to use the HyperEVM
+$
+## For users:
+
+### How do I add the HyperEVM to my wallet extension?
+You can add the HyperEVM to your wallet extension by using Chainlist (https://chainlist.org/chain/999) or following these steps:
+
+In your wallet extension, click “Add Custom Network” and enter the information below:
+
+Chain ID: 999
+
+Network Name: Hyperliquid
+
+RPC URL: https://rpc.hyperliquid.xyz/evm
+
+Block explorer URL (optional):
+
+1. https://purrsec.com/
+2. https://hyperliquid.cloud.blockscout.com/
+
+(other explorers coming soon — many thanks to the community members building these)
+
+Currency Symbol: HYPE
+
+$
+### How do I move assets to and from the HyperEVM?
+/$$You can send assets to the HyperEVM from your Spot balances on HyperCore and vice versa by clicking the “Transfer to/from EVM” button on the Balances table of the Trade or Portfolio pages or clicking the "EVM <-> Core Transfer" button at the top of the Portfolio page.
+
+/$$You can also send your HYPE to 0x2222222222222222222222222222222222222222 from either your Spot balances or from the EVM to transfer. Note that this only works for HYPE; sending other assets will lead to them being lost. Each spot asset has a unique transfer address.
+
+/$$Sending from the HyperEVM to your Spot balances costs gas in HYPE on the HyperEVM. Sending from your Spot balances to the HyperEVM cost gas in HYPE on HyperCore (Spot).
+
+/$$/$$
+### What can I do on the HyperEVM?
+/$$Various teams are building applications, tooling, etc. on the HyperEVM. There are many community initiatives to track new releases on the HyperEVM, including:
+
+/$$https://www.hypurr.co/ecosystem-projects, https://hyperliquid.wiki/, https://data.asxn.xyz/dashboard/hyperliquid-ecosystem, and the #hyperevm-eco channel in https://discord.gg/hyperliquid
+
+/$$
+### How does the HyperEVM interact with the rest of the Hyperliquid blockchain?
+/$$Hyperliquid is one state with HyperCore state (e.g., perps, spot, order books, other trading features) and HyperEVM state. Because everything is secured by the same HyperBFT consensus, there will ultimately be seamless integration between the two. You can build an application on the HyperEVM involving lending, trading, yield generation, etc. That application can directly access the liquidity on the order books, so that defi has CEX-like functionality for the first time. The application token can also list on native Hyperliquid trading permissionlessly, so that trading happens on the same chain as building.
+
+/$$
+### Why does gas spike?
+/$$While the Hyperliquid native blockchain is one of the most performant, high throughput blockchains today, the HyperEVM was intentionally launched with lower initial throughput. Because HyperCore and the HyperEVM share the same state, it is technically risky to allow the HyperEVM to consume more bandwidth on initial launch. The HyperEVM throughput will be increased over time in a gradual technical rollout.
+
+/$$Gas spikes on any chain when there is more demand than supply of blockspace. The HyperEVM uses the same gas system as Ethereum and many L2s, where there is a base fee and a priority fee: https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1559.md
+
+/$$
+### Can I send HYPE on the HyperEVM to a centralized exchange?
+/$$First confirm with the CEX that they support the HyperEVM. Note that the HyperEVM is one part of the Hyperliquid blockchain. HyperCore (e.g., perps, spot, and other trading features) and the HyperEVM are separate parts of the same blockchain. Some CEXs support sending and receiving HYPE from Spot balances on HyperCore, but not the HyperEVM. Always remember to do a test transaction when you are trying something for the first time.
+
+/$$
+### How do I bridge assets to the HyperEVM from another chain?
+/$$There are many different bridges / swaps, including:
+
+/$$
+• LayerZero: https://www.hyperbridge.xyz/
+• DeBridge: https://app.debridge.finance/
+• Gas.zip: https://www.gas.zip/
+• Cortex for HYPE: https://cortexprotocol.com/agent?q=buy%20hype
+• Garden for BTC: https://app.garden.finance/
+• Mintify for ETH: https://mintify.xyz/crypto
+• USDT0 for USDT0: https://usdt0.to/transfer
+• Stargate for USDe: https://stargate.finance/bridge?srcChain=ethereum&srcToken=0x4c9EDD5852cd905f086C759E8383e09bff1E68B3&dstChain=hyperliquid&dstToken=0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34
+
+/$$
+## For builders:
+/$$
+### What can I build on the HyperEVM?
+/$$Any application from other chains can already be built with the limited launch. The HyperEVM is a fully functional EVM of its own. Other features live on testnet will gradually roll out to mainnet.
+
+/$$
+### How do I set up an RPC? What RPCs are available?
+/$$There is one rpc hosted at rpc.hyperliquid.xyz/evm
+
+/$$Other builders are launching their own as well. Users may run a node, but it is not a requirement to serve an RPC, as all data is uploaded real-time to S3. See python SDK for an example: https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/master/examples/evm_block_indexer.py
+
+/$$
+### How do I get gas on the HyperEVM?
+/$$The native token, HYPE, is the gas token on the HyperEVM. You can buy HYPE with USDC on Hyperliquid and then transfer from HyperCore to the HyperEVM. You can also use the bridges mentioned in How do I bridge assets to the HyperEVM from another chain?
+
+/$$
+### What version of the EVM is the HyperEVM based on?
+/$$Cancun without blobs
+
+/$$
+### What is the difference between the HyperEVM and other EVMs, like Ethereum?
+/$$Functionality is largely the same, which makes it easy to build similar tooling and applications. The main differences are:
+
+/$$
+1. Dual block system: fast small blocks and slow big blocks
+2. Interactions with the native side of the Hyperliquid state, providing a seamless onboarding for all Hyperliquid users to the HyperEVM
+
+/$$/$/$[PreviousHow to start trading](/hyperliquid-docs/onboarding/how-to-start-trading)[NextConnect mobile via QR code](/hyperliquid-docs/onboarding/connect-mobile-via-qr-code)Last updated 1 month ago
+
+================================================================================
+
+# Connect mobile via QR code
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/connect-mobile-via-qr-code
+Extraction Method: playwright
+
+1. Onboarding
+
+# Connect mobile via QR code
+$
+1. Connect via your wallet extension (e.g., Rabby, MetaMask) on desktop
+2. On your phone, click the "Connect" button and select the option "Link Desktop Wallet." You will be prompted to activate your camera and scan a QR code
+3. On your desktop, click the PC+mobile icon in the top right of the navigation bar and sign the pop-up in your wallet extension. A QR code will appear
+4. Use your phone camera to scan the QR code
+
+Now you can trade on the go with your phone.
+
+/$[PreviousHow to use the HyperEVM](/hyperliquid-docs/onboarding/how-to-use-the-hyperevm)[NextExport your email wallet](/hyperliquid-docs/onboarding/export-your-email-wallet)Last updated 8 months ago
+
+================================================================================
+
+# Export your email wallet
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/export-your-email-wallet
+Extraction Method: playwright
+
+1. Onboarding
+
+# Export your email wallet
+$As a reminder, the Hyperliquid bridge contract only accepts Arbitrum USDC sent over Arbitrum. If you accidentally send the wrong asset to your defi wallet:
+
+1. Make sure you are logged in with the same email address
+2. Click "Export Email Wallet" in the settings dropdown in the navigation bar
+3. Follow the steps in the pop-up to copy your private key
+4. Import your private key into the wallet extension of your choice
+
+/$[PreviousConnect mobile via QR code](/hyperliquid-docs/onboarding/connect-mobile-via-qr-code)[NextTestnet faucet](/hyperliquid-docs/onboarding/testnet-faucet)Last updated 3 months ago
+
+================================================================================
+
+# Testnet faucet
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/testnet-faucet
+Extraction Method: playwright
+
+1. Onboarding
+
+# Testnet faucet
+$To use the testnet faucet, you need to have deposited on mainnet with the same address. You can then claim 1,000 mock USDC from the testnet faucet: https://app.hyperliquid-testnet.xyz/drip
+
+/$[PreviousExport your email wallet](/hyperliquid-docs/onboarding/export-your-email-wallet)[NextHyperCore](/hyperliquid-docs/hypercore)Last updated 4 months ago
+
+================================================================================
+
+# HyperCore
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore
+Extraction Method: playwright
+
+# HyperCore
+[Overview](/hyperliquid-docs/hypercore/overview)[Bridge](/hyperliquid-docs/hypercore/bridge)[API servers](/hyperliquid-docs/hypercore/api-servers)[Clearinghouse](/hyperliquid-docs/hypercore/clearinghouse)[Oracle](/hyperliquid-docs/hypercore/oracle)[Order book](/hyperliquid-docs/hypercore/order-book)[Staking](/hyperliquid-docs/hypercore/staking)[Vaults](/hyperliquid-docs/hypercore/vaults)[Multi-sig](/hyperliquid-docs/hypercore/multi-sig)[PreviousTestnet faucet](/hyperliquid-docs/onboarding/testnet-faucet)[NextOverview](/hyperliquid-docs/hypercore/overview)Last updated 1 year ago
+
+================================================================================
+
+# Overview
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview
+Extraction Method: playwright
+
+1. HyperCore
+
+# Overview
+$
+### Consensus
+Hyperliquid is secured by HyperBFT, a variant of HotStuff consensus. Like most proof of stake chains, blocks are produced by validators in proportion to the native token staked to each validator.
+
+### Execution
+The Hyperliquid state is comprised of HyperCore and the general purpose HyperEVM.
+
+HyperCore include margin and matching engine state. Importantly, HyperCore does not rely on the crutch of off-chain order books. A core design principle is full decentralization with one consistent order of transactions achieved through HyperBFT consensus.
+
+### Latency
+Consensus currently uses an optimized consensus algorithm called HyperBFT, which is optimized for end-to-end latency. End-to-end latency is measured as duration between sending request to receiving committed response.
+
+For an order placed from a geographically co-located client, end-to-end latency has a median 0.2 seconds and 99th percentile 0.9 seconds. This performance allows users to port over automated strategies from other crypto venues with minimal changes and gives retail users instant feedback through the UI.
+
+### Throughput
+Mainnet currently supports approximately 200k orders/sec. The current bottleneck is execution. The consensus algorithm and networking stack can scale to millions of orders per second once the execution can keep up. There are plans to further optimize the execution logic once the need arises.
+
+/$[PreviousHyperCore](/hyperliquid-docs/hypercore)[NextBridge](/hyperliquid-docs/hypercore/bridge)Last updated 3 months ago
+
+================================================================================
+
+# Bridge
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/bridge
+Extraction Method: playwright
+
+1. HyperCore
+
+# Bridge
+$Deposits to the bridge are signed by the validators and are credited when more than 2/3 of the staking power has signed the deposit.
+
+Withdrawals from Hyperliquid are immediately deducted from the L1 balance, and validators sign the withdrawal as separate transactions. When 2/3 of the staking power has signed the withdrawal, an EVM transaction can be sent to the bridge to request the withdrawal.
+
+After a withdrawal is requested, there is a dispute period during which the bridge can be locked for a malicious withdrawal that does not match the Hyperliquid state. Cold wallet signatures of 2/3 of the stake-weighted validator set are required to unlock the bridge.
+
+After the dispute period, finalization transactions are sent, which distribute the USDC to the corresponding destination addresses. There is a similar mechanism to maintain the set of active validators and their corresponding stake on the bridge contract.
+
+Withdrawals do not require any Arbitrum ETH from the user. Instead, a withdrawal gas fee of 1 USDC is paid by the user on Hyperliquid to cover the Arbitrum gas costs of the validators.
+
+The bridge and its logic in relation to the L1 staking have been audited by Zellic. See the Hyperliquid Github repository for the full bridge code, and the Audits section for the audit reports.
+
+/$[PreviousOverview](/hyperliquid-docs/hypercore/overview)[NextAPI servers](/hyperliquid-docs/hypercore/api-servers)Last updated 3 months ago
+
+================================================================================
+
+# API servers
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/api-servers
+Extraction Method: playwright
+
+1. HyperCore
+
+# API servers
+$API servers listen to updates from a node and maintains the blockchain state locally. The API server serves information about this state and also forwards user transactions to the node. The API serves two sources of data, REST and Websocket.
+
+When user transactions are sent to an API server, they are forwarded to the connected node, which then gossips the transaction as part of the HyperBFT consensus algorithm. Once the transaction has been included in a committed block on the L1, the API server responds to the original request with the execution response from the L1.
+
+/$[PreviousBridge](/hyperliquid-docs/hypercore/bridge)[NextClearinghouse](/hyperliquid-docs/hypercore/clearinghouse)Last updated 3 months ago
+
+================================================================================
+
+# Clearinghouse
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/clearinghouse
+Extraction Method: playwright
+
+1. HyperCore
+
+# Clearinghouse
+$The perps clearinghouse is a component of the execution state on HyperCore. It manages the perps margin state for each address, which includes balance and positions.
+
+Deposits are first credited to an address's cross margin balance. Positions by default are also opened in cross margin mode. Isolated margin is also supported, which allows users to allocate margin towards a specific position, disassociating the liquidation risk of that position with all other positions.
+
+The spot clearinghouse analogously manages spot user state for each address, including token balances and holds.
+
+/$[PreviousAPI servers](/hyperliquid-docs/hypercore/api-servers)[NextOracle](/hyperliquid-docs/hypercore/oracle)Last updated 3 months ago
+
+================================================================================
+
+# Oracle
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/oracle
+Extraction Method: playwright
+
+1. HyperCore
+
+# Oracle
+$The validators are responsible for publishing spot oracle prices for each perp asset every 3 seconds. The oracle prices are used to compute funding rates. They are also a component in the mark price which is used for margining, liquidations, and triggering TP/SL orders.
+
+The spot oracle prices are computed by each validator as the weighted median of Binance, OKX, Bybit, Kraken, Kucoin, Gate IO, MEXC, and Hyperliquid spot prices for each asset, with weights 3, 2, 2, 1, 1, 1, 1, 1 respectively. Perps on assets which have primary spot liquidity on Hyperliquid (e.g. HYPE) do not include external sources in the oracle until sufficient liquidity is met. Perps on assets that have primary spot liquidity outside of Hyperliquid (e.g. BTC) do not include Hyperliquid spot prices in the oracle.
+
+The final oracle price used by the clearinghouse is the weighted median of each validator's submitted oracle prices, where the validators are weighted by their stake.
+
+/$[PreviousClearinghouse](/hyperliquid-docs/hypercore/clearinghouse)[NextOrder book](/hyperliquid-docs/hypercore/order-book)Last updated 3 months ago
+
+================================================================================
+
+# Order book
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/order-book
+Extraction Method: playwright
+
+1. HyperCore
+
+# Order book
+$HyperCore state includes an order book for each asset. The order book works in similarly to centralized exchanges. Orders are added where price is an integer multiple of the tick size, and size is an integer multiple of lot size. Orders are matched in price-time priority.
+
+Operations on order books for perp assets take a reference to the clearinghouse, as all positions and margin checks are handled there. Margin checks happen on the opening of a new order, and again for the resting side at the matching of each order. This ensures that the margining system is consistent despite oracle price fluctuations after the resting order is placed.
+
+One unique aspect of the Hyperliquid L1 is that the mempool and consensus logic are semantically aware of transactions that interact with HyperCore order books. Within a block, actions are sorted
+
+1. Actions that do not send GTC or IOC orders to any book
+2. Cancels
+3. Actions that send at least one GTC or IOC
+
+Within each category, actions are sorted in the order they were proposed by the block proposer. Modifies are categorized according to the new order they place.
+
+/$[PreviousOracle](/hyperliquid-docs/hypercore/oracle)[NextStaking](/hyperliquid-docs/hypercore/staking)Last updated 7 hours ago
+
+================================================================================
+
+# Staking
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking
+Extraction Method: playwright
+
+1. HyperCore
+
+# Staking
+$
+### Basics
+HYPE staking on Hyperliquid happens within HyperCore. Just as USDC can be transferred between perps and spot accounts, HYPE can be transferred between spot and staking accounts.
+
+Within the staking account, HYPE may be staked to any number of validators. Here and in other docs, delegate and stake are used interchangeably, as Hyperliquid only supports delegated proof of stake.
+
+Each validator has a self-delegation requirement of 10000 HYPE to become active. Once active, validators produce blocks and receive rewards proportional to their total delegated stake. Validators may charge a commission to their delegators. This commission cannot be increased unless the new commission is less than or equal to 1%. This prevents scenarios where a validator attracts a large amount of stake and then raises the commission significantly to take advantage of unaware stakers.
+
+Delegations to a particular validator have a lockup duration of 1 day. After this lockup, delegations may be partially or fully undelegated at any time. Undelegated balances instantly reflect in staking account balance.
+
+Transfers from spot account to staking account are instant. However, transfers from staking account to spot account have a 7 day unstaking queue. Most other proof of stake chains have a similar mechanism, which ensures that large-scale consensus attacks are penalized by slashing or social layer mechanisms. There is currently no automatic slashing implemented.
+
+As an example, if you initiate a staking to spot transfer of 100 HYPE at 08:00:00 UTC on March 11 and a transfer of 50 HYPE at 09:00:00 UTC on March 12, the 100 HYPE transfer will be finalized at 08:00:01 UTC on March 18 and the 50 HYPE transfer will be finalized at 09:00:01 UTC on March 19.
+
+The staking reward rate formula is inspired by Ethereum, where the reward rate is inversely proportional to the square root of total HYPE staked. At 400M total HYPE staked, the yearly reward rate is approximately 2.37% per year. Staking rewards come from the future emissions reserve.
+
+Rewards are accrued every minute and distributed to stakers every day. Rewards are redelegated automatically to the staked validator, i.e. compounded.
+
+### Technical Details
+The notion of a quorum is essential to modern proof of stake consensus algorithms such as HyperBFT. A quorum is any set of validators that has more than ⅔ of the total stake in the network. The operating requirement of consensus is that a quorum of stake is honest (non-Byzantine). Therefore it is an essential responsibility of every staker to only delegate to trusted validators.
+
+HyperBFT consensus proceeds in rounds, which is a fundamental discrete bundle of transactions along with signatures from a quorum of validators. Each round may be committed after certain conditions are met, after which it is sent to the execution state for processing. A key property of the consensus algorithm is that all honest nodes agree on the ordered list of committed rounds.
+
+Rounds may result in a new execution state block. Execution blocks are indexed by a separate increasing counter called height. Height only increments on consensus rounds with at least one transaction.
+
+The validator set evolves in epochs of 100000 rounds, which is approximately 90 minutes on mainnet. The validators and consensus stakes are static for each staking epoch.
+
+Validators may vote to jail peers that do not respond with adequate latency or frequency to the consensus messages of the voter. Upon receiving a quorum of jail votes, a validator becomes jailed and no longer participates in consensus. A jailed validator does not produce rewards for its delegators. A validator may unjail themselves by diagnosing and fixing the causes, subject to onchain unjailing rate limits. Note that jailing is not the same slashing, which is reserved for provably malicious behavior such as double-signing blocks at the same round.
+
+/$[PreviousOrder book](/hyperliquid-docs/hypercore/order-book)[NextVaults](/hyperliquid-docs/hypercore/vaults)Last updated 3 months ago
+
+================================================================================
+
+# Vaults
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults
+Extraction Method: playwright
+
+1. HyperCore
+
+# Vaults
+$Vaults are a powerful and flexible primitive built into HyperCore. Strategies running on vaults benefit from the same advanced features as the DEX, from liquidations of overleveraged accounts to high throughput market making strategies. No more depositing into vaults that simply rebalance two tokens.
+
+Anyone can deposit into a vault to earn a share of the profits. In exchange, the vault owner receives 10% of the total profits. (Note that protocol vaults do not have any fees or profit share). Vaults can be managed by an individual trader or automated by a market maker. All strategies come with their own risk, and users should carefully assess the risks and performance history of a vault before depositing.
+
+/$[PreviousStaking](/hyperliquid-docs/hypercore/staking)[NextProtocol vaults](/hyperliquid-docs/hypercore/vaults/protocol-vaults)Last updated 3 months ago
+
+================================================================================
+
+# Protocol vaults
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/protocol-vaults
+Extraction Method: playwright
+
+1. HyperCore
+2. Vaults
+
+# Protocol vaults
+$Hyperliquidity Provider (HLP) is a protocol vault that does market making and liquidations and receives a portion of trading fees.
+
+HLP democratizes strategies typically reserved for privileged parties on other exchanges. The community can provide liquidity for the vault and share its pnl. HLP is fully community-owned.
+
+The deposit lock-up period is 4 days. This means you can withdraw 4 days after your most recent deposit. E.g., if you deposited on Sep 14 at 08:00, you would be able to withdraw on Sep 18 at 08:00.
+
+For more information about HLP, see these blog posts:
+
+https://medium.com/@hyperliquid/hyperliquidity-provider-hlp-democratizing-market-making-bb114b1dff0f
+https://medium.com/@hyperliquid/hlp-update-3-months-in-42327abe3e57
+Note that the blog posts may not be up-to-date.
+
+/$[PreviousVaults](/hyperliquid-docs/hypercore/vaults)[NextFor vault leaders](/hyperliquid-docs/hypercore/vaults/for-vault-leaders)Last updated 3 months ago
+
+================================================================================
+
+# For vault leaders
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/for-vault-leaders
+Extraction Method: playwright
+
+1. HyperCore
+2. Vaults
+
+# For vault leaders
+$
+### What are the benefits of creating a vault as a leader?
+Vault leaders receive a 10% profit share for managing the vault. Vaults can be a great way for a trader to share strategies with his or her community.
+
+### How do I create a vault?
+Anyone can create a vault:
+
+1. Choose a name and write a description for your vault. Note that this cannot be changed later.
+2. Deposit a minimum of 100 USDC into your vault.
+
+Creating a vault requires a 100 USDC gas fee, which is distributed to the protocol in the same manner as trading fees.
+
+To ensure vault leaders have skin in the game, you must maintain ≥5% of the vault at all times. You cannot withdraw from your vault if it would cause your share to fall below 5%.
+
+### How do I manage my vault?
+On the Trade page, select the address dropdown in the navigation bar. Select the vault you want to trade on behalf of in the dropdown. Now, all trades you make will apply to your vault, and everything on the Trade page will reflect your vault.
+
+To switch back to your personal account, select "Master" at the top of the address dropdown.
+
+### How do I close my vault?
+On your vault’s dedicated page, click the Leader Actions dropdown and select “Close Vault”. A modal will appear to confirm that you want to close your vault. All positions must be closed before the vault can close. All depositors will receive their share of the vault when it is closed.
+
+### What happens to open positions in a vault when someone withdraws?
+$When someone withdraws from a vault, if there is enough initial margin to keep the open positions according to the leverages set, the withdrawal does not affect open positions.
+
+/$$If there is not enough initial margin for the open positions, a proportional amount of the withdrawal is closed for all open positions. For example, if a user comprised 10% of the vault’s total deposits, 10% of all open positions would be closed when they withdraw. This way, the liquidation price of any open orders stays in a similar range.
+
+/$$Vault leaders can also set vaults to always proportionally close positions on withdrawals to maintain similar liquidation prices for positions.
+
+/$$Open orders that are using margin will be canceled when there is insufficient margin for a withdrawal. Orders will be canceled in increasing order of margin used.
+
+/$/$[PreviousProtocol vaults](/hyperliquid-docs/hypercore/vaults/protocol-vaults)[NextFor vault depositors](/hyperliquid-docs/hypercore/vaults/for-vault-depositors)Last updated 3 months ago
+
+================================================================================
+
+# For vault depositors
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/for-vault-depositors
+Extraction Method: playwright
+
+1. HyperCore
+2. Vaults
+
+# For vault depositors
+$
+### What are the benefits of depositing into a vault?
+By depositing, you earn a share of the profits, or losses, of the vault. If there are specific traders you admire or support, you can deposit into their vault to get exposure to their trading strategies.
+
+Let’s say you deposit 100 USDC into a vault, whose total deposits are 900 USDC. The vault total is now 1,000 USDC, and you represent 10% of the vault. Over time, the vault grows to be 2,000 USDC, while no one else has deposited or withdrawn from the vault. You withdraw 200 USDC (10%) less 10 USDC (10% profit share to the leader), which totals 190 USDC. There may be some slippage as you withdraw and open positions are closed.
+
+Note that trading is inherently risky, and vaults’ past performance is not a guarantee of future returns.
+
+### How do I find a vault to deposit into?
+On https://app.hyperliquid.xyz/vaults, you can view statistics of different vaults, including APY and total deposits (TVL).
+
+You can click on a specific vault to see more information, such as pnl, max drawdown, volume, open positions, and trade history. You can see how many people have deposited into the vault and for how long they’ve been supporting the vault.
+
+### How do I deposit into a vault?
+Depositing into a vault is simple. On a vault’s dedicated page, enter the amount you would like to deposit and click “Deposit.”
+
+### How do I check the performance of vaults I’ve deposited into?
+You can track any vault’s performance on its dedicated page. Select the “Your Performance” heading to see how your deposits have performed.
+
+On the Portfolio page, you’ll find your total balance across all vaults.
+
+### How do I withdraw from a vault?
+Withdrawing is as simple as depositing. On a vault’s dedicated page, click the Withdraw heading, then enter the amount you’d like to withdraw and click “Withdraw.”
+
+$HLP has a lock-up period of 4 days. User vaults have a lock-up period of 1 day.
+
+/$/$[PreviousFor vault leaders](/hyperliquid-docs/hypercore/vaults/for-vault-leaders)[NextMulti-sig](/hyperliquid-docs/hypercore/multi-sig)Last updated 3 months ago
+
+================================================================================
+
+# Multi-sig
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/multi-sig
+Extraction Method: playwright
+
+1. HyperCore
+
+# Multi-sig
+Advanced Feature
+
+$HyperCore supports native multi-sig actions. This allows multiple private keys to control a single account for additional security. Unlike other chains, multi-sig is available as a built-in primitive on HyperCore as opposed to relying on smart contracts.
+
+The multi-sig workflow is described below:
+
+• To convert a user to a multi-sig user, the user sends a ConvertToMultiSigUser action with the authorized users and the minimum required number of authorized users required to sign an action. Authorized users must be existing users on Hyperliquid. Once a user has been converted into a multi-sig user, all its actions must be sent via multi-sig.
+• To send an action, each authorized user must sign a payload to produce a signature. A MultiSig action wraps around any normal action and includes a list of signatures from authorized users.
+• The MutiSig payload also contains the target multi-sig user and the authorized user who will ultimately send the MultiSig action to the blockchain. The sender of the final action is also known as the leader (transaction lead address) of the multi-sig action.When a multi-sig action is sent, only the nonce set of the authorized user who sent the transaction is validated and updated.Similarly to normal actions, the leader can also be an API wallet of an authorized user. In this case, the nonce of the API wallet is checked and updated.
+• A multi-sig user's set of authorized users and/or the threshold may be updated by sending a MultiSig action wrapping aConvertToMultiSigUser action describing the new state.
+• A multi-sig user can be converted back to a normal user by sending a ConvertToMultiSigUser via multi-sig. In this case, the set of authorized users can be set to empty and conversion to normal user will be performed.
+
+Miscellaneous notes:
+
+• The leader (transaction lead address) must be an authorized user, not the multi-sig account
+• Each signature must use the same information, e.g., same nonce, transaction lead address, etc.
+• The leader must collect all signatures before submitting the action
+• A user can be a multi-sig user and an authorized user for another multi-sig user at the same time. A user may be an authorized user for multiple multi-sig users. The maximum allowed number of authorized users for a given multi-sig user is 10.
+
+Important for HyperEVM users: Converting a user to a multi-sig still leaves the HyperEVM user controllable by the original wallet. In general, multi-sig users should not interact with the HyperEVM before or after conversion.
+
+See the Python SDK for code examples.
+
+/$[PreviousFor vault depositors](/hyperliquid-docs/hypercore/vaults/for-vault-depositors)[NextHyperEVM](/hyperliquid-docs/hyperevm)Last updated 18 days ago
+
+================================================================================
+
+# HyperEVM
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm
+Extraction Method: playwright
+
+# HyperEVM
+$The Hyperliquid blockchain features two key parts: HyperCore and HyperEVM. The HyperEVM is not a separate chain, but rather, secured by the same HyperBFT consensus as HyperCore. This lets the HyperEVM interact directly with parts of HyperCore, such as spot and perp order books.
+
+### What can I do on the HyperEVM?
+Explore directories of apps, tools, and more built by community members: HypurrCo, ASXN, and Hyperliquid.wiki. Visit the HyperEVM onboarding FAQ for more questions.
+
+### Why build on the HyperEVM?
+Builders can plug into a mature, liquid, and performant onchain order books with HyperCore + HyperEVM on Hyperliquid. In addition, Hyperliquid has a captive audience of users who want to be at the forefront of financial change; they are excited to try new applications and conduct finance onchain. See the HyperEVM developer section for more technical details and tools for HyperEVM builders for resources.
+
+As one example, a project XYZ could deploy an ERC20 contract on the HyperEVM using standard EVM tooling and deploy a corresponding spot asset XYZ permissionlessly in the HyperCore spot auction. Once the HyperCore token and HyperEVM contract are linked, users can use the same XYZ token on HyperEVM applications and trade it with on the native spot order book. This has two key improvements compared to CEX listings: 1) The entire process is permissionless, with no behind-the-scenes negotiations for preferential treatment and 2) There is no bridging risk between HyperCore and HyperEVM as one unified state. Trading and building on the same chain is a 10x product improvement over CEXs.
+
+As another example, a lending protocol could set up a pool contract that accepts token XYZ as collateral and lends out another token ABC to the borrower. To determine the liquidation threshold, the lending smart contract can read XYZ/ABC prices directly from the HyperCore order books using a read precompile. For a Solidity developer, this is as simple as calling a built-in function. Suppose the borrower's position requires liquidation. The lending smart contract can send orders directly swapping XYZ and ABC on the HyperCore order books using a write system contract. Again, this is a simple built-in function in Solidity. In a few lines of code, the lending protocol has implemented protocolized liquidations similar to how perps function on HyperCore. A theme of the HyperEVM is to abstract away the deep liquidity on HyperCore as a building block for arbitrary user applications.
+
+### What stage is the HyperEVM in?
+The HyperEVM is in the alpha stage. There are three reasons behind this gradual roll-out approach.
+
+First, this stays true to Hyperliquid’s “no insiders” principle; everyone has equal access and starts on a level playing field. The tradeoff is that HyperEVM did not launch with the same tooling you might see on other chains, since no one is given a heads up nor paid for an integration or marketing. These short term obstacles are worth it to be a fair, credibly neutral platform in the long-run.
+
+Second, a gradual roll-out is the safest way to upgrade a complex system doing billions of dollars of volume a day and protect against performance degradation or downtime.
+
+Third, shipping an MVP and iterating live with user feedback allows development to adjust more nimbly. Testnets are useful for technical testing, but systems can only be hardened through real economic use.
+
+As such, higher throughput and write system contracts are not live on mainnet yet, but will be in due time.
+
+/$[PreviousMulti-sig](/hyperliquid-docs/hypercore/multi-sig)[NextTools for HyperEVM builders](/hyperliquid-docs/hyperevm/tools-for-hyperevm-builders)Last updated 1 month ago
+
+================================================================================
+
+# Tools for HyperEVM builders
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm/tools-for-hyperevm-builders
+Extraction Method: playwright
+
+1. HyperEVM
+
+# Tools for HyperEVM builders
+$EVM RPCs
+
+• Mainnet: https://rpc.hyperliquid.xyz/evm
+• Testnet: https://rpc.hyperliquid-testnet.xyz/evm
+• HypurrScan: http://rpc.hypurrscan.io
+• Stakely: https://hyperliquid-json-rpc.stakely.io
+• Quicknode: https://www.quicknode.com/chains/hyperliquid
+• Chainstack: https://chainstack.com/build-better-with-hyperliquid/
+
+EVM RPCs with archive node support
+
+• HypeRPC by Imperator: https://hyperpc.app/
+• Proof Group: https://www.purroofgroup.com/
+• Altitude - https://rpc.reachaltitude.xyz/
+
+Native gas
+
+• Courtesy the HyperEVM onboarding FAQ
+• Gas.zip: https://www.gas.zip/
+• DeBridge: https://app.debridge.finance/
+• Cortex: https://cortexprotocol.com/agent?q=buy%20hype
+
+Big block/small block toggle
+
+$
+• https://hyperevm-block-toggle.vercel.app
+
+/$$Python SDK example
+
+/$$
+• https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/master/examples/basic_evm_use_big_blocks.py
+
+/$$Oracles
+
+/$$
+• Pyth: https://docs.pyth.network/price-feeds/contract-addresses/evm
+• Stork: https://docs.stork.network/resources/contract-addresses/evm#hyperevm
+• Redstone: https://app.redstone.finance/app/feeds/?page=1&sortBy=popularity&sortDesc=false&perPage=32&networks=999,998
+• Blocksense: https://coda.io/@georgi-zlatarev/blocksense-hyperevm-price-feeds
+
+/$$Crosschain messaging
+
+/$$
+• LayerZero: https://docs.layerzero.network/v2/deployments/deployed-contracts?chains=hyperliquid
+• DeBridge: https://docs.debridge.finance/the-debridge-messaging-protocol/deployed-contracts#evm-chains
+• Hyperlane: https://docs.hyperlane.xyz/docs/reference/default-ism-validators
+
+/$$Indexing / subgraphs
+
+/$$
+• Goldsky: https://docs.goldsky.com/chains/hyperevm
+• Allium: https://docs.allium.so/historical-chains/supported-blockchains/hyperliquid
+• SQD: https://docs.sqd.ai/hyperliquid-support/
+
+/$$SAFE multi-sig instances
+
+/$$
+• Den: https://safe.onchainden.com/welcome
+• Palmera: https://x.com/palmera_dao/status/1899460307401019488
+
+/$$MPC multi-sig
+
+/$$
+• Fireblocks: https://www.fireblocks.com/integrations/protocols/
+• Tholos: https://www.tholos.app/
+
+/$$Smart contract tooling
+
+/$$
+• Gelato: https://docs.gelato.network/web3-services
+
+/$$Account abstraction
+
+/$$
+• ZeroDev: https://docs.zerodev.app/
+
+/$/$[PreviousHyperEVM](/hyperliquid-docs/hyperevm)[NextHyperliquid Improvement Proposals (HIPs)](/hyperliquid-docs/hyperliquid-improvement-proposals-hips)Last updated 20 days ago
+
+================================================================================
+
+# Hyperliquid Improvement Proposals (HIPs)
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips
+Extraction Method: playwright
+
+# Hyperliquid Improvement Proposals (HIPs)
+[HIP-1: Native token standard](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard)[HIP-2: Hyperliquidity](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-2-hyperliquidity)[HIP-3: Builder-Deployed Perpetuals](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals)[Frontend checks](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/frontend-checks)[PreviousTools for HyperEVM builders](/hyperliquid-docs/hyperevm/tools-for-hyperevm-builders)[NextHIP-1: Native token standard](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard)
+
+================================================================================
+
+# HIP-1: Native token standard
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard
+Extraction Method: playwright
+
+1. Hyperliquid Improvement Proposals (HIPs)
+
+# HIP-1: Native token standard
+$HIP-1 is a capped supply fungible token standard. It also features onchain spot order books between pairs of HIP-1 tokens.
+
+The sender of the token genesis transaction will specify the following:
+
+1. name: human readable, maximum 6 characters, no uniqueness constraints.
+2. weiDecimals: the conversion rate from the minimal integer unit of the token to a human-interpretable float. For example, ETH on EVM networks has weiDecimals = 18 and BTC on Bitcoin network has weiDecimals = 8.
+3. szDecimals: the minimum tradable number of decimals on spot order books. In other words, the lot size of the token on all spot order books will be 10 ** (weiDecimals - szDecimals). It is required that szDecimals + 5 <= weiDecimals.
+4. maxSupply: the maximum and initial supply. The supply may decrease over time due to spot order book fees or future burn mechanisms.
+5. initialWei: optional genesis balances specified by the sender of the transaction. This could include a multisig treasury, an initial bridge mint, etc.
+6. anchorTokenWei the sender of the transaction can specify existing HIP-1 tokens to proportionally receieve genesis balances.
+7. hyperliquidityInit: parameters for initializing the Hyperliquidity for the USDC spot pair. See HIP-2 section for more details.
+
+The deployment transaction of the token will generate a globally unique hash by which the execution logic will index the token.
+
+### Gas cost for deployment
+Like all transactions, gas costs will ultimately be paid in the native Hyperliquid token. Currently, the following gas cost is in HYPE.
+
+1. The gas cost of deployment is decided through a dutch auction with duration 31 hours. In this period, the deployment gas decreases linearly from initial_price to 500 HYPE . The initial price is 500 HYPE if the last auction failed to complete, otherwise 2 times the last gas price.
+2. Genesis to existing anchor tokens holders are proportional to balance - 1e-6 * anchorTokenMaxSupplyat the time of the deployed token's genesis. If this value is negative, no genesis tokens are received. In particular, this means genesis holders must hold at least 0.0001% of the anchor token's max supply at genesis to be included in the deployed token's genesis.
+3. Potential workaround for constraint (2): a small initial USDC gas fee (value TBD) for the initial state update of each (address, token) pair, either through trading or transfer. Further trades and transfers to initialized ledgers are gas free within the standard Hyperliquid fill rate conditions.
+
+### IMPORTANT GAS DETAILS:
+$The only time-sensitive step of the process is the very first step of deploying the token, where the deployer specifies name, szDecimals, and weiDecimals. This step is when the gas is charged and the token is locked in. It is recommended to take all the necessary time after this step to reduce errors. There is no time limit once the gas is paid.
+
+/$$Deployment is a complex multi-stage process, and it is possible to get in a state where your deployment is stuck. For example, Hyperliquidity and total supply may be incompatible. It is the deployer's responsibility to try the exact deployment on testnet first: https://app.hyperliquid-testnet.xyz/deploySpot. Gas cannot be refunded if the deployment is stuck.
+
+/$$
+### USDC
+/$$USDC is currently used for all perps margining. With HIP-1, USDC also becomes a spot token with an atomic transfer between perps and spot wallet USDC. Spot USDC has szDecimals = weiDecimals = 8 to allow for a wide range of HIP-1 token prices.
+
+/$$
+### Spot trading
+/$$HIP-1 tokens trade on order books parametrized by base and quote tokens, where limit orders are commitments to exchange sz * 10 ** (weiDecimalsBase - szDecimalsBase) units of the base token for px * sz * 10 ** (weiDecimalsQuote - szDecimalsQuote) units of the quote token. Any HIP-1 token will be initialized with a native spot order book where the quote token is Spot USDC. Trading of arbitrary pairs of native tokens can be enabled in the future.
+
+/$$
+### Trading fees
+/$$Native spot and perps order books share the same volume-based fee schedule for each address. Fees collected in non-USDC HIP-1 native tokens are currently burned as there is no mechanism implemented to accrue these to HLP. In the future, token fees could accrue to the respective Hyperliquidity strategy, native token stakers, or otherwise.
+
+/$$
+### Spot dust conversion
+/$$Spot dusting occurs once a day at 00:00 UTC. All spot balances that are less than 1 lot size with notional value <= 1 USD will be dusted. Here, the notional value is computed as the prevailing mid price of the token against USDC, times the token balance. All users’ dust across a token is aggregated, and a market sell order is automatically submitted to the book. If the aggregate dust is smaller than one lot size, then that dust is burned. Otherwise, the USDC from the successfully converted dust will be allocated back to all dusted users on a weighted basis, where the weighting is equal to the user’s fraction of the aggregate dust.
+
+/$$Dusting will not occur if 1) the book is one-sided or 2) the amount of notional dust is too high such that the book would be impacted by this operation. For PURR, this is 10000 USDC; for all other tokens, this is 3000 USDC. Note: the amount of USDC received may be less than the notional amount computed from the mid because of slippage incurred while dusting or if there was insufficient liquidity to convert the total dust across all users.
+
+/$/$[PreviousHyperliquid Improvement Proposals (HIPs)](/hyperliquid-docs/hyperliquid-improvement-proposals-hips)[NextHIP-2: Hyperliquidity](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-2-hyperliquidity)Last updated 28 days ago
+
+================================================================================
+
+# HIP-2: Hyperliquidity
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-2-hyperliquidity
+Extraction Method: playwright
+
+1. Hyperliquid Improvement Proposals (HIPs)
+
+# HIP-2: Hyperliquidity
+$
+### Motivation
+Though HIP-1 is sufficient as a permissionless token standard, in practice it is often crucial to bootstrap liquidity. One of Hyperliquid's core design principles is that liquidity should be democratized. For perps trading, HLP can quote deep and tight liquidity based on CEX perp and spot prices, but a new model is needed for HIP-1 tokens that are in early phases of price discovery.
+
+Hyperliquidity is inspired by Uniswap, while interoperating with a native onchain order book to support sophisticated order book liquidity from end users. HIP-2 is a fully decentralized onchain strategy that is part of Hyperliquid's block transition logic. Unlike conventional automated order book strategies, there are no operators. The strategy logic is secured by the same consensus that operates the order book itself.
+
+Hyperliquidity is parametrized by
+
+1. spot: a spot order book asset with USDC quote returned by a deployment of HIP-1
+2. startPx: the initial price of the range
+3. nOrders: the number of orders in the range
+4. orderSz: the size of a full order in the range
+5. nSeededLevels: the number of levels that begin as bids instead of asks. Note that for each additional bid level added by incrementing nSeededLevels the deployer needs to fund Hyperliquidity with px * sz worth of USDC. For fixed nOrders, increasing seeded levels decreases the total supply because it reduces the genesis supply of Hyperliquidity.
+
+Each Hyperliquidity strategy has a price range defined recursively px_0 = startPx, px_i = round(px_{i-1} * 1.003). The strategy updates on every block where the block time is at least 3 seconds since the previous update block. After each update:
+
+1. Strategy targets nFull = floor(balance / orderSz) full ask orders and a balance % orderSz partial ask order if the partial order is nonzero. To the extent that ALO orders are not rejected, these orders are ensured.
+2. Each fully filled tranche is modified to an order of side orderSz on the side with available balance, with the exception of the single partial order from (1) if it exists.
+
+The resulting strategy guarantees a 0.3% spread every 3 seconds. Like smart-contract based pools on general purpose chains, Hyperliquidity requires no maintenance in the form of user transactions. One key improvement is that Hyperliquidity participates in a general purpose order book. Active liquidity providers can join in liquidity provision alongside Hyperliquidity at any time, allowing markets to adapt to increasing demand for liquidity.
+
+/$[PreviousHIP-1: Native token standard](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard)[NextHIP-3: Builder-Deployed Perpetuals](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals)Last updated 3 months ago
+
+================================================================================
+
+# HIP-3: Builder-Deployed Perpetuals
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals
+Extraction Method: playwright
+
+1. Hyperliquid Improvement Proposals (HIPs)
+
+# HIP-3: Builder-Deployed Perpetuals
+Advanced feature: Testnet-only
+
+$The Hyperliquid protocol will support builder-deployed perps (HIP-3), a key milestone toward fully decentralizing the perp listing process. An MVP of this feature is live on testnet. Feedback is appreciated during this testing phase. Note that numbers and specifications below are not finalized. Builder-deployed perps share many features with HyperCore spot deployments:
+
+1. Deployments allocate new performant onchain orderbooks on HyperCore.
+2. Deployment gas is paid through a Dutch auction every 31 hours. A difference is that HYPE is the gas token used for perp deployments.
+3. Deployers can set a fee share of up to 50%. A difference is that the deployer can configure additional fees on top of the base fee rate. Fee share applies to the total configured fee.
+4. Deployments are fully permissionless.
+
+The deployer of a perp market is also responsible for
+
+1. Market definition, including the oracle definition and contract specifications
+2. Market operation, including setting oracle prices, leverage limits, and settling the market if needed
+
+Perp deployment composes with HyperCore multisig to support protocolized market deployment and operation.
+
+To ensure high quality markets and protect users, deployers must maintain 1M staked HYPE. In the event of malicious market operation, validators have the authority to slash the deployer’s stake by conducting a stake-weighted vote during the deployer’s 7-day unstaking queue.
+
+/$[PreviousHIP-2: Hyperliquidity](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-2-hyperliquidity)[NextFrontend checks](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/frontend-checks)Last updated 1 month ago
+
+================================================================================
+
+# Frontend checks
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/frontend-checks
+Extraction Method: playwright
+Components: code_block(4)
+
+1. Hyperliquid Improvement Proposals (HIPs)
+
+# Frontend checks
+$There are many ways to reach invalid configurations during the spot deploy process. To avoid this, deployers can try intended deployments on testnet first. For automated deployment integrations, the following is a list of client-side checks that may be helpful.
+
+### Token Deployment
+Copy
+```
+if (szDecimals === undefined || weiDecimals === undefined) {
+      displayAlert(
+        "Size decimals and Wei decimals must be specified.",
+        "error"
+      );
+      return;
+    }
+    if (szDecimals > 2 || szDecimals < 0) {
+      displayAlert("Size decimals must be between 0 and 2.", "error");
+      return;
+    }
+    if (weiDecimals > 8 || weiDecimals < 0) {
+      displayAlert("Wei decimals must be between 0 and 8.", "error");
+      return;
+    }
+    if (szDecimals + 5 > weiDecimals) {
+      displayAlert("weiDecimals must be at least szDecimals + 5.", "error");
+      return;
+    }
+```
+
+$
+### Set Deployer Trading Fee Share
+/$$Copy
+```
+if (deployerTradingFeeShare === undefined) {
+      displayAlert("Deployer trading fee share must be specified.", "error");
+      return;
+    }
+  
+    if (deployerTradingFeeShare < 0 || deployerTradingFeeShare > 100) {
+      displayAlert(
+        "Deployer trading fee share must be between 0 and 100.",
+        "error"
+      );
+      return;
+    }
+```
+
+/$$
+### User and Anchor Token Genesis
+/$$Copy
+```
+if (blacklistUser !== "") {
+      if (amount !== "" || user !== "" || existingToken !== undefined) {
+        displayAlert("Can only specify blacklist user by itself.", "error");
+        return;
+      }
+    } else {
+      if (amount.toString().length > 19) {
+        displayAlert(`Can only enter up to 19 digits for Amount.`, "error");
+        return;
+      }
+
+      const hypotheticalTotalSupply =
+        BigInt(activeTokenDeployState?.totalGenesisBalanceWei ?? 0) +
+        BigInt(amount);
+
+      if (hypotheticalTotalSupply > MAX_UINT_64 / BigInt(2)) {
+        displayAlert(
+          "Total supply would be too large with this addition",
+          "error"
+        );
+        return;
+      }
+
+      const minStartPrice = getMinStartPrice(szDecimals);
+      if (
+        minStartPrice *
+          Number(formatUnits(hypotheticalTotalSupply, weiDecimals)) >
+        MAX_MARKET_CAP_MILLIONS_START * 1e6
+      ) {
+        displayAlert(
+          "Total supply would be too large even at smallest possible Hyperliquidity initial price",
+          "error"
+        );
+        return;
+      }
+
+      if (
+        (!isAddress(user) && existingToken === undefined) ||
+        (isAddress(user) && existingToken !== undefined)
+      ) {
+        displayAlert(
+          "Exactly one of user or existing token must be specified.",
+          "error"
+        );
+        return;
+      }
+
+      if (user.toLowerCase() === HYPERLIQUIDITY_USER) {
+        displayAlert(
+          "Cannot assign genesis balance to hyperliquidity user",
+          "error"
+        );
+        return;
+      }
+    }
+
+    if (!activeTokenDeployState || activeTokenDeployState.token === undefined) {
+      displayAlert(
+        "Need to handle fetching previously created token.",
+        "error"
+      );
+      return;
+    }
+
+    const minWei = getWei(100000, activeTokenDeployState.spec.weiDecimals);
+    if (
+      existingToken !== undefined &&
+      !isAddress(user) &&
+      BigInt(amount) < BigInt(minWei)
+    ) {
+      displayAlert(
+        `Using an existing token as anchor token for genesis requires a minimum amount of 100,000 ${activeTokenDeployState.spec.name} (wei=${minWei}).`,
+        "error"
+      );
+      return;
+    }
+```
+
+/$$
+### Hyperliquidity
+/$$Copy
+```
+const PX_GAP = 0.003;
+    const MAX_N_ORDERS = 4000;
+    const MAX_MARKET_CAP_BILLIONS_END = 100;
+    const MIN_MARKET_CAP_BILLIONS_END = 1;
+    const MAX_MARKET_CAP_MILLIONS_START = 10;
+    const MAX_UINT_64 = BigInt("18446744073709551615");
+
+    if (
+      startPx === undefined ||
+      orderSz === undefined ||
+      orderCount === undefined ||
+      nSeededLevels === undefined
+    ) {
+      displayAlert(
+        "Lowest price, order size, number of orders and number of seeded levels must be specified.",
+        "error"
+      );
+      return;
+    }
+
+    const minStartPx = getMinStartPx(szDecimals);
+    if (startPx < minStartPx) {
+      displayAlert(
+        `First order price must be at least ${roundPx(
+          minStartPx,
+          szDecimals,
+          true
+        )}`,
+        "error"
+      );
+      return;
+    }
+
+    if (startPx * orderSz < 1) {
+      displayAlert("First order size must be at least 1 USDC", "error");
+      return;
+    }
+
+    if (!activeTokenDeployState || activeTokenDeployState.spots.length === 0) {
+      displayAlert(
+        "Unexpected error: spot and token should already be registered.",
+        "error"
+      );
+      return;
+    }
+
+    const pxRange = Math.ceil(Math.pow(1 + PX_GAP, orderCount));
+    const endPx = startPx * pxRange;
+    // 1e9 instead of 1e8 because backend checks against u64::MAX / 10
+    if (
+      pxRange > 1_000_000 ||
+      hyperliquidityTotalWei > MAX_UINT_64 ||
+      endPx * orderSz * 1e9 > MAX_UINT_64
+    ) {
+      displayAlert(
+        "Total Hyperliquidity token allocation is too large.",
+        "error"
+      );
+      return;
+    }
+
+    const minTotalGenesisBalanceSz = 100_000_000;
+    if (totalSupply * Math.pow(10, szDecimals) < minTotalGenesisBalanceSz) {
+      displayAlert(
+        `Total genesis balance must be at least ${minTotalGenesisBalanceSz} lots (minimal tradeable units, i.e. one lot is 0.01 if szDecimals is 2)`,
+        "error"
+      );
+      return;
+    }
+
+    const endMarketCap = totalSupply * endPx;
+    if (endMarketCap > MAX_MARKET_CAP_BILLIONS_END * 1e9) {
+      displayAlert(
+        `Market cap must be <${MAX_MARKET_CAP_BILLIONS_END}B USDC at Hyperliquidity end price`,
+        "error"
+      );
+      return;
+    }
+
+    if (endMarketCap < MIN_MARKET_CAP_BILLIONS_END * 1e9) {
+      displayAlert(
+        `Market cap must be >${MIN_MARKET_CAP_BILLIONS_END}B USDC at Hyperliquidity end price`,
+        "error"
+      );
+      return;
+    }
+
+    if (totalSupply * startPx > MAX_MARKET_CAP_MILLIONS_START * 1e6) {
+      displayAlert(
+        `Market cap must be <${MAX_MARKET_CAP_MILLIONS_START}M USDC at Hyperliquidity start price`,
+        "error"
+      );
+      return;
+    }
+
+    if (orderCount < 10) {
+      displayAlert("Hyperliquidity must have at least 10 orders", "error");
+      return;
+    }
+
+    if ((orderSz * orderCount) / totalSupply <= 0.01) {
+      displayAlert("Hyperliquidity must be >1% of total supply", "error");
+      return;
+    }
+    
+    if (usdcNeeded > webData.clearinghouseState.withdrawable) {
+      displayAlert(
+        "Insufficient perps USDC to deploy seeded levels",
+        "error"
+      );
+      return;
+    }
+```
+
+/$/$[PreviousHIP-3: Builder-Deployed Perpetuals](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals)[NextTrading](/hyperliquid-docs/trading)Last updated 4 days ago
+
+================================================================================
+
+# Trading
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading
+Extraction Method: playwright
+
+# Trading
+[Perpetual assets](/hyperliquid-docs/trading/perpetual-assets)[Contract specifications](/hyperliquid-docs/trading/contract-specifications)[Margin tiers](/hyperliquid-docs/trading/margin-tiers)[Fees](/hyperliquid-docs/trading/fees)[Builder codes](/hyperliquid-docs/trading/builder-codes)[Order book](/hyperliquid-docs/trading/order-book)[Order types](/hyperliquid-docs/trading/order-types)[Take profit and stop loss orders (TP/SL)](/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl)[Margining](/hyperliquid-docs/trading/margining)[Liquidations](/hyperliquid-docs/trading/liquidations)[Entry price and pnl](/hyperliquid-docs/trading/entry-price-and-pnl)[Funding](/hyperliquid-docs/trading/funding)[Miscellaneous UI](/hyperliquid-docs/trading/miscellaneous-ui)[Auto-deleveraging](/hyperliquid-docs/trading/auto-deleveraging)[Robust price indices](/hyperliquid-docs/trading/robust-price-indices)[Self-trade prevention](/hyperliquid-docs/trading/self-trade-prevention)[Portfolio graphs](/hyperliquid-docs/trading/portfolio-graphs)[Hyperps](/hyperliquid-docs/trading/hyperps)[Market making](/hyperliquid-docs/trading/market-making)[PreviousFrontend checks](/hyperliquid-docs/hyperliquid-improvement-proposals-hips/frontend-checks)[NextPerpetual assets](/hyperliquid-docs/trading/perpetual-assets)Last updated 1 year ago
+
+================================================================================
+
+# Perpetual assets
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/perpetual-assets
+Extraction Method: playwright
+
+1. Trading
+
+# Perpetual assets
+$Hyperliquid currently supports trading of 100+ assets. Assets are added according to community input. Ultimately Hyperliquid will feature a decentralized and permissionless listing process.
+
+Max leverage varies by asset, ranging from 3x to 40x. Maintenance margin is half of the initial margin at max leverage. E.g., if max leverage is 20x, the maintenance margin is 2.5%.
+
+/$[PreviousTrading](/hyperliquid-docs/trading)[NextContract specifications](/hyperliquid-docs/trading/contract-specifications)Last updated 3 months ago
+
+================================================================================
+
+# Contract specifications
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/contract-specifications
+Extraction Method: playwright
+
+1. Trading
+
+# Contract specifications
+$Hyperliquid perpetuals are derivatives products without expiration date. Instead, they rely on funding payments to ensure convergence to the underlying spot price over time. See Funding for more information.
+
+Hyperliquid has one main style of margining for perpetual contracts: USDC margining, USDT denominated linear contracts. That is, the oracle price is denominated in USDT, but the collateral is USDC. This allows for the best combination of liquidity and accessibility. Note that no conversions with the USDC/USDT exchange rate are applied, so these contracts are technically quanto contracts where USDT pnl is denominated in USDC.
+
+When the spot asset's primary source of liquidity is USDC denominated, the oracle price is denominated in USDC. Currently, the only USDC-denominated perpetual contracts are PURR-USD and HYPE-USD, where the most liquid spot oracle source is Hyperliquid spot.
+
+Hyperliquid's contract specifications are simpler than most platforms. There are few contract-specific details and no address-specific restrictions.
+
+Instrument type
+
+Linear perpetual
+
+Contract
+
+1 unit of underlying spot asset
+
+Underlying asset / ticker
+
+Hyperliquid oracle index of underlying spot asset
+
+Initial margin fraction
+
+1 / (leverage set by user)
+
+Maintenance margin fraction
+
+Half of maximum initial margin fraction
+
+Mark price
+
+See here
+
+Delivery / expiration
+
+N/A (funding payments every hour)
+
+Position limit
+
+N/A
+
+Account type
+
+Per-wallet cross or isolated margin
+
+Funding impact notional
+
+20000 USDC for BTC and ETH
+
+6000 USDC for all other assets
+
+Maximum market order value
+
+$15,000,000 for max leverage >= 25, $5,000,000 for max leverage in [20, 25), $2,000,000 for max leverage in [10, 20), otherwise $500,000
+
+Maximum limit order value
+
+10 * maximum market order value
+
+/$[PreviousPerpetual assets](/hyperliquid-docs/trading/perpetual-assets)[NextMargin tiers](/hyperliquid-docs/trading/margin-tiers)Last updated 27 days ago
+
+================================================================================
+
+# Margin tiers
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/margin-tiers
+Extraction Method: playwright
+
+1. Trading
+
+# Margin tiers
+$Like most centralized exchanges, the tiered leverage formula on Hyperliquid is as follows:
+
+maintenance_margin = notional_position_value * maintenance_margin_rate - maintenance_deduction
+
+On Hyperliquid, maintenance_margin_rate and maintenance_deduction depend only on the margin tiers, not the asset.
+
+maintenance_margin_rate(tier = n) = (Initial Margin Rate at Maximum leverage at tier n) / 2 . For example, at 20x max leverage, maintenance_margin_rate = 2.5%.
+
+Maintenance deduction is defined at each tier to account for the different maintenance margin rates used at previous tiers:
+
+maintenance_deduction(tier = 0) = 0
+
+maintenance_deduction(tier = n) = maintenance_deduction(tier = n - 1) + notional_position_lower_bound(tier = n) * (maintenance_margin_rate(tier = n) - maintenance_margin_rate(tier = n - 1)) for n > 0
+
+In other words, maintenance deduction is defined so that new positions opened at each tier increase maintenance margin at maintenance_margin_rate , while having the total maintenance margin be a continuous function of position size.
+
+Margin tables have unique IDs and the tiers can be found in the meta Info response. For IDs less than 50, there is a single tier with max leverage equal to the ID.
+
+### Mainnet Margin Tiers
+Mainnet margin tiers are enabled for the assets below:
+
+#### BTC
+Notional Position Value (USDC)Max Leverage$0-150M
+
+/$$40
+
+/$$>150M
+
+/$$20
+
+/$
+#### ETH
+Notional Position Value (USDC)Max Leverage$0-100M
+
+/$$25
+
+/$$>100M
+
+/$$15
+
+/$$
+#### SOL
+/$$Notional Position Value (USDC)Max Leverage$0-70M
+
+/$$20
+
+/$$>70M
+
+/$$10
+
+/$/$$
+#### XRP
+/$$Notional Position Value (USDC)Max Leverage$0-40M
+
+/$$20
+
+/$$>40M
+
+/$$10
+
+/$/$$
+#### DOGE, kPEPE, SUI, WLD, TRUMP, LTC, ENA, POPCAT, WIF, AAVE, kBONK, LINK, CRV, AVAX, ADA, UNI, NEAR, TIA, APT, BCH, HYPE, FARTCOIN
+/$$Notional Position Value (USDC)Max Leverage$0-20M
+
+/$$10
+
+/$$>20M
+
+/$$5
+
+/$/$$
+#### OP, ARB, LDO, TON, MKR, ONDO, JUP, INJ, kSHIB, SEI, TRX, BNB, DOT
+/$$Notional Position Value (USDC)Max Leverage$0-3M
+
+/$$10
+
+/$$>3M
+
+/$$5
+
+/$/$$
+### Testnet Margin Tiers
+/$$The tiers on testnet are lower than mainnet would feature, for ease of testing.
+
+/$$
+#### LDO, ARB, MKR, ATOM, PAXG, TAO, ICP, AVAX, FARTCOIN - testnet only
+/$$Notional Position Value (USDC)Max Leverage$0-10k
+
+/$$10
+
+/$$>10k
+
+/$$5
+
+/$/$$
+#### DOGE, TIA, SUI, kSHIB, AAVE, TON - testnet only
+/$$Notional Position Value (USDC)Max Leverage$0-20k
+
+/$$10
+
+/$$20-100k
+
+/$$5
+
+/$$>100k
+
+/$$3
+
+/$/$$
+#### ETH - testnet only
+/$$Notional Position Value (USDC)Max Leverage$0-20k
+
+/$$25
+
+/$$20-50k
+
+/$$10
+
+/$$50-200k
+
+/$$5
+
+/$$>200k
+
+/$$3
+
+/$/$$
+#### BTC - testnet only
+/$$Notional Position Value (USDC)Max Leverage$0-10k
+
+/$$40
+
+/$$10-50k
+
+/$$25
+
+/$$50-100k
+
+/$$10
+
+/$$100k-300k
+
+/$$5
+
+/$$>300k
+
+/$$3
+
+/$/$$/$/$[PreviousContract specifications](/hyperliquid-docs/trading/contract-specifications)[NextFees](/hyperliquid-docs/trading/fees)Last updated 6 days ago
+
+================================================================================
+
+# Fees
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees
+Extraction Method: playwright
+
+1. Trading
+
+# Fees
+$Fees are based on your rolling 14 day volume and are assessed at the end of each day in UTC. Sub-account volume counts toward the master account and all sub-accounts share the same fee tier. Vault volume is treated separately from the master account. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.
+
+Maker rebates are paid out continuously on each trade directly to the trading wallet. Users can claim referral rewards from the Referrals page.
+
+There are separate fee schedules for perps vs spot. Perps and spot volume will be counted together to determine your fee tier, and spot volume will count double toward your fee tier. i.e., (14d weighted volume) = (14d perps volume) + 2 * (14d spot volume)
+
+### Perps fee tiers
+Base rateDiamondPlatinumGoldSilverBronzeWood$Tier
+
+/$$14d weighted volume ($)
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$0
+
+/$$/$$0.045%
+
+/$$0.015%
+
+/$$0.0270%
+
+/$$0.0090%
+
+/$$0.0315%
+
+/$$0.0105%
+
+/$$0.0360%
+
+/$$0.0120%
+
+/$$0.0383%
+
+/$$0.0128%
+
+/$$0.0405%
+
+/$$0.0135%
+
+/$$0.0428%
+
+/$$0.0143%
+
+/$$1
+
+/$$>5M
+
+/$$0.040%
+
+/$$0.012%
+
+/$$0.0240%
+
+/$$0.0072%
+
+/$$0.0280%
+
+/$$0.0084%
+
+/$$0.0320%
+
+/$$0.0096%
+
+/$$0.0340%
+
+/$$0.0102%
+
+/$$0.0360%
+
+/$$0.0108%
+
+/$$0.0380%
+
+/$$0.0114%
+
+/$$2
+
+/$$>25M
+
+/$$0.035%
+
+/$$0.008%
+
+/$$0.0210%
+
+/$$0.0048%
+
+/$$0.0245%
+
+/$$0.0056%
+
+/$$0.0280%
+
+/$$0.0064%
+
+/$$0.0298%
+
+/$$0.0068%
+
+/$$0.0315%
+
+/$$0.0072%
+
+/$$0.0333%
+
+/$$0.0076%
+
+/$$3
+
+/$$>100M
+
+/$$0.030%
+
+/$$0.004%
+
+/$$0.0180%
+
+/$$0.0024%
+
+/$$0.0210%
+
+/$$0.0028%
+
+/$$0.0240%
+
+/$$0.0032%
+
+/$$0.0255%
+
+/$$0.0034%
+
+/$$0.0270%
+
+/$$0.0036%
+
+/$$0.0285%
+
+/$$0.0038%
+
+/$$4
+
+/$$>500M
+
+/$$0.028%
+
+/$$0.000%
+
+/$$0.0168%
+
+/$$0.0000%
+
+/$$0.0196%
+
+/$$0.0000%
+
+/$$0.0224%
+
+/$$0.0000%
+
+/$$0.0238%
+
+/$$0.0000%
+
+/$$0.0252%
+
+/$$0.0000%
+
+/$$0.0266%
+
+/$$0.0000%
+
+/$$5
+
+/$$>2B
+
+/$$0.026%
+
+/$$0.000%
+
+/$$0.0156%
+
+/$$0.0000%
+
+/$$0.0182%
+
+/$$0.0000%
+
+/$$0.0208%
+
+/$$0.0000%
+
+/$$0.0221%
+
+/$$0.0000%
+
+/$$0.0234%
+
+/$$0.0000%
+
+/$$0.0247%
+
+/$$0.0000%
+
+/$$6
+
+/$$>7B
+
+/$$0.024%
+
+/$$0.000%
+
+/$$0.0144%
+
+/$$0.0000%
+
+/$$0.0168%
+
+/$$0.0000%
+
+/$$0.0192%
+
+/$$0.0000%
+
+/$$0.0204%
+
+/$$0.0000%
+
+/$$0.0216%
+
+/$$0.0000%
+
+/$$0.0228%
+
+/$$0.0000%
+
+/$
+### Spot fee tiers
+SpotBase rateDiamondPlatinumGoldSilverBronzeWood$Tier
+
+/$$14d weighted volume ($)
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$Taker
+
+/$$Maker
+
+/$$0
+
+/$$/$$0.070%
+
+/$$0.040%
+
+/$$0.0420%
+
+/$$0.0240%
+
+/$$0.0490%
+
+/$$0.0280%
+
+/$$0.0560%
+
+/$$0.0320%
+
+/$$0.0595%
+
+/$$0.0340%
+
+/$$0.0630%
+
+/$$0.0360%
+
+/$$0.0665%
+
+/$$0.0380%
+
+/$$1
+
+/$$>5M
+
+/$$0.060%
+
+/$$0.030%
+
+/$$0.0360%
+
+/$$0.0180%
+
+/$$0.0420%
+
+/$$0.0210%
+
+/$$0.0480%
+
+/$$0.0240%
+
+/$$0.0510%
+
+/$$0.0255%
+
+/$$0.0540%
+
+/$$0.0270%
+
+/$$0.0570%
+
+/$$0.0285%
+
+/$$2
+
+/$$>25M
+
+/$$0.050%
+
+/$$0.020%
+
+/$$0.0300%
+
+/$$0.0120%
+
+/$$0.0350%
+
+/$$0.0140%
+
+/$$0.0400%
+
+/$$0.0160%
+
+/$$0.0425%
+
+/$$0.0170%
+
+/$$0.0450%
+
+/$$0.0180%
+
+/$$0.0475%
+
+/$$0.0190%
+
+/$$3
+
+/$$>100M
+
+/$$0.040%
+
+/$$0.010%
+
+/$$0.0240%
+
+/$$0.0060%
+
+/$$0.0280%
+
+/$$0.0070%
+
+/$$0.0320%
+
+/$$0.0080%
+
+/$$0.0340%
+
+/$$0.0085%
+
+/$$0.0360%
+
+/$$0.0090%
+
+/$$0.0380%
+
+/$$0.0095%
+
+/$$4
+
+/$$>500M
+
+/$$0.035%
+
+/$$0.000%
+
+/$$0.0210%
+
+/$$0.0000%
+
+/$$0.0245%
+
+/$$0.0000%
+
+/$$0.0280%
+
+/$$0.0000%
+
+/$$0.0298%
+
+/$$0.0000%
+
+/$$0.0315%
+
+/$$0.0000%
+
+/$$0.0333%
+
+/$$0.0000%
+
+/$$5
+
+/$$>2B
+
+/$$0.030%
+
+/$$0.000%
+
+/$$0.0180%
+
+/$$0.0000%
+
+/$$0.0210%
+
+/$$0.0000%
+
+/$$0.0240%
+
+/$$0.0000%
+
+/$$0.0255%
+
+/$$0.0000%
+
+/$$0.0270%
+
+/$$0.0000%
+
+/$$0.0285%
+
+/$$0.0000%
+
+/$$6
+
+/$$>7B
+
+/$$0.025%
+
+/$$0.000%
+
+/$$0.0150%
+
+/$$0.0000%
+
+/$$0.0175%
+
+/$$0.0000%
+
+/$$0.0200%
+
+/$$0.0000%
+
+/$$0.0213%
+
+/$$0.0000%
+
+/$$0.0225%
+
+/$$0.0000%
+
+/$$0.0238%
+
+/$$0.0000%
+
+/$$
+### Staking tiers
+/$$TierHYPE stakedTrading fee discount$Wood
+
+/$$>10
+
+/$$5%
+
+/$$Bronze
+
+/$$>100
+
+/$$10%
+
+/$$Silver
+
+/$$>1,000
+
+/$$15%
+
+/$$Gold
+
+/$$>10,000
+
+/$$20%
+
+/$$Platinum
+
+/$$>100,000
+
+/$$30%
+
+/$$Diamond
+
+/$$>500,000
+
+/$$40%
+
+/$/$$
+### Maker rebates
+/$$Tier14d weighted maker volumeMaker fee$1
+
+/$$>0.5%
+
+/$$-0.001%
+
+/$$2
+
+/$$>1.5%
+
+/$$-0.002%
+
+/$$3
+
+/$$>3.0%
+
+/$$-0.003%
+
+/$/$$On most other protocols, the team or insiders are the main beneficiaries of fees. On Hyperliquid, fees are entirely directed to the community (HLP, the assistance fund, and spot deployers). Spot deployers may choose to keep up to 50% of trading fees generated by their token. For security, the assistance fund holds a majority of its assets in HYPE, which is the most liquid native asset on the Hyperliquid L1. The assistance fund uses the system address 0xfefefefefefefefefefefefefefefefefefefefe which operates entirely onchain as part of the L1 execution. The assistance fund requires validator quorum to use in special situations.
+
+/$$
+### Staking linking
+/$$A "staking user" and a "trading user" can be linked so that the staking user's HYPE staked can be attributed to the trading user's fees. A few important points to note:
+
+/$$
+• The staking user will be able to unilaterally control the trading user. In particular, linking to a specific staking user essentially gives them full control of funds in the trading account.
+• Linking is permanent. Unlinking is not supported.
+• The staking user will not receive any staking-related fee discount after being linked.
+• Linking requires the trading user to send an action first, and then the staking user to finalize the link. See "Link Staking" at app.hyperliquid.xyz/portfolio for details.
+• No action is required if you plan to trade and stake from the same address.
+
+/$$/$/$[PreviousMargin tiers](/hyperliquid-docs/trading/margin-tiers)[NextBuilder codes](/hyperliquid-docs/trading/builder-codes)Last updated 1 month ago
+
+================================================================================
+
+# Builder codes
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes
+Extraction Method: playwright
+
+1. Trading
+
+# Builder codes
+$Note: The term "builder" in the context of builder codes does not refer to block builders within consensus, but rather "defi builders" who build applications on Hyperliquid.
+
+Builder codes allow builders to receive a fee on fills that they send on behalf of a user. They are set per-order for maximal flexibility. The user must approve a maximum builder fee for each builder, and can revoke permissions at any time. Builder codes are processed entirely onchain as part of the fee logic.
+
+In order to use builder codes, the end user would first approve a max fee for the builder address via the ApproveBuilderFee action. This action must be signed by the user's main wallet, not an agent/API wallet. The builder must have at least 100 USDC in perps account value.
+
+Builder codes currently only apply to fees that are collected in USDC, i.e. builder codes do not apply to the buying side of spot trades. Builder fees charged can be at most 0.1% on perps and 1% on spot.
+
+Once the authorization is complete, future order actions sent on behalf of the user may include an optional builder parameter: {"b": address, "f": number}. b is the address of the builder and f is the builder fee to charge in tenths of basis points. I.e. a value of 10 means 1 basis point.
+
+Builders can claim fees from builder codes through the usual referral reward claim process.
+
+For example code see the Python SDK https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/master/examples/basic_builder_fee.py
+
+### API for builders
+The approved maximum builder fee for a user can be queried via an info request {"type": "maxBuilderFee", "user": "0x...", "builder": "0x..."}.
+
+The total builder fees collected for a builder is part of the referral state response from info request {"type": "referral", "user": "0x..."}.
+
+The trades that use a particular builder code are uploaded in compressed LZ4 format to https://stats-data.hyperliquid.xyz/Mainnet/builder_fills/{builder_address}/{YYYYMMDD}.csv.lz4e.g. https://stats-data.hyperliquid.xyz/Mainnet/builder_fills/0x123.../20241031.csv.lz4
+
+Important: Note that these URLs are case sensitive, and require that builder_addressbe entirely lowercase.
+
+/$[PreviousFees](/hyperliquid-docs/trading/fees)[NextOrder book](/hyperliquid-docs/trading/order-book)Last updated 3 months ago
+
+================================================================================
+
+# Order book
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-book
+Extraction Method: playwright
+
+1. Trading
+
+# Order book
+$The order book works in essentially the same way as all centralized exchanges but is fully on-chain. Orders are added where price is an integer multiple of the tick size, and size is an integer multiple of lot size. The orders are matched in price-time priority.
+
+See this section for further details on order book implementation.
+
+/$[PreviousBuilder codes](/hyperliquid-docs/trading/builder-codes)[NextOrder types](/hyperliquid-docs/trading/order-types)Last updated 3 months ago
+
+================================================================================
+
+# Order types
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-types
+Extraction Method: playwright
+
+1. Trading
+
+# Order types
+$
+### Order types:
+
+• Market: An order that executes immediately at the current market price
+• Limit: An order that executes at the selected limit price or better
+• Stop Market: A market order that is activated when the price reaches the selected stop price. Stop orders are generally used to help limit losses and lock in profits
+• Stop Limit: A limit order that is activated when the price reaches the selected stop price
+• Scale: Multiple limit orders in a set price range
+• TWAP: A large order divided into smaller suborders and executed in 30 second intervals. TWAP suborders have a maximum slippage of 3%
+
+### TWAP details:
+During execution, a TWAP order attempts to meet an execution target which is defined as the elapsed time divided by the total time times the total size. A suborder is sent every 30 seconds during the course of the TWAP.
+
+A suborder is constrained to have a max slippage of 3%. When suborders do not fully fill because of market conditions (e.g., wide spread, low liquidity, etc.), the TWAP may fall behind its execution target. In this case, the TWAP will try to catch up to this execution target during later suborders. These later suborders will be larger but subject to the constraint of 3 times the normal suborder size (defined as total TWAP size divided by number of suborders). It is possible that if too many suborders did not fill then the TWAP order may not fully catch up to the total size by the end. Like normal market orders, TWAP suborders do not fill during the post-only period of a network upgrade.
+
+### Order options:
+
+• Reduce Only: An order that reduces a current position as opposed to opening a new position in the opposite direction
+• Good Til Cancel (GTC): An order that rests on the order book until it is filled or canceled
+• Post Only (ALO): An order that is added to the order book but doesn’t execute immediately. It is only executed as a resting order
+• Immediate or Cancel (IOC): An order that will be canceled if it is not immediately filled
+• Take Profit: An order that triggers when the Take Profit (TP) price is reached.
+• Stop Loss: An order that triggers when the Stop Loss (SL) price is reached
+• TP and SL orders are often used by traders to set targets and protect profits or minimize losses on positions. TP and SL are automatically market orders. You can set a limit price and configure the amount of the position to have a TP or SL
+
+/$[PreviousOrder book](/hyperliquid-docs/trading/order-book)[NextTake profit and stop loss orders (TP/SL)](/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl)Last updated 3 months ago
+
+================================================================================
+
+# Take profit and stop loss orders (TP/SL)
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl
+Extraction Method: playwright
+
+1. Trading
+
+# Take profit and stop loss orders (TP/SL)
+$TP/SL orders close your position when a certain profit (resp. loss) has realized on your position.
+
+The mark price is used to trigger TP/SL orders.
+
+TP/SL orders can be dragged on the TradingView chart. Note that dragging in a way that causes the order to immediately execute will lead to an error. Usually this prevents user mistakes, but if this is your desired behavior you can manually close the order from the position table or order form.
+
+### Limit vs Market TP/SL orders
+Users can choose between TP/SL market and limit orders. TP/SL market orders have a slippage tolerance of 10%.
+
+By setting the limit price on TP/SL orders, users can control the slippage tolerance of a triggered order. The more aggressive the limit price, the more likely the TP/SL order will be filled upon triggering, but the higher the potential slippage upon filling.
+
+As a concrete example, a SL order to close a long with trigger price $10 and limit price $10 will hit the book when the mark price drops below $10. If the price drops from $11 to $9 instantly it is quite likely this SL order would rest at $10 instead of filling. However, if the limit price were $8 instead of $10, it's likely to fill at some price between $9 and $8.
+
+### TP/SL associated with a position
+TP/SL opened from the position form will have a size equal to the entire position by default. These orders will attempt to close the entire position at the time of trigger. If a specific size is configured on these TP/SL orders, they will be fixed-sized (i.e. they will not resize with the position after being placed).
+
+Position TP/SL orders are the most beginner-friendly because they have simple placement and cancelation criteria.
+
+### TP/SL associated with a parent order (a.k.a one-cancels-other, OCO)
+This style of TP/SL is more complicated. Please read the below carefully to avoid unexpected outcomes.
+
+TP/SL opened from the order form have a fixed size equal to the order they are tied to.
+
+If the parent order is fully filled at placement, the children TP and/or SL orders are immediately placed. This behavior is similar to the TP/SL assocated with a position.
+
+When the parent order is not fully filled, the children orders enter and untriggered state. The TP/SL orders have not been placed, and upon cancelation of an unfilled parent order, the child TP/SL orders will be canceled.
+
+$If the trader cancels a partially filled parent order, the child TP/SL orders are fully canceled as well. If the trader desires a TP/SL for the partially filled size, they must do so manually, e.g. by placing a separate TP/SL orders associated with the new position.
+
+/$$However, if the parent order is partially filled and then canceled due to insufficient margin, the TP/SL orders will be placed as if the order were fully filled.
+
+/$$In conclusion, children TP/SL orders associated with a parent order will be placed if and only if the parent order fully fills or is partially filled followed by a cancelation for insufficient margin.
+
+/$/$[PreviousOrder types](/hyperliquid-docs/trading/order-types)[NextMargining](/hyperliquid-docs/trading/margining)Last updated 3 months ago
+
+================================================================================
+
+# Margining
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/margining
+Extraction Method: playwright
+
+1. Trading
+
+# Margining
+$Margin computations follow similar formulas to major centralized derivatives exchanges.
+
+### Margin Mode
+When opening a position, a margin mode is selected. Cross margin is the default, which allows for maximal capital efficiency by sharing collateral between all other cross margin positions. Isolated margin is also supported, which allows an asset's collateral to be constrained to that asset. Liquidations in that asset do not affect other isolated positions or cross positions. Similarly, cross liquidations or other isolated liquidations do not affect the original isolated position.
+
+### Initial Margin and Leverage
+Leverage can be set by a user to any integer between 1 and the max leverage. Max leverage depends on the asset.
+
+The margin required to open a position is position_size * mark_price / leverage. The initial margin is used by the position and cannot be withdrawn for cross margin positions. Isolated positions support adding and removing margin after opening the position. Unrealized pnl for cross margin positions will automatically be available as initial margin for new positions, while isolated positions will apply unrealized pnl as additional margin for the open position.
+
+The leverage of an existing position can be increased without closing the position. Leverage is only checked upon opening a position. Afterwards, the user is responsible for monitoring the leverage usage to avoid liquidation. Possible actions to take on positions with negative unrealized pnl include partially or fully closing the position, adding margin (if isolated), and depositing USDC (if cross).
+
+### Unrealized PNL and transfer margin requirements
+Unrealized pnl can be withdrawn from isolated positions or cross account, but only if the remaining margin is at least 10% of the total notional position value of all open positions. The margin remaining must also meet the initial margin requirement, i.e. transfer_margin_required = max(initial_margin_required, 0.1 * total_position_value)
+
+Here, "transferring" includes any action that removes margin from a position, other than trading. Examples include withdrawals, transfer to spot wallet, and isolated margin transfers.
+
+### Maintenance Margin and Liquidations
+Cross positions are liquidated when the account value (including unrealized pnl) is less than the maintenance margin times the total open notional position. The maintenance margin is currently set to half of the initial margin at max leverage.
+
+Isolated positions are liquidated by the same maintenance margin logic, but the only inputs to the computation are the isolated margin and the notional value of the isolated position.
+
+/$[PreviousTake profit and stop loss orders (TP/SL)](/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl)[NextLiquidations](/hyperliquid-docs/trading/liquidations)Last updated 1 month ago
+
+================================================================================
+
+# Liquidations
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations
+Extraction Method: playwright
+
+1. Trading
+
+# Liquidations
+$
+### Overview
+A liquidation event occurs when a trader's positions move against them to the point where the account equity falls below the maintenance margin. The maintenance margin is half of the initial margin at max leverage, which varies from 3-40x. In other words, the maintenance margin is between 1.25% (for 40x max leverage assets) and 16.7% (for 3x max leverage assets) depending on the asset.
+
+When the account equity drops below maintenance margin, the positions are first attempted to be entirely closed by sending market orders to the book. The orders are for the full size of the position, and may be fully or partially closed. If the positions are entirely or partially closed such that the maintenance margin requirements are met, any remaining collateral remains with the trader.
+
+If the account equity drops below 2/3 of the maintenance margin without successful liquidation through the book, a backstop liquidation happens through the liquidator vault. See Liquidator Vault explanation below for more details.
+
+When a cross position is backstop liquidated, the trader's cross positions and cross margin are all transferred to the liquidator. In particular, if the trader has no isolated positions, the trader ends up with zero account equity.
+
+When an isolated position is backstop liquidated, that isolated position and isolated margin are transferred to the liquidator. The user's cross margin and positions are untouched.
+
+During backstop liquidation, the maintenance margin is not returned to the user. This is because the liquidator vault requires a buffer to make sure backstop liquidations are profitable on average. In order to avoid losing the maintenance margin, traders can place stop loss orders or exit the positions before the mark price reaches the liquidation price.
+
+Liquidations use the mark price, which combines external CEX prices with Hyperliquid's book state. This makes liquidations more robust than using a single instantaneous book price. During times of high volatility or on highly leveraged positions, mark price may be significantly different from book price. It is recommended to use the exact formula for precise monitoring of liquidations.
+
+### Motivation
+As described above, the majority of liquidations on Hyperliquid are sent directly to the order book. This allows all users to compete for the liquidation flow, and allows the liquidated user to keep any remaining margin. Unlike CEXs there is no clearance fee on liquidations.
+
+The resulting system is transparent and prioritizes retaining as much capital as possible for the liquidated user.
+
+### Partial Liquidations
+For liquidatable positions larger than 100k USDC (10k USDC on testnet for easier testing), only 20% of the position will be sent as a market liquidation order to the book. After a block where any position of a user is partially liquidated, there is a cooldown period of 30 seconds. During this cooldown period, all market liquidation orders for that user will be for the entire position.
+
+### Liquidator Vault
+Backstop liquidations on Hyperliquid are democratized through the liquidator vault, which is a component strategy of HLP. Positions that are below 2/3 of the maintenance margin can be taken over by the liquidator vault.
+
+$On average, backstop liquidations are profitable for the liquidator. On most venues, this profit goes to the exchange operator or privileged market makers who internalize the flow. On Hyperliquid, the pnl stream from liquidations go entirely to the community through HLP.
+
+/$$
+### Computing Liquidation Price
+/$$When entering a trade, an estimated liquidation price is shown. This estimation may be inaccurate compared to the position's estimated liquidation price due to changing liquidity on the book.
+
+/$$Once a position is opened, a liquidation price is shown. This price has the certainty of the entry price, but still may not be the actual liquidation price due to funding payments or changes in unrealized pnl in other positions (for cross margin positions).
+
+/$$The actual liquidation price is independent on the leverage set for cross margin positions. A cross margin position at lower leverage simply uses more collateral.
+
+/$$The liquidation price does depend on leverage set for isolated margin positions, because the amount of isolated margin allocated depends on the initial margin set.
+
+/$$When there is insufficient margin to make the trade, the liquidation price estimate assumes that the account is topped up to the initial margin requirement.
+
+/$$The precise formula for the liquidation price of a position is
+
+/$$liq_price = price - side * margin_available / position_size / (1 - l * side)
+
+/$$where
+
+/$$l = 1 / MAINTENANCE_LEVERAGE . For assets with margin tiers, maintenance leverage depends on the unique margin tier corresponding to the position value at the liquidation price.
+
+/$$side = 1 for long and -1 for short
+
+/$$margin_available (cross) = account_value - maintenance_margin_required
+
+/$$margin_available (isolated) = isolated_margin - maintenance_margin_required
+
+/$/$[PreviousMargining](/hyperliquid-docs/trading/margining)[NextEntry price and pnl](/hyperliquid-docs/trading/entry-price-and-pnl)Last updated 1 day ago
+
+================================================================================
+
+# Entry price and pnl
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/entry-price-and-pnl
+Extraction Method: playwright
+
+1. Trading
+
+# Entry price and pnl
+$On the Hyperliquid DEX, entry price, unrealized pnl, and closed pnl are purely frontend components provided for user convenience. The fundamental accounting is based on margin (balance for spot) and trades.
+
+### Perps
+Perp trades are considered opening when the absolute value of the position increases. In other words, longing when already long or shorting when already short.
+
+For opening trades, the entry price is updated to an average of current entry price and trade price weighted by size.
+
+For closing trades, the entry price is kept the same.
+
+Unrealized pnl is defined as side * (mark_price - entry_price) * position_size where side = 1 for a long position and side = -1 for a short position
+
+Closed pnl is fee + side * (mark_price - entry_price) * position_size for a closing trade and only the fee for an opening trade.
+
+### Spot
+Spot trades use the same formulas as perps with the following modifications: Spot trades are considered opening for buys and closing for sells. Transfers are treated as buys or sells at mark price, and genesis distributions are treated as having entry price at 10000 USDC market cap. Note that while 0 is the correct answer as genesis distributions are not bought, it leads to undefined return on equity.
+
+Pre-existing spot balances are assigned an entry price equal to the first trade or send after the feature was enabled around July 3 08:00 UTC.
+
+/$[PreviousLiquidations](/hyperliquid-docs/trading/liquidations)[NextFunding](/hyperliquid-docs/trading/funding)Last updated 11 months ago
+
+================================================================================
+
+# Funding
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding
+Extraction Method: playwright
+
+1. Trading
+
+# Funding
+$
+### Overview
+Funding rates for crypto perpetual contracts are a mechanism that is used to ensure the price of the contract stays close to the underlying asset's price.
+
+The funding rate is a periodic fee that is paid by one side of the contract (either long or short) to the other side. Funding is purely peer-to-peer and no fees are collected on the payments.
+
+The rate is calculated based on the difference between the contract's price and the spot price of the underlying asset. For consistency with CEXs, interest rate component is predetermined at 0.01% every 8 hours, which is 0.00125% every hour, or 11.6% APR paid to short. This represents the difference in cost to borrow USD versus spot crypto.
+
+The premium component fluctuates based on the difference between the perpetual contract's price and the underlying spot oracle price. If the contract's price is higher than the oracle price, the premium and hence the funding rate will be positive, and the long position will pay the short position. Conversely, if the contract's price is lower than the spot price, the funding rate will be negative, and the short position will pay the long position.
+
+The funding rate on Hyperliquid is paid every hour. The funding rate is added or subtracted from the balance the contract holders at the funding interval.
+
+Funding rates are designed to prevent large price disparities between the perpetual contract and the underlying asset. When the funding rate is high, it can incentivize traders to take the opposite position and help to bring the contract's price closer to the spot price of the underlying asset.
+
+### Technical details
+Funding on Hyperliquid is designed to closely match the process used by centralized perpetual exchanges.
+
+The funding rate formula applies to 8 hour funding rate. However, funding is paid every hour at one eighth of the computed rate for each hour.
+
+The specific formula is Funding Rate (F) = Average Premium Index (P) + clamp (interest rate - Premium Index (P), -0.0005, 0.0005). The premium is sampled every 5 seconds and averaged over the hour.
+
+As described in the clearinghouse section, the oracle prices are computed by each validator as the weighted median of CEX spot prices for each asset, with weights depending on the liquidity of the CEX.
+
+premium = impact_price_difference / oracle_price
+
+where
+
+impact_price_difference = max(impact_bid_px - oracle_px, 0) - max(oracle_px - impact_ask_px, 0)
+
+and impact_bid_px and impact_ask_px are the average execution prices to tradeimpact_notional_usd on the bid and ask sides, respectively. See the contract specifications for the impact notional used, as well as other contract specific parameters.
+
+$Funding on Hyperliquid is capped at 4%/hour. Note that this is much less aggressive capping than CEX counterparts. The funding cap and funding interval do not depend on the asset.
+
+/$$Note that the funding payment at the end of the interval is position_size * oracle_price * funding_rate. In particular, the spot oracle price is used to convert the position size to notional value, not the mark price.
+
+/$$
+### Numerical Example
+/$$Here is an explicit example computation:
+
+/$$
+1. The interest rate is 0.01% (fixed).
+2. The perpetual contract is trading at a premium, with the impact bid price being $10,100, and the spot price at $10,000.
+3. The premium index is calculated as the difference between the two prices, which is $100 in this case.
+4. The funding interval is 1 hour.
+5. You hold a long position of 10 contracts, each representing 1 BTC.
+
+/$$First, calculate the premium:
+
+/$$Premium = (Impact bid price - Spot Price) / Spot Price = ($10,100 - $10,000) / $10,000 Premium = 0.01 (or 1%)
+
+/$$Next, clamp the interest rate minus the premium rate at 0.05%:
+
+/$$Clamped Difference = min(max(Interest Rate - Premium Rate, -0.05%), 0.05%)
+
+/$$Clamped Difference = min(max(0.01% - 1%, -0.05%), 0.05%)
+
+/$$Clamped Difference = min(max(-0.99%, -0.05%), 0.05%) Clamped Difference = -0.05%
+
+/$$Now, calculate the funding rate:
+
+/$$Funding Rate = Premium Rate + Clamped Difference Funding Rate = 1% + (-0.05%)
+
+/$$Funding Rate = 0.95%
+
+/$/$[PreviousEntry price and pnl](/hyperliquid-docs/trading/entry-price-and-pnl)[NextMiscellaneous UI](/hyperliquid-docs/trading/miscellaneous-ui)Last updated 2 months ago
+
+================================================================================
+
+# Miscellaneous UI
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/miscellaneous-ui
+Extraction Method: playwright
+
+1. Trading
+
+# Miscellaneous UI
+$
+### Max Drawdown
+The max drawdown on the portfolio page is only used on the frontend for users' convenience. It does not affect any margining or computations on Hyperliquid. Users who care about the precise formula can get their account value and pnl history and compute it however they choose.
+
+The formula used on the frontend is the maximum over times end > start of the value (pnl(end) - pnl(start)) / account_value(start)
+
+Note that the denominator is account value and the numerator is pnl. Also note that this not equal to absolute max drawdown divided by some account value. Each possible time range considered uses its own denominator.
+
+/$[PreviousFunding](/hyperliquid-docs/trading/funding)[NextAuto-deleveraging](/hyperliquid-docs/trading/auto-deleveraging)Last updated 3 months ago
+
+================================================================================
+
+# Auto-deleveraging
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/auto-deleveraging
+Extraction Method: playwright
+
+1. Trading
+
+# Auto-deleveraging
+$The liquidator has one last option to avoid liquidations that would cause a sufficiently large drawdown, at which point auto-deleveraging is triggered.
+
+Auto-deleveraging strictly ensures that the platform stays solvent. If a user's account value or isolated position value becomes negative, the users on the opposite side of the position are ranked by unrealized pnl and leverage used. Those traders' positions are closed at the previous oracle price against the now underwater user, ensuring that the platform has no bad debt.
+
+Auto-deleveraging is an important final safeguard on the solvency of the platform. There is a strict invariant that under all operations, a user who has no open positions will not socialize any losses of the platform.
+
+/$[PreviousMiscellaneous UI](/hyperliquid-docs/trading/miscellaneous-ui)[NextRobust price indices](/hyperliquid-docs/trading/robust-price-indices)Last updated 1 year ago
+
+================================================================================
+
+# Robust price indices
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/robust-price-indices
+Extraction Method: playwright
+
+1. Trading
+
+# Robust price indices
+$Hyperliquid makes use of several robust prices based on order book and external data to minimize risk of market manipulation.
+
+Oracle price is used to compute funding rates. This weighted median of CEX prices is robust because it does not depend on hyperliquid's market data at all. Oracle prices are updated by the validators approximately once every three seconds.
+
+Mark price is the median of the following prices:
+
+1. Oracle price plus a 150 second exponential moving average (EMA) of the difference between Hyperliquid's mid price and the oracle price
+2. The median of best bid, best ask, last trade on Hyperliquid
+3. Median of Binance, OKX, Bybit, Gate IO, MEXC perp mid prices with weights 3, 2, 2, 1, 1, respectively
+
+If exactly two out of the three inputs above exist, the 30 second EMA of the median of best bid, best ask, and last trade on Hyperliquid is also added to the median inputs.
+
+Mark price is an unbiased and robust estimate of the fair perp price, and is used for margining, liquidations, triggering TP/SL, and computing unrealized pnl. Mark price is updated whenever validators publish new oracle prices. Therefore, mark and oracle price are updated approximately once every 3 seconds.
+
+The EMA update formula is defined as follows for an update value of sample at duration t since the last update
+
+ema = numerator / denominator
+
+numerator -> numerator * exp(-t / 2.5 minutes) + sample * t
+
+denominator -> denominator * exp(-t / 2.5 minutes) + t
+
+/$[PreviousAuto-deleveraging](/hyperliquid-docs/trading/auto-deleveraging)[NextSelf-trade prevention](/hyperliquid-docs/trading/self-trade-prevention)Last updated 1 month ago
+
+================================================================================
+
+# Self-trade prevention
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/self-trade-prevention
+Extraction Method: playwright
+
+1. Trading
+
+# Self-trade prevention
+$Trades between the same address cancel the resting order instead of causing a fill. No fees are deducted, nor does the the cancel show up in the trade feed.
+
+On CEXs this behavior is often labeled as "expire maker." This is a commonly preferred behavior for market making algorithms, where the aggressing order would like to continue getting fills against liquidity behind the maker order up until the limit price.
+
+/$[PreviousRobust price indices](/hyperliquid-docs/trading/robust-price-indices)[NextPortfolio graphs](/hyperliquid-docs/trading/portfolio-graphs)Last updated 3 months ago
+
+================================================================================
+
+# Portfolio graphs
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/portfolio-graphs
+Extraction Method: playwright
+
+1. Trading
+
+# Portfolio graphs
+$The portfolio page shows account value and P&L graphs on 24 hour, 7 day, and 30 day time horizons.
+
+Account value includes unrealized pnl from cross and isolated margin positions, as well as vault balances.
+
+Pnl is defined as account value plus net deposits, i.e. account value + deposits - withdrawals.
+
+Note that these graphs are samples on deposits and withdrawals and also every 15 minutes. Therefore, they are not recommended to precise accounting purposes, as the interpolation between samples may not reflect the actual change in unrealized pnl in between two consecutive samples.
+
+/$[PreviousSelf-trade prevention](/hyperliquid-docs/trading/self-trade-prevention)[NextHyperps](/hyperliquid-docs/trading/hyperps)Last updated 3 months ago
+
+================================================================================
+
+# Hyperps
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/hyperps
+Extraction Method: playwright
+
+1. Trading
+
+# Hyperps
+$
+### High level summary
+Hyperps (Hyperliquid-only perps) trade like perpetual contracts that users are familiar with, but do not require an underlying spot or index oracle price. Instead, the funding rate is determined relative to a moving average hyperp mark price in place of the usual spot price. This makes the hyperp price more stable and less susceptible to manipulation, unlike usual pre-launch futures.
+
+This new derivative design does not require an underlying asset or index that exists at all points of the hyperp's lifetime, only that the underlying asset or index eventually exists for settlement or conversion.
+
+When trading hyperps, funding rates are very important to consider. If there is heavy price momentum in one direction, funding will heavily incentivize positions in the opposite direction for the next eight hours. As always, be sure to understand the contract before trading.
+
+### Conversion to vanilla perps
+For a hyperp tracking ABC, shortly after when ABC/USDT is listed on Binance, OKX, or Bybit spot trading, ABC-USD will convert to a normal ABC-USD perp.
+
+### Hyperp mechanism details
+Hyperps work just like normal perpetual contracts, except the external spot/index oracle price is replaced with an 8 hour exponentially weighted moving average of the last day's minutely mark prices.
+
+Precisely, oracle_price(t) = min[sum_{i=0}^1439 [(t - i minutes < t_list ? initial_mark_price : mark_price(t - i minutes)) * exp(-i/480)] * (1 - exp(-1/480)) / (1 - exp(-3)), intial_mark_price * 4]
+
+Here a ? b : c evaluates to b if a is true and otherwise c.
+
+Samples are taken on the first block after each unix minute, but the timestamps used are the nearest exact minute multiples. When there are fewer than 480 mark price samples, the initial mark price is used as the padding value.
+
+Funding rate premium samples are computed as 5% of the usual clamped interest rate and premium formula. See Funding docs for more details.
+
+Note that the oracle price is also restricted to be at most 4 times the one month average mark price as an additional safeguard against manipulation.
+
+/$[PreviousPortfolio graphs](/hyperliquid-docs/trading/portfolio-graphs)[NextMarket making](/hyperliquid-docs/trading/market-making)Last updated 3 months ago
+
+================================================================================
+
+# Market making
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/market-making
+Extraction Method: playwright
+
+1. Trading
+
+# Market making
+$There is no DMM program, special rebates / fees, or latency advantages. Anyone is welcome to MM. You can find the Python SDK here: https://github.com/hyperliquid-dex/hyperliquid-python-sdk
+
+If you have technical integration questions, it's recommended to start in the Discord channel for #api-traders: https://discord.gg/hyperliquid
+
+/$[PreviousHyperps](/hyperliquid-docs/trading/hyperps)[NextValidators](/hyperliquid-docs/validators)Last updated 10 months ago
+
+================================================================================
+
+# Validators
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/validators
+Extraction Method: playwright
+
+# Validators
+[Running a validator](/hyperliquid-docs/validators/running-a-validator)[Delegation program](/hyperliquid-docs/validators/delegation-program)[PreviousMarket making](/hyperliquid-docs/trading/market-making)[NextRunning a validator](/hyperliquid-docs/validators/running-a-validator)
+
+================================================================================
+
+# Running a validator
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/validators/running-a-validator
+Extraction Method: playwright
+
+1. Validators
+
+# Running a validator
+$GitHub repository for detailed instructions on how to run a non-validator and validator: https://github.com/hyperliquid-dex/node
+
+/$[PreviousValidators](/hyperliquid-docs/validators)[NextDelegation program](/hyperliquid-docs/validators/delegation-program)Last updated 3 months ago
+
+================================================================================
+
+# Delegation program
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/validators/delegation-program
+Extraction Method: playwright
+
+1. Validators
+
+# Delegation program
+$
+### Overview
+Validators play a critical role in maintaining the integrity and efficiency of Hyperliquid. The Hyper Foundation Delegation Program is designed to:
+
+• Enhance network security by delegating tokens to reliable and high-performing validators.
+• Promote diversity across the validator network to enhance decentralization.
+• Support validators committed to the growth and stability of the Hyperliquid ecosystem.
+
+Testnet performance will be a criterion for mainnet delegation, particularly when mainnet performance metrics are not available for a given validator. Delegations will be monitored on an ongoing basis. The Foundation reserves the right to cease delegation at any time.
+
+The Foundation validators will strongly consider participation in the Delegation Program as a factor for trusting peer validators. Those interested in running a mainnet validator are highly encouraged to apply for the Delegation Program before setting up a mainnet validator.
+
+### Eligibility
+
+• You must have 10k HYPE in one address before applying. The minimum self-delegation amount is 10k HYPE. Note that the minimum self-delegation amount is locked for one year.
+• You must run at least two non-validator nodes with 95% uptime if your application is accepted. The IP addresses of these nodes will be shared publicly and attributed to you on documentation pages. Others will use your non-validators as seed nodes to connect to. The IP addresses must be static, e.g. using elastic IP addresses on AWS. Important: Do not open any non-validator ports to the public until an announcement to open up mainnet non-validators. Never open validator ports to the public.
+• You must comply with applicable laws and regulations.
+• You must successfully complete KYC/KYB processes.
+• You must not be from a restricted jurisdiction, which includes, but is not limited to, Ontario, the U.S., Cuba, Iran, Myanmar, North Korea, Syria, and certain Russian-occupied regions of Ukraine.
+• The Foundation reserves the right to adjust the above eligibility criteria at any time.
+
+### Apply
+$
+• Fill out the application form.
+• Following review of your application, you may be invited to provide KYC/KYB details.
+• If your application is accepted and KYC/KYB is completed, you will need to review and accept the Program Terms.
+
+/$/$[PreviousRunning a validator](/hyperliquid-docs/validators/running-a-validator)[NextReferrals](/hyperliquid-docs/referrals)Last updated 3 months ago
+
+================================================================================
+
+# Referrals
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/referrals
+Extraction Method: playwright
+
+# Referrals
+$
+### How do I refer someone to Hyperliquid?
+You can create a referral code on https://app.hyperliquid.xyz/referrals after you’ve done $10,000 in volume. You will receive a percent of referred users' fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.
+
+Share your referral code with other traders using a unique link: app.hyperliquid.xyz/join/YOURCODE.
+
+### How do I use a referral code?
+Enter a referral code on https://app.hyperliquid.xyz/referrals or use a friend's referral link. Using a referral code will give you a 4% discount on your fees for your first $25M in volume. Referral discounts do not apply to vaults or sub-accounts because those are treated as independent accounts in the clearinghouse.
+
+/$[PreviousDelegation program](/hyperliquid-docs/validators/delegation-program)[NextStaking referral program](/hyperliquid-docs/referrals/staking-referral-program)Last updated 1 month ago
+
+================================================================================
+
+# Staking referral program
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/referrals/staking-referral-program
+Extraction Method: playwright
+
+1. Referrals
+
+# Staking referral program
+$Note that this is not yet available on testnet or mainnet
+
+Builder and referral codes on HyperCore will be upgraded with a staking referral program. Builders and referrers who stake HYPE will be able to keep a percentage of their referred users’ trading fees, up to a maximum of 40% for builders and referrers at the highest staking tier. All builders and referrers with staked HYPE will automatically enjoy these benefits once the feature is enabled on mainnet.
+
+Furthermore, builders and referrers will be able to share up to 50% of the staking referral revenue back to the referred user. This allows referrers to offer better than the default rates to new users.
+
+### What are builder codes and referral codes?
+Builder codes allow interfaces routing through Hyperliquid to charge a custom fee on a per-order basis. This additional fee is called a builder fee and goes 100% to the builder. The new staking referral program is strictly more revenue for builders.
+
+Referral codes are applied when a user joins via a referral link. Unlike builder codes, referral codes are tied to users and apply regardless of how the user trades in perpetuity. Note that builder codes override referral codes for that order, and referral codes are disabled after the user trades $1B cumulative volume.
+
+### How it works
+The staking referral program interacts with staking tier fee discounts and the VIP tier fee schedule. If a builder or referrer has a higher staking tier than their referred user on a trade, they keep up to 100% of the difference. The percentage kept by the builder or referrer decreases as the volume tier of the referred user increases, starting at 100% for VIP 0 and ending at 40% for VIP 6.
+
+As an example: Alice has 100k staked HYPE, which gives a trading fee discount of 30%. Bob has 100 staked HYPE, which gives a trading fee discount of 10%, and Bob is at VIP 1. If Bob uses Alice’s builder or referral code, Alice can keep (30% - 10%) * 90% = 18% of the fees that Bob pays. Alice could share with Bob up to 9% of his fees. In other words, Bob could receive up to a 9% trading fee discount using Alice’s builder or referral code.
+
+VIP tier14d weighted volume ($)Amount kept by builder or referrer$0
+
+/$$/$$100%
+
+/$$1
+
+/$$>5M
+
+/$$90%
+
+/$$2
+
+/$$>25M
+
+/$$80%
+
+/$$3
+
+/$$>100M
+
+/$$70%
+
+/$$4
+
+/$$>500M
+
+/$$60%
+
+/$$5
+
+/$$>2B
+
+/$$50%
+
+/$$6
+
+/$$>7B
+
+/$$40%
+
+/$Note these tiers correspond to the fee schedules in Fees
+
+$
+### Rollout
+/$$The staking referral program will be enabled in the coming days on testnet. The mainnet release will follow based on user feedback and stress testing. Note that the rollout on both testnet and mainnet will be incremental. In particular, the option to share up to 50% of staking referral revenue back to the referred users will come in a subsequent upgrade.
+
+/$/$[PreviousReferrals](/hyperliquid-docs/referrals)[NextPoints](/hyperliquid-docs/points)Last updated 1 month ago
+
+================================================================================
+
+# Points
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/points
+Extraction Method: playwright
+
+# Points
+$The points program began on November 1, 2023. 1,000,000 points were distributed weekly to users for 6 months, ending May 1, 2024. Points are meant to reward users who contribute to the protocol’s success.
+
+Affiliates earned 1 point for every 4 points their referred users earned. Points criteria was updated on a recurring basis. Points distributions were based on weekly activity ending Wednesdays at 00:00 UTC. Distributions took place on Thursdays. Points were also distributed for the closed alpha period up through October 31, 2023.
+
+The L1 phase of points began on May 29, 2024 and ended in November 2024. 700,000 points were distributed weekly. Activity from May 1-28, 2024 received a multiplier. Hyperliquid reserves the right to modify previous point distributions under its sole discretion.
+
+/$[PreviousStaking referral program](/hyperliquid-docs/referrals/staking-referral-program)[NextHistorical data](/hyperliquid-docs/historical-data)Last updated 6 months ago
+
+================================================================================
+
+# Historical data
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data
+Extraction Method: playwright
+Components: code_block(1)
+
+# Historical data
+$The examples below use the AWS CLI (see https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) and LZ4 (https://github.com/lz4/lz4 or install from your package manager).
+
+Note that the requester of the data must pay for transfer costs.
+
+### Book data
+Historical data is uploaded to the bucket hyperliquid-archive  approximately once a month. L2 book snapshots are available in market_data and asset contexts are available in asset_ctxs. No other historical data sets are provided via S3 (e.g. trades or data for spot markets). You can use the API to record additional historical data sets yourself.
+
+Format: s3://hyperliquid-archive/market_data/[date]/[hour]/[datatype]/[coin].lz4 or s3://hyperliquid-archive/asset_ctxs/[date].csv.lz4
+
+Copy
+```
+aws s3 cp s3://hyperliquid-archive/market_data/20230916/9/l2Book/SOL.lz4 /tmp/SOL.lz4 --request-payer requester
+unlz4 --rm /tmp/SOL.lz4
+head /tmp/SOL
+```
+
+### Trade data
+s3://hl-mainnet-node-data/node_fills has fills which are streamed via --write-fills from a non-validating node. Older data is in a different format at s3://hl-mainnet-node-data/node_trades . node_fills matches the API format, while node_trades does not.
+
+### Historical node data
+s3://hl-mainnet-node-data/explorer_blocksand s3://hl-mainnet-node-data/replica_cmds contain historical explorer blocks and L1 transactions.
+
+/$[PreviousPoints](/hyperliquid-docs/points)[NextRisks](/hyperliquid-docs/risks)Last updated 5 days ago
+
+================================================================================
+
+# Risks
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/risks
+Extraction Method: playwright
+
+# Risks
+$
+### Smart contract risk
+The onchain perp DEX depends on the correctness and security of the Arbitrum bridge smart contracts. Bugs or vulnerabilities in the smart contracts could result in the loss of user funds.
+
+### L1 risk
+Hyperliquid runs on its own L1 which has not undergone as extensive testing and scrutiny as other established L1s like Ethereum. The network may experience downtime due to consensus or other issues.
+
+### Market liquidity risk
+As a relatively new protocol, there could be a potential risk of low liquidity, especially in the early stages. This can lead to significant price slippage for traders, negatively affecting the overall trading experience and possibly leading to substantial losses.
+
+### Oracle manipulation risk
+Hyperliquid relies on price oracles maintained by the validators to supply market data. If an oracle is compromised or manipulated for an extended period of time, the mark price could be effected and liquidations could occur before the price reverts to its fair value.
+
+### Risk mitigation
+There are additional measures in place to prevent oracle manipulation attacks on less liquid assets. One such restriction is open interest caps, which are based on a combination of liquidity, basis, and leverage in the system.
+
+When an asset hits the open interest cap, no new positions can be opened. Furthermore, orders cannot rest further than 1% from the oracle price. HLP is exempt from these rules in order to continue quoting liquidity.
+
+Note that this is not an exhaustive list of potential risks.
+
+/$[PreviousHistorical data](/hyperliquid-docs/historical-data)[NextBug bounty program](/hyperliquid-docs/bug-bounty-program)Last updated 3 months ago
+
+================================================================================
+
+# Bug bounty program
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/bug-bounty-program
+Extraction Method: playwright
+
+# Bug bounty program
+$
+### In scope
+
+• On mainnet, any bug that would cause an outage or logical error on nodes or API servers is in scope.
+• On testnet, testnet-only features of the HyperEVM and its interaction with HyperCore are also in scope. Note that for features that are not live on mainnet, the bounty payment for EVM bugs will not match a mainnet bug of the same severity.
+• Other experimental features on testnet are not in scope, unless otherwise announced, though bug reports are still appreciated for these features.
+
+### Submission process
+
+• Write a report regarding the bug and include detailed reproduction steps and a proof of concept to validate your findings. Submit your report to bugbounty@hyperfoundation.org.
+• If the same bug is reported by multiple individuals or entities, the first report will be honored.
+• Rewards will be paid in USDC on Hyperliquid for responsible disclosure of bugs based on their severity.
+• We agree not to pursue legal action in respect of any research conducted in good faith and in compliance with this program.
+• The time and energy that go into all bug reports is deeply appreciated.
+
+### Prohibited activity
+
+• Testing on mainnet code; all testing should be done on testnet or local forks.
+• Phishing or other social engineering attacks.
+• Extended, large scale DDOS attacks. Attacks involving mishandling of temporary spikes in load are allowed.
+• Testing with third-party systems and applications (e.g. browser extensions) as well as websites (e.g. SSO providers, advertising networks).
+• Submitting ransom demands or threats.
+• Publicly disclosing a bug report before it has been fixed and paid.
+• Threatening to publish or publishing anyone’s personally identifiable information or other sensitive information without their consent.
+• Exploiting vulnerabilities for personal financial gain beyond the rewards described in this program.
+• Attempting to bypass these procedures or engaging in unauthorized activities outside the outlined scope.
+
+$
+### Eligibility
+/$$
+• You must submit your report to bugbounty@hyperfoundation.org. Do not use external sites.
+• You must comply with the KYC/KYB policy and procedures.
+• You must be able to receive USDC on Hyperliquid.
+• You must maintain confidentiality regarding vulnerabilities and communications until authorized for disclosure by us.
+• We must be able to reproduce your findings. All bounty submissions will be paid out based on their classification. Classification examples are subject to change.
+• Contributors to the development of the code being tested are not eligible to participate in the program in relation to such code.
+
+/$$
+### Ineligibility
+/$$
+• Reports lacking sufficient detail, including step-by-step instructions, reproducible examples, or proof of concept.
+• Vulnerabilities that require highly unlikely or unreasonable user behavior to exploit.
+• Vulnerabilities caused by outdated software, unpatched browsers, or systems no longer supported by Hyperliquid.
+• Vulnerabilities that rely on root access, jailbreaking, or other modifications to user devices.
+• Issues within third-party libraries, extensions, tools, or applications that do not lead to a direct Hyperliquid vulnerability.
+• Bugs or errors unrelated to security, such as minor performance issues.
+• Bugs or errors contingent on extreme or unrealistic market conditions that do not reflect real-world scenarios.
+
+/$$
+### General conditions
+/$$
+• Payment will not be made for submissions that do not meet the program’s requirements or that are excluded under the program’s scope or ineligibility criteria.
+• We reserve the right to determine the validity and classification of any submission at our sole discretion.
+• All submissions become the property of the Hyper Foundation. We reserve the right to use, modify, or disclose submissions for security purposes without requiring additional consent.
+
+/$$
+### Classification examples
+/$$
+• Critical (<1M USDC): Significant loss of user funds. Violation of L1 execution invariants.
+• High (<50k USDC): Network downtime that does not lead to incorrect state.
+• Medium (<10k USDC): API server performance issues.
+
+/$$For the avoidance of doubt, rewards are determined based on the severity of the issue reported, and payouts may vary within the ranges listed above. Severity is determined based on both impact and likelihood of occurrence.
+
+/$/$[PreviousRisks](/hyperliquid-docs/risks)[NextAudits](/hyperliquid-docs/audits)Last updated 3 months ago
+
+================================================================================
+
+# Audits
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/audits
+Extraction Method: playwright
+
+# Audits
+$The Hyperliquid bridge contract has been audited by Zellic.
+
+[748KB2312 Hyperliquid - Zellic Audit Report.pdfpdf](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2FRhEpax5uWlJelxdFNb9c%2F2312%20Hyperliquid%20-%20Zellic%20Audit%20Report.pdf?alt=media&token=1e76a9b0-3a04-4d44-a8c9-a468e60cf7f1)Final report[2MB2308 Hyperliquid - Zellic Audit Report.pdfpdf](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2FuiAL7ufANHbcsrAvZgLQ%2F2308%20Hyperliquid%20-%20Zellic%20Audit%20Report.pdf?alt=media&token=7450a0f9-c2c8-4c3e-907a-5619b431e86c)First report/$[PreviousBug bounty program](/hyperliquid-docs/bug-bounty-program)[NextBrand kit](/hyperliquid-docs/brand-kit)Last updated 7 months ago
+
+================================================================================
+
+# Brand kit
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/brand-kit
+Extraction Method: playwright
+
+# Brand kit
+$[194KBHyperliquid logo PNG format.ziparchive](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2Fmi1dRSncSoAlCu8g0vuz%2FHyperliquid%20logo%20PNG%20format.zip?alt=media&token=7b20dd95-b83d-4a92-bbcd-6def2c3e1b96)[16KBHyperliquid logo SVG format.ziparchive](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2F8KvZR8Tg59khzampvMOm%2FHyperliquid%20logo%20SVG%20format.zip?alt=media&token=c0342344-c834-4fb5-bcdc-be0b59635c6e)[437KBHyperliquid banner.jpgimage](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2FPhUx7c6A9q4PERXlYDEb%2FHyperliquid%20banner.jpg?alt=media&token=b6c595bf-95b9-40d4-aea5-068ae3e8d195)[16MBHypurr.ziparchive](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2FOvPiTf8wbNODw6cY8fCm%2FHypurr.zip?alt=media&token=5a3263c9-257b-42ab-b19d-c843b3085dea)[11MBHypurr 2.ziparchive](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2F7YGVYWXnZUXMyIKbVzLi%2FHypurr%202.zip?alt=media&token=43795e46-2506-476e-913e-1b4db3bb7c65)[7MBHypurr 3.ziparchive](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2FKnoXPKrAHz1N4xXVy5DY%2FHypurr%203.zip?alt=media&token=de4b2f7c-7ad8-47e8-80fe-fc8c1dd31b05)$[42KBEVM, Core, Powered by Hyperliquid.ziparchive](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2FXqGPqUqpNLyQv9kx1e48%2FEVM%2C%20Core%2C%20Powered%20by%20Hyperliquid.zip?alt=media&token=2e17477f-eb0b-42d5-a027-6fe9bb70a1f0)/$/$[PreviousAudits](/hyperliquid-docs/audits)[NextAPI](/hyperliquid-docs/for-developers/api)Last updated 1 month ago
+
+================================================================================
+
+# API
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api
+Extraction Method: playwright
+
+1. For developers
+
+# API
+Documentation for the Hyperliquid public API
+
+$You can also use the API via the Hyperliquid Python SDK: https://github.com/hyperliquid-dex/hyperliquid-python-sdk
+
+There is also a Rust SDK (although it is less maintained): https://github.com/hyperliquid-dex/hyperliquid-rust-sdk
+
+There are also Typescript SDKs written by members of the community:
+https://github.com/nktkas/hyperliquid
+https://github.com/nomeida/hyperliquid
+
+CCXT also maintains integrations in multiple languages that conforms with the standard CCXT API: https://docs.ccxt.com/#/exchanges/hyperliquid
+
+All example API calls use the Mainnet url (https://api.hyperliquid.xyz), but you can make the same requests against Testnet using the corresponding url (https://api.hyperliquid-testnet.xyz)
+
+/$[PreviousBrand kit](/hyperliquid-docs/brand-kit)[NextNotation](/hyperliquid-docs/for-developers/api/notation)Last updated 4 months ago
+
+================================================================================
+
+# HyperEVM
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm
+Extraction Method: playwright
+
+1. For developers
+
+# HyperEVM
+$The HyperEVM consists of EVM blocks built as part of Hyperliquid's execution, inheriting all security from HyperBFT consensus. HYPE is the native gas token on the HyperEVM. To move HYPE from HyperCore to HyperEVM, send HYPE to 0x2222222222222222222222222222222222222222. See the instructions in Native Transfers for more details on how this works.
+
+Note that there are currently no official frontend components of the EVM. Users can build their own frontends or port over existing EVM applications. All interaction with the EVM happens through the JSON-RPC. For example, users can add the chain to their wallets by entering the RPC URL and chain ID. There is currently no websocket JSON-RPC support for the RPC at rpc.hyperliquid.xyz/evmbut other RPC implementations may support it.
+
+The HyperEVM uses the Cancun hardfork without blobs. In particular, EIP-1559 is enabled on the HyperEVM. Base fees are burned as usual, implemented in the standard way where the burned fees are removed from the total EVM supply. Unlike most other EVM chains, priority fees are also burned because the HyperEVM uses HyperBFT consensus. The burned priority fees are sent to the zero address's EVM balance.
+
+On both mainnet and testnet, HYPE on the HyperEVM has 18 decimals. A few differences between testnet and mainnet HyperEVM are highlighted below:
+
+### Mainnet
+Chain ID: 999
+
+JSON-RPC endpoint: https://rpc.hyperliquid.xyz/evm for mainnet
+
+### Testnet
+Chain ID: 998
+
+JSON-RPC endpoint: https://rpc.hyperliquid-testnet.xyz/evm
+
+/$[PreviousDeploying HIP-3 assets](/hyperliquid-docs/for-developers/api/deploying-hip-3-assets)[NextDual-block architecture](/hyperliquid-docs/for-developers/hyperevm/dual-block-architecture)Last updated 27 days ago
+
+================================================================================
+
+# Dual-block architecture
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/dual-block-architecture
+Extraction Method: playwright
+
+1. For developers
+2. HyperEVM
+
+# Dual-block architecture
+$The total HyperEVM throughput is split between small blocks produced at a fast rate and large blocks produced at a slower rate.
+
+The primary motivation behind the dual-block architecture is to decouple block speed and block size when allocating throughput improvements. Users want faster blocks for lower time to confirmation. Builders want larger blocks to include larger transactions such as more complex contract deployments. Instead of a forced tradeoff, the dual-block system will allow simultaneous improvement along both axes.
+
+The HyperEVM "mempool" is still onchain state with respect to the umbrella L1 execution, but is split into two independent mempools that source transactions for the two block types. The two block types are interleaved with a unique increasing sequence of EVM block numbers. The onchain mempool implementation accepts only the next 8 nonces for each address. Transactions older than 1 day old in the mempool are pruned.
+
+The initial configuration is set conservatively, and throughput is expected to increase over successive technical upgrades. Fast block duration is set to 1 seconds with a 2M gas limit. Slow block duration is set to 1 minute with a 30M gas limit.
+
+More precisely, in the definitions above, block duration of x means that the first L1 block for each value   of l1_block_time % x produces an EVM block.
+
+Developers can deploy larger contracts as follows:
+
+1. Submit action {"type": "evmUserModify", "usingBigBlocks": true} to direct HyperEVM transactions to big blocks instead of small blocks. Note that this user state flag is set on the HyperCore user level, and must be unset again to target small blocks. Like any action, this requires an existing Core user to send. Like any EOA, the deployer address can be converted to a Core user by receiving a Core asset such as USDC.
+2. Optionally use the JSON-RPC method bigBlockGasPrice in place of gasPrice to estimate base gas fee on the next big block.
+
+/$[PreviousHyperEVM](/hyperliquid-docs/for-developers/hyperevm)[NextRaw HyperEVM block data](/hyperliquid-docs/for-developers/hyperevm/raw-hyperevm-block-data)Last updated 18 days ago
+
+================================================================================
+
+# Raw HyperEVM block data
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/raw-hyperevm-block-data
+Extraction Method: playwright
+
+1. For developers
+2. HyperEVM
+
+# Raw HyperEVM block data
+$Builders running a non-validating node can index the HyperEVM using data written to ~/hl/data/evm_block_and_receipts . This data is written after committed blocks are verified by the node, and therefore has no additional trust assumptions compared to running the EVM RPC directly from the node itself.
+
+Builders that wish to index the HyperEVM without running a node can use the S3 bucket: aws s3 ls s3://hl-mainnet-evm-blocks/ --request-payer requester.
+
+There is a similar bucket s3://hl-testnet-evm-blocks/ for testnet.
+
+Builders interested in robustness can merge the two data sources, relying primarily on local data and falling back to S3 data.
+
+Some potential applications include a JSON-RPC server with custom rate limits, a HyperEVM block explorer, or other indexed services and tooling for builders.
+
+While the data is public for anyone to use, the requester must pay for data transfer costs. The filenames are predictably indexed by EVM block number, e.g. s3://hl-mainnet-evm-blocks/0/6000/6123.rmp.lz4. An indexer can copy block data from S3 on new HyperEVM blocks. The files are stored in MessagePack format and then compressed using LZ4.
+
+Note that testnet starts with directory s3://hl-testnet-evm-blocks/18000000and the earlier testnet RPC blocks were not backfilled.
+
+An example can be found in the Python SDK: https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/master/examples/evm_block_indexer.py
+
+/$[PreviousDual-block architecture](/hyperliquid-docs/for-developers/hyperevm/dual-block-architecture)[NextInteracting with HyperCore](/hyperliquid-docs/for-developers/hyperevm/interacting-with-hypercore)Last updated 28 days ago
+
+================================================================================
+
+# Interacting with HyperCore
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/interacting-with-hypercore
+Extraction Method: playwright
+Components: code_block(1)
+
+1. For developers
+2. HyperEVM
+
+# Interacting with HyperCore
+$
+### Read precompiles
+The testnet EVM provides read precompiles that allows querying HyperCore information. The precompile addresses start at  0x0000000000000000000000000000000000000800 and have methods for querying information such as perps positions, spot balances, vault equity, staking delegations, oracle prices, and the L1 block number.
+
+The values are guaranteed to match the latest HyperCore state at the time the EVM block is constructed.
+
+Attached is a Solidity file L1Read.sol describing the read precompiles. As an example, this call queries the third perp oracle price on testnet:
+
+Copy
+```
+cast call 0x0000000000000000000000000000000000000807 0x0000000000000000000000000000000000000000000000000000000000000003 --rpc-url https://rpc.hyperliquid-testnet.xyz/evm
+```
+
+To convert to floating point numbers, divide the returned price by 10^(6 - szDecimals)for perps and 10^(8 - base asset szDecimals) for spot.
+
+Precompiles called on invalid inputs such as invalid assets or vault address will return an error and consume all gas passed into the precompile call frame. Precompiles have a gas cost of 2000 + 65 * output_len.
+
+### CoreWriter contract (testnet only)
+A system contract is available at 0x3333333333333333333333333333333333333333 for sending transactions from the HyperEVM to HyperCore. It burns ~25,000 gas before emitting a log to be processed by HyperCore as an action. In practice the gas usage for a basic call will be ~47000. A solidity file CoreWriter.sol for the write system contract is attached.
+
+#### Action encoding details
+
+• Byte 1: Encoding versionCurrently, only version 1 is supported, but enables future upgrades while maintaining backward compatibility.
+• Bytes 2-4: Action IDThese three bytes, when decoded as a big-endian unsigned integer, represent the unique identifier for the action.
+• Remaining bytes: Action encodingThe rest of the bytes constitue the action-specific data. It is always the raw ABI encoding of a sequence of Solidity types
+
+$Action IDActionFieldsSolidity TypeNotes$1
+
+/$$Limit order
+
+/$$(asset, isBuy, limitPx, sz, reduceOnly, encodedTif, cloid)
+
+/$$(uint32, bool, uint64, uint64, bool, uint8, uint128)
+
+/$$Tif encoding: 1 for Alo , 2 for Gtc , 3 for Ioc . Cloid encoding: 0 means no cloid, otherwise uses the number as the cloid.
+
+/$$2
+
+/$$Vault transfer
+
+/$$(vault, isDeposit, usd)
+
+/$$(address, bool, uint64)
+
+/$$/$$3
+
+/$$Token delegate
+
+/$$(validator, wei, isUndelegate)
+
+/$$(address, uint64, bool)
+
+/$$/$$4
+
+/$$Staking deposit
+
+/$$wei
+
+/$$uint64
+
+/$$/$$5
+
+/$$Staking withdraw
+
+/$$wei
+
+/$$uint64
+
+/$$/$$6
+
+/$$Spot send
+
+/$$(destination, token, wei)
+
+/$$(address, uint64, uint64)
+
+/$$/$$7
+
+/$$USD class transfer
+
+/$$(ntl, toPerp)
+
+/$$(uint64, bool)
+
+/$$/$/$$Happy building. Any feedback is appreciated.
+
+/$$[6KBL1Read.sol](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2F97iiI16ZJBNHDLXSGlTl%2FL1Read.sol?alt=media&token=2f816470-cb89-4b0a-ba52-7affe68e48c6)/$$[298BCoreWriter.sol](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2F0DoQSkfSDinTzGSYRoQL%2FCoreWriter.sol?alt=media&token=9454dc50-8251-49f6-891e-f5ea78afda79)/$/$[PreviousRaw HyperEVM block data](/hyperliquid-docs/for-developers/hyperevm/raw-hyperevm-block-data)[NextHyperCore <> HyperEVM transfers](/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers)Last updated 18 days ago
+
+================================================================================
+
+# HyperCore <> HyperEVM transfers
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers
+Extraction Method: playwright
+Components: code_block(3)
+
+1. For developers
+2. HyperEVM
+
+# HyperCore <> HyperEVM transfers
+$
+## Introduction
+Spot assets can be sent between HyperCore and the HyperEVM. In the context of these transfers, spot assets on HyperCore are called Core spot while ones on the EVM are called EVM spot. The spot deployer can link their Core spot asset to any ERC20 contract deployed to the EVM. The Core spot asset and ERC20 token can be deployed in either order.
+
+As the native token on HyperCore, HYPE also links to the native HyperEVM balance rather than an ERC20 contract.
+
+## System Addresses
+Every token has a system address on the Core, which is the address with first byte 0x20 and the remaining bytes all zeros, except for the token index encoded in big-endian format. For example, for token index 200, the system address would be 0x20000000000000000000000000000000000000c8 .
+
+The exception is HYPE, which has a system address of 0x2222222222222222222222222222222222222222 .
+
+## Transferring HYPE
+HYPE is a special case as the native gas token on the HyperEVM. HYPE is received on the EVM side of a transfer as the native gas token instead of an ERC20 token. To transfer back to HyperCore, HYPE can be sent as a transaction value. The EVM transfer address 0x222..2 is a system contract that emits event Received(address indexed user, uint256 amount) as its payable receive() function. Here user is msg.sender, so this implementation enables both smart contracts and EOAs to transfer HYPE back to HyperCore. Note that there is a small gas cost to emitting this log on the EVM side.
+
+## Transferring between Core and EVM
+Only once a token is linked, it can be converted between HyperCore and HyperEVM spot using a spotSend action (or via the frontend) and on the EVM by using an ERC20 transfer.
+
+Transferring tokens from HyperCore to HyperEVM can be done using a spotSend action (or via the frontend) with the corresponding system address as the destination. The tokens are credited by a system transaction that calls transfer(recipient, amount) on the linked contract as the system address, where recipient is the sender of the spotSend action.
+
+Transferring tokens from HyperEVM to HyperCore can be done using an ERC20 transfer with the corresponding system address as the destination. The tokens are credited to the Core based on the emitted Transfer(address from, address to, uint256 value) from the linked contract.
+
+Do not blindly assume accurate fungibility between Core and EVM spot. See Caveats for more details.
+
+$
+## Gas costs
+/$$A transfer from HyperEVM to HyperCore costs similar gas to the equivalent transfer of the ERC20 token or HYPE to any other address on the HyperEVM that has an existing balance.
+
+/$$A transfer from HyperCore to HyperEVM costs 200k gas at the base gas price of the next HyperEVM block.
+
+/$$
+## Linking Core and EVM Spot Assets
+/$$In order for transfers between Core spot and EVM spot to work the token's system address must have the total non-system balance on the other side. For example, to deploy an ERC20 contract for an existing Core spot asset, the system contract should have the entirety of the EVM spot supply equal to the max Core spot supply.
+
+Once this is done the spot deployer needs to send a spot deploy action to link the token to the EVM:
+
+/$$Copy
+```
+/**
+ * @param token - The token index to link
+ * @param address - The address of the ERC20 contract on the evm.
+ * @param evmExtraWeiDecimals - The difference in Wei decimals between Core and EVM spot. E.g. Core PURR has 5 weiDecimals but EVM PURR has 18, so this would be 13. evmExtraWeiDecimals should be in the range [-2, 18] inclusive
+ */
+interface RequestEvmContract {
+  type: “requestEvmContract”;
+  token: number;
+  Address: address;
+  evmExtraWeiDecimals: number;
+}
+```
+
+/$$After sending this action, HyperCore will store the pending EVM address to be linked. The deployer of the EVM contract must then verify their intention to link to the HyperCore token in one of two ways:
+
+/$$
+1. If the EVM contract was deployed from an EOA, the EVM user can send an action using the nonce that was used to deploy the EVM contract.
+2. If the EVM contract was deployed by another contract (e.g. create2 via a multisig), the contract's first storage slot must store the HyperCore deployer's address. This can be done at initialization by defining the first state variable in solidity.
+
+/$$To finalize the link, a finalizer sends the following action (note that this not nested in a spot deploy action). In the "create" case, the EVM deployer sends the action, and in the "firstStorageSlot" case, the Core token deployer sends the action.
+
+/$$Copy
+```
+/**
+ * @param input - One of the two EVM deployer options above
+ */
+interface FinalizeEvmContract {
+  type: “finalizeEvmContract”;
+  token: number;
+  input: {"create": {"nonce": number}} | "firstStorageSlot"};
+}
+```
+
+/$$
+## Caveats
+/$$There are currently no checks that the system address has sufficient supply or that the contract is a valid ERC20, so be careful when sending funds.
+
+/$$In particular, the linked contract may have arbitrary bytecode, so it's prudent to verify that its implementation is correct. There are no guarantees about what the transfer call does on the EVM, so make sure to verify the source code and total balance of the linked EVM contract.
+
+/$$If the EVM contract has extra Wei decimals, then if the relevant log emitted has a value that is not round (does not end in extraEvmWeiDecimals zeros), the non-round amount is burned (guaranteed to be <1 Wei). This is true for both HYPE and any other spot tokens.
+
+/$$
+## Mainnet PURR
+/$$Mainnet PURR is deployed as an ERC20 contract at 0x9b498C3c8A0b8CD8BA1D9851d40D186F1872b44E with the following code. It will be linked to PURR on HyperCore once linking is enabled on mainnet.
+
+/$$Copy
+```
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.28;
+
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
+
+contract Purr is ERC20Permit {
+    constructor() ERC20("Purr", "PURR") ERC20Permit("Purr") {
+        address initialHolder = 0x2000000000000000000000000000000000000001;
+        uint256 initialBalance = 600000000;
+
+        _mint(initialHolder, initialBalance * 10 ** decimals());
+    }
+}
+```
+
+/$$
+## Final Notes
+/$$Attached is a sample script for deploying an ERC20 token to the EVM and linking it to a Core spot token.
+
+/$$[39KBevm_erc20.py](https://2356094849-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FyUdp569E6w18GdfqlGvJ%2Fuploads%2FA9xdcKwuCBMvRV6Cabw6%2Fevm_erc20.py?alt=media&token=ba802e31-1ed7-43e7-9e83-db77a1c6185d)/$/$[PreviousInteracting with HyperCore](/hyperliquid-docs/for-developers/hyperevm/interacting-with-hypercore)[NextWrapped HYPE](/hyperliquid-docs/for-developers/hyperevm/wrapped-hype)Last updated 28 days ago
+
+================================================================================
+
+# Wrapped HYPE
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/wrapped-hype
+Extraction Method: playwright
+Components: code_block(1)
+
+1. For developers
+2. HyperEVM
+
+# Wrapped HYPE
+$A canonical system contract for wrapped HYPE is deployed at 0x555...5. The contract is immutable, with the same source code as wrapped ETH on Ethereum, apart from the token name and symbol.
+
+The source code for WHYPE is provided below. Note that this is based on the WETH contract on Ethereum mainnet and other EVM chains.
+
+Copy
+```
+pragma solidity >=0.4.22 <0.6;
+
+contract WHYPE9 {
+  string public name = "Wrapped HYPE";
+  string public symbol = "WHYPE";
+  uint8 public decimals = 18;
+
+  event Approval(address indexed src, address indexed guy, uint wad);
+  event Transfer(address indexed src, address indexed dst, uint wad);
+  event Deposit(address indexed dst, uint wad);
+  event Withdrawal(address indexed src, uint wad);
+
+  mapping(address => uint) public balanceOf;
+  mapping(address => mapping(address => uint)) public allowance;
+
+  function() external payable {
+    deposit();
+  }
+
+  function deposit() public payable {
+    balanceOf[msg.sender] += msg.value;
+    emit Deposit(msg.sender, msg.value);
+  }
+
+  function withdraw(uint wad) public {
+    require(balanceOf[msg.sender] >= wad);
+    balanceOf[msg.sender] -= wad;
+    msg.sender.transfer(wad);
+    emit Withdrawal(msg.sender, wad);
+  }
+
+  function totalSupply() public view returns (uint) {
+    return address(this).balance;
+  }
+
+  function approve(address guy, uint wad) public returns (bool) {
+    allowance[msg.sender][guy] = wad;
+    emit Approval(msg.sender, guy, wad);
+    return true;
+  }
+
+  function transfer(address dst, uint wad) public returns (bool) {
+    return transferFrom(msg.sender, dst, wad);
+  }
+
+  function transferFrom(address src, address dst, uint wad) public returns (bool) {
+    require(balanceOf[src] >= wad);
+
+    if (src != msg.sender && allowance[src][msg.sender] != uint(-1)) {
+      require(allowance[src][msg.sender] >= wad);
+      allowance[src][msg.sender] -= wad;
+    }
+
+    balanceOf[src] -= wad;
+    balanceOf[dst] += wad;
+
+    emit Transfer(src, dst, wad);
+
+    return true;
+  }
+}
+```
+
+/$[PreviousHyperCore <> HyperEVM transfers](/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers)[NextJSON-RPC](/hyperliquid-docs/for-developers/hyperevm/json-rpc)Last updated 4 months ago
+
+================================================================================
+
+# JSON-RPC
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/json-rpc
+Extraction Method: playwright
+
+1. For developers
+2. HyperEVM
+
+# JSON-RPC
+$The following RPC endpoints are available
+
+• net_version
+• web3_clientVersion
+• eth_blockNumber
+• eth_callonly the latest block is supported
+• eth_chainId
+• eth_estimateGasonly the latest block is supported
+• eth_feeHistory
+• eth_gasPricereturns the base fee for the next small block
+• eth_getBalanceonly the latest block is supported
+• eth_getBlockByHash
+• eth_getBlockByNumber
+• eth_getBlockReceipts
+• eth_getBlockTransactionCountByHash
+• eth_getBlockTransactionCountByNumber
+• eth_getCodeonly the latest block is supported
+• eth_getLogsup to 4 topicsup to 50 blocks in query range
+• eth_getStorageAtonly the latest block is supported
+• eth_getTransactionByBlockHashAndIndex
+• eth_getTransactionByBlockNumberAndIndex
+• eth_getTransactionByHash
+• eth_getTransactionCountonly the latest block is supported
+• eth_getTransactionReceipt
+• eth_maxPriorityFeePerGasalways returns zero currently
+• eth_syncingalways returns false
+
+$The following custom endpoints are available
+
+/$$
+• eth_bigBlockGasPricereturns the base fee for the next big block
+• eth_usingBigBlocksreturns whether the address is using big blocks
+• eth_getSystemTxsByBlockHash  and eth_getSystemTxsByBlockNumbersimilar to the "getTransaction" analogs but returns the system transactions that originate from HyperCore
+
+/$$Unsupported requests
+
+/$$
+• Requests that require historical state are not supported at this time on the default RPC implementation. However, independent archive node implementations are available for use, and the GitHub repository has examples on how to get started indexing historical data locally. Note that read precompiles are only recorded for the calls actually made on each block. Hypothetical read precompile results could be obtained from a full L1 replay.
+
+/$$/$$Rate limits: IP based rate limits are the same as the API server.
+
+/$/$[PreviousWrapped HYPE](/hyperliquid-docs/for-developers/hyperevm/wrapped-hype)[NextNodes](/hyperliquid-docs/for-developers/nodes)Last updated 19 days ago
+
+================================================================================
+
+# Nodes
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/nodes
+Extraction Method: playwright
+
+1. For developers
+
+# Nodes
+Documentation for running nodes
+
+$You can run a node by following the non-validator and validator nodes by following the steps in https://github.com/hyperliquid-dex/node.
+
+/$[PreviousJSON-RPC](/hyperliquid-docs/for-developers/hyperevm/json-rpc)[NextL1 Data Schemas](/hyperliquid-docs/for-developers/nodes/l1-data-schemas)Last updated 1 month ago
+
+================================================================================
+
+# L1 Data Schemas
+
+Source: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/nodes/l1-data-schemas
+Extraction Method: playwright
+Components: code_block(9)
+
+1. For developers
+2. Nodes
+
+# L1 Data Schemas
+$The node writes data to ~/hl/data. With default settings, the network will generate around 100 GB of logs per day, so it is recommended to archive or delete old files.
+
+The command line flags to generate the auxiliary data below can be found at https://github.com/hyperliquid-dex/node
+
+#### Transaction Blocks
+Blocks parsed as transactions are streamed to
+
+Copy
+```
+~/hl/data/replica_cmds/{start_time}/{date}/{height}
+```
+
+State Snapshots
+
+State snapshots are saved every 10,000 blocks to
+
+Copy
+```
+~/hl/data/periodic_abci_states/{date}/{height}.rmp
+```
+
+#### Trades
+Trades data is saved to
+
+Copy
+```
+~/hl/data/node_trades/hourly/{date}/{hour}
+```
+
+Copy
+```
+// Example trade
+{
+  "coin": "COMP",
+  "side": "B",
+  "time": "2024-07-26T08:26:25.899",
+  "px": "51.367",
+  "sz": "0.31",
+  "hash": "0xad8e0566e813bdf98176040e6d51bd011100efa789e89430cdf17964235f55d8",
+  "trade_dir_override":"Na",
+  // side_info always has length 2
+  // side_info[0] is the buyer
+  // side_info[1] is the seller
+  "side_info": [
+    {
+      "user": "0xc64cc00b46101bd40aa1c3121195e85c0b0918d8",
+      "start_pos": "996.67",
+      "oid": 12212201265,
+      "twap_id": null,
+      "cloid": null
+    },
+    {
+      "user": "0x768484f7e2ebb675c57838366c02ae99ba2a9b08",
+      "start_pos": "-996.7",
+      "oid": 12212198275,
+      "twap_id": null,
+      "cloid": null
+    }
+  ]
+}
+```
+
+$
+#### Order Statuses
+/$$Order status data is saved to
+
+/$$Copy
+```
+~/hl/data/node_order_statuses/hourly/{date}/{hour}
+```
+
+/$$Copy
+```
+// Example order status
+{
+  "time": "2024-07-26T08:31:48.717",
+  "user": "0xc64cc00b46101bd40aa1c3121195e85c0b0918d8",
+  "status": "canceled",
+  "order": {
+    "coin": "INJ",
+    "side": "A",
+    "limitPx": "25.381",
+    // filled size
+    "sz": "257.0",
+    "oid": 12212359592,
+    "timestamp": 1721982700270,
+    "triggerCondition": "N/A",
+    "isTrigger": false,
+    "triggerPx": "0.0",
+    "children": [],
+    "isPositionTpsl": false,
+    "reduceOnly": false,
+    "orderType": "Limit",
+    // original order size
+    "origSz": "257.0",
+    "tif": "Alo",
+    "cloid": null
+  }
+}
+```
+
+/$$
+#### Miscellaneous Events
+/$$Miscellaneous event data is saved to
+
+/$$Copy
+```
+~/hl/data/misc_events/hourly/{date}/{hour}
+```
+
+/$$Miscellaneous events currently include the following
+
+/$$/$$
+• Staking deposits
+• Staking delegations
+• Staking withdrawals
+• Validator rewards
+• Ledger updates (funding distributions, spot transfers, etc)
+
+/$$Copy
+```
+type MiscEvent = {
+  time: string;
+  hash: string;
+  inner: MiscEventInner;
+}
+
+type MiscEventInner = CDeposit | Delegation | CWithdrawal | ValidatorRewards | Funding | LedgerUpdate;
+
+type CDeposit = {
+  user: string;
+  amount: number;
+}
+
+type Delegation = {
+  user: string;
+  validator: string;
+  amount: number;
+  is_undelegate: boolean;
+}
+
+type CWithdrawal = {
+  user: string;
+  amount: number;
+  is_finalized: boolean;
+}
+
+type ValidatorRewards = {
+  validator_to_reward: Array<[string, number]>;
+}
+
+type Funding {
+  coin: string;
+  usdc: number;
+  szi: number;
+  fundingRate: number;
+  nSamples: number;
+}
+
+type LedgerUpdate = {
+  users: Array<string>;
+  delta: LedgerDelta;
+}
+
+// InternalTransfer means Perp USDC transfer
+// RewardsClaim is for builder and referrer fees
+// Deposit/Withdraw refer to Arbitrum USDC bridge
+type LedgerDelta = Withdraw 
+  | Deposit
+  | VaultCreate
+  | VaultDeposit
+  | VaultWithdraw
+  | VaultDistribution
+  | VaultLeaderCommission
+  | Liquidation
+  | InternalTransfer
+  | SubAccountTransfer
+  | SpotTransfer
+  | SpotGenesis
+  | RewardsClaim
+  | AccountActivationGas
+  | PerpDexClassTransfer
+  | DeployGasAuction;
+  
+type Withdraw = {
+  usdc: number;
+  nonce: number;
+  fee: number;
+}
+
+type Deposit = {
+  usdc: number;
+}
+
+type VaultCreate {
+  vault: string;
+  usdc: number;
+  fee: number;
+}
+
+type VaultWithdraw {
+  vault: string;
+  user: string;
+  requestedUsd: number;
+  commission: number;
+  closingCost: number;
+  basis: number;
+}
+
+type VaultDistribution {
+  vault: string;
+  usdc: number;
+}
+
+type Liquidation {
+  liquidatedNtlPos: number;
+  accountValue: number;
+  leverageType: string;
+  liquidatedPositions: Array<LiquidatedPosition>;
+}
+
+type LiquidatedPosition {
+  coin: string;
+  szi: number;
+}
+ 
+type InternalTransfer {
+  usdc: number;
+  user: string;
+  destination: string;
+  fee: number;
+}
+
+type AccountClassTransfer {
+  usdc: number;
+  toPerp: boolean;
+}
+
+type SubAccountTransfer {
+  usdc: number;
+  user: string;
+  destination: string;
+}
+
+type SpotTransfer {
+  token: string;
+  amount: number;
+  usdcValue: number;
+  user: string;
+  destination: string;
+  fee: number;
+  nativeTokenFee: number;
+}
+
+type SpotGenesis {
+  token: string;
+  amount: number;
+}
+
+type RewardsClaim {
+  amount: number;
+}
+
+type AccountActivationGas {
+  amount: number;
+  token: string;
+}
+
+type PerpDexClassTransfer {
+  amount: number;
+  token: string;
+  dex: string;
+  toPerp: boolean;
+}
+
+type DeployGasAuction {
+  token: string;
+  amount: number;
+}
+```
+
+/$$
+#### L4 Snapshots
+/$$Given an abci state, the node can compute an L4 book snapshot, which is the entire order book with full information about the orders for each level. This can be used as a checkpoint upon which the order statuses stream may be applied, allowing users to stream an L4 book in realtime.
+
+/$$Orders in the snapshot are sorted in time-order at the same price level. Trigger orders come at the end and be differentiated with isTrigger .
+
+/$$Copy
+```
+[
+  [
+    "BTC", // coin
+    [
+      [ // bids
+        {
+          "coin": "BTC",
+          "side": "B",
+          "limitPx": "103988.0",
+          "sz": "0.2782",
+          "oid": 30112287571,
+          "timestamp": 1747157301016,
+          "triggerCondition": "N/A",
+          "isTrigger": false,
+          "triggerPx": "0.0",
+          "children": [],
+          "isPositionTpsl": false,
+          "reduceOnly": false,
+          "orderType": "Limit",
+          "origSz": "0.2782",
+          "tif": "Alo",
+          "cloid": null
+        },
+        ..
+      ],
+      [ // asks
+        {
+          "coin": "BTC",
+          "side": "A",
+          "limitPx": "93708.0",
+          "sz": "0.00047",
+          "oid": 30073539988,
+          "timestamp": 1747128626867,
+          "triggerCondition": "Price below 101856",
+          "isTrigger": true,
+          "triggerPx": "101856.0",
+          "children": [],
+          "isPositionTpsl": false,
+          "reduceOnly": true,
+          "orderType": "Stop Market",
+          "origSz": "0.00047",
+          "tif": null,
+          "cloid": null
+        },
+        ..
+      ]
+    ]
+  ],
+  [
+    "ETH",
+    ..
+  ],
+  [
+    "SOL",
+    ..
+  ]
+]
+```
+
+/$/$[PreviousNodes](/hyperliquid-docs/for-developers/nodes)Last updated 12 days ago
+
+================================================================================
+
+## Failed Pages
+
+- https://hyperliquid.gitbook.io/hyperliquid-docs: Duplicate content

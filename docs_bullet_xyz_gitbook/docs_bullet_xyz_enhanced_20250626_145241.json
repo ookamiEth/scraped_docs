@@ -1,0 +1,661 @@
+{
+  "metadata": {
+    "platform": "gitbook",
+    "confidence": 0.8,
+    "extraction_method": "playwright",
+    "component_types": [],
+    "completeness_score": 0.97,
+    "scraping_duration": 41.12,
+    "timestamp": "2025-06-26 14:52:41",
+    "source_url": "https://docs.bullet.xyz",
+    "total_pages": 36,
+    "successful_pages": 35,
+    "failed_pages": 1
+  },
+  "navigation": {
+    "structure": [
+      {
+        "title": "Introduction",
+        "url": "https://docs.bullet.xyz",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Architecture",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Bridge",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/bridge",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Data Availability",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/data-availability",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Full & Light Nodes",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/full-and-light-nodes",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Gas & Paymaster",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/gas-and-paymaster",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Oracle",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/oracle",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Sequencer",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/sequencer",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "State Database",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/state-database",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Wallet Abstraction",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/wallet-abstraction",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Zero-knowledge Virtual Machine",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/zero-knowledge-virtual-machine",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Audits",
+        "url": "https://docs.bullet.xyz/bullet-network/audits",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Build on Bullet",
+        "url": "https://docs.bullet.xyz/bullet-network/build-on-bullet",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "BulletSVM",
+        "url": "https://docs.bullet.xyz/bullet-network/build-on-bullet/bulletsvm",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "REST/WS APIs",
+        "url": "https://docs.bullet.xyz/bullet-network/build-on-bullet/rest-ws-apis",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Design Goals",
+        "url": "https://docs.bullet.xyz/bullet-network/design-goals",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Network Specifications",
+        "url": "https://docs.bullet.xyz/bullet-network/network-specifications",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Architecture",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Fees",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/fees",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Funding",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/funding",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Insurance Fund & ADL",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/insurance-fund-and-adl",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Lending Engine",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/lending-engine",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Liquidation",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/liquidation",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Order Types & TP/SL",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/order-types-and-tp-sl",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Orderbook",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/orderbook",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Price Indices",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/price-indices",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Unified Margin Engine",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/unified-margin-engine",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Vaults",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/vaults",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Contract Specifications",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/contract-specifications",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Products",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/products",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Testnet Trading Cup",
+        "url": "https://docs.bullet.xyz/campaigns/testnet-trading-cup",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Frequently Asked Questions",
+        "url": "https://docs.bullet.xyz/faqs/frequently-asked-questions",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Links",
+        "url": "https://docs.bullet.xyz/links",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Bullet Token",
+        "url": "https://docs.bullet.xyz/tokenomics/bullet-token",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "ZEX Token Migration",
+        "url": "https://docs.bullet.xyz/tokenomics/zex-token-migration",
+        "level": 0,
+        "children": []
+      }
+    ],
+    "total_pages": 35,
+    "discovery_method": "multi_strategy"
+  },
+  "content": {
+    "pages": [
+      {
+        "title": "Introduction",
+        "url": "https://docs.bullet.xyz",
+        "level": 0,
+        "components": [],
+        "raw_content": "# Introduction\nOur quest for high-performance, unstoppable DeFi applications.\n\n$Bullet is a next-generation blockchain that aims to redefine the user experience of decentralized applications and on-chain trading. Despite blockchains having received a reputation for being slow, cumbersome and expensive to use, Bullet leverages the state of the art when it comes to blockchain design and zero-knowledge cryptography to enable highly performant yet verifiable applications. Existing as a network extension (an application-specific layer) on Solana, we benefit from the throughput and continued scaling of the Solana base layer, whilst applying many of the learnings and research from zero-knowledge cryptography and modular blockchain design principles.\n\nTo underscore the impact of such a piece of technology, we've very strongly taken the approach that infrastructure should not be built in a vacuum. Hence, Bullet will contain several core DeFi primitives built into the fabric of the network, namely Perpetual Futures, Spot and Lending. With a custom-built substrate for DeFi that allows for sub-2ms transaction execution, thousands of transactions per second (TPS) and seamless user onboarding, we are excited to finally have decentralized exchanges (DEX) that can compete with centralized exchanges (CEX) without having to trade off security and transparency.\n\n## Why We Built Bullet\nOur team previously built Zeta Markets, a leading perpetual futures trading platform on Solana that was one of the first to pioneer the on-chain central limit orderbook (CLOB). Being forged in the crucible of Solana's second ever hackathon, and experiencing the collapse of centralized crypto exchanges like FTX first hand, we have an undying belief that DeFi is the solution to walled gardens of finance and the antidote to the fraudulent actors who plague the crypto industry. The need for financial markets to live verifiably on-chain has never been greater.\n\nUnlike new hotshot teams, we are no strangers to this problem space. Over this almost four year journey, our platform processed over $15B in notional perps and options trading volume, and taught us an incredible amount about what it takes to run a successful exchange. These learnings have been crystallized and engineered into the very essence of what makes Bullet unique and groundbreaking.\n\n## The Opportunity At Hand\nWe built Bullet because we recognized that Solana, despite being a powerhouse in spot and memecoin trading, lagged significantly behind the competition when it came to a professional-grade derivatives trading experience.\n\n/$[NextDesign Goals](/bullet-network/design-goals)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Design Goals",
+        "url": "https://docs.bullet.xyz/bullet-network/design-goals",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n\n# Design Goals\n$In the process of building DEXs for the last few years, we encountered a number of challenges with general purpose blockchains. Bullet was built with the explicit design goal of enabling the best possible trading experience on-chain, bar none.\n\n## Challenges\n\n• Congestion - during periods of high market volatility, Solana often became congested as bots flooded the network to capture arbitrage and liquidation opportunities. This created a negative feedback loop—congestion made it harder for regular users to close their trades, which in turn led to more liquidations and even more congestion. As an exchange operator, this was a major challenge, as transaction inclusion was never guaranteed, making it risky to manage platform exposure.\n• Unpredictable fee markets - while improvements are on the way, Solana's fee market has historically been unpredictable. Liquidity providers struggle to determine how much to bid for priority fees each time they update their quotes. This results in an unfavorable environment where market makers must constantly overpay just to avoid getting sniped. On top of that, traders are forced to pay gas fees on every limit order—whether it gets filled or not—leading to high operational costs.\n• Slow block times - price discovery currently tends to happen on CEXs like Binance for the most liquid markets at latency of around 20ms. Even the fastest blockchains only produce blocks every 400ms, over an order of magnitude slower. Hence DeFi is relegated to CEX-DEX arbitrage, rather than being the venue for price discovery.\n• Non-standard tooling - javascript and web3.js, JSON-RPC and the many other choices of tooling make trading on DeFi platforms a nightmare to integrate and maintain, especially for the larger names in trading.\n• High UX hurdles - needing to download browser extensions, manage seed phrases, sign every transaction and miss critical trades, and remember to top up the gas in your wallet are all unintuitive to a non web3-native audience.\n• Increasing blockspace costs - as Solana has prevailed, the costs to running a fully on-chain orderbook have skyrocketed. Blockspace is becoming valuable (a net good thing) but crowding out high throughput applications.\n\n## Solutions\n\n• Top-notch reliability - owning our own blockspace as a network extension means that Bullet will aim for high uptime and be purring along even when the markets go haywire. Bullet aims to deliver several thousand TPS that is uncontested with other NFT, gaming or memecoin apps.\n• Breakneck speed - by offloading transaction processing to our specialized execution layer, we can provide users soft finality on their transactions in under 2 milliseconds, enabling real-time DeFi experiences.\n• Sustainable market microstructure - by introducing MEV-aware application-specific sequencing rules, we can prioritise maker orderflow and prevent liquidity providers from getting picked off constantly for providing tight spreads. This levels the playing field for smaller market makers who don't need to compete on shaving milliseconds off their execution latency, and encourages deeper liquidity across markets.\n• Unparalleled user experience - seamless onboarding via fast, trust-minimized bridging from the L1, as well as direct fiat onramps will make getting started on Bullet a breeze. Furthermore, utilising embedded wallets and a paymaster will mean that users don't have to download crypto wallet extensions, manage seed phrases or even worry about paying gas to start their trading journey.\n• Industry standard connectivity - we support REST/WS interfaces that align with CEX APIs, and aim to provide client implementations in Rust and Python. In future we hope to support financial protocols like FIX.\n• Security and verifiability at its core - nodes in the Bullet network can execute any transaction in a zero-knowledge virtual machine (zkVM), with all proofs and data being made available on the public Solana ledger for anyone to verify trustlessly. Don't trust, verify.\n\n$\n## The Silver Bullet\n/$$Bullet is the realization of a truly endgame blockchain architecture—one that takes the most valuable insights from Solana’s speed and Ethereum’s decentralization research, specifically Vitalik’s vision of centralized block production with decentralized verification (as per his aptly named Endgame blog).\n\n/$$This is not just another L1 fork with a small validator set running in a single data center; Bullet is a fundamentally new paradigm. Written from the ground up in Rust, it combines modular sequencing, zero-knowledge transaction verification, and trust-minimized Solana settlement to deliver a high-performance trading environment that is fully verifiable and censorship-resistant. Every transaction is provable on-chain without compromising execution speed, ensuring that high-frequency trading can thrive without the centralization risks of existing models.\n\n/$$Bullet does not force traders to choose between speed and security—it achieves both, proving that DeFi can be as performant as traditional finance while remaining decentralized at its core. This is the blueprint for the future of on-chain trading: a system where efficiency, fairness, and verifiability are built into the very fabric of the protocol.\n\n/$$Sequential block production and distributed block validation: building for both performance and decentralization/$/$[PreviousIntroduction](/)[NextArchitecture](/bullet-network/architecture)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Architecture",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n\n# Architecture\n$\n## An Extension of Solana\nBullet is designed as a Solana Network Extension, which in simple terms means that it executes transactions on it's own purpose-built, high-performance runtime, but still relies on Solana for the settlement, consensus and data availability. This concept allows Bullet to benefit from isolated blockspace and a fully-customized, real-time transaction execution model, whilst still inheriting many of the security guarantees and native assets of Solana's robust and well adopted network. Solana's 1000+ validator nodes will participate in storing and voting on rollup blocks, as well as storing and verifying the merkle proofs of the rollup.\n\nThe Bullet blockchain stack$\n### Built on Sovereign\n/$$Bullet is built using the Sovereign SDK, a rollup framework for building custom, high-performance rollups on any chain, who's maintaining team has years of blockchain and rollup architecture experience from Consensys, AWS Crypto and elsewhere. We're excited to work with them to pioneer a leading Network Extension stack for Solana.\n\n/$$\n## High Level Architecture\n/$$/$$Bullet consists of several core entities:\n\n/$$\n1. Client - effectively \"the user\" who can interact via their existing Solana wallet, or via a programmatic SDK (e.g. algorithmic traders)\n2. Sequencer - orders, executes, filters and then bundles transactions into batches.\n3. L1 Proposer - writes the batch to the DA layer, in this case our proposer is the current Solana leader.\n4. Full Node - downloads full block data from the DA layer and executes said transactions to trustlessly determine the current state of the rollup network.\n5. Prover Node - identical to a full node, except transactions are executed in a zero-knowledge virtual machine (zkVM). The resultant validity or fraud proofs are also written to the DA layer for anyone to verify.\n6. Light Node - a \"lightweight\" alternative to full nodes which only need to download the block headers, which contain the zk proofs, and verify them in order to trustlessly sync with the network. This allows them to be run on lower hardware requirements such as mobile devices.\n\n/$$\n## Transaction Lifecycle\n/$$Generally what the end to end flow looks like for users is the following:\n\n/$$\n1. User creates and signs transaction via an existing Solana wallet, submits to sequencer.\n2. Sequencer locally executes the transaction to make sure it is valid, and issues a \"soft confirmation\" of the result to the user within milliseconds. From the user's perpsective their interaction was instant, and they are free to move on with their life.\n3. In the background, the sequencer batches thousands of transactions from all users into a batch (say every 3 seconds), and then submits said batch to the Solana leader to be written within a Solana block.\n4. Once the block has become available on Solana DA, full nodes of Bullet fetch the relevant blocks and independently execute the Bullet transaction data within them. The rollup is now finalized from the perspective of full nodes of our rollup.\n5. After either 24hrs has elapsed (optimistic mode) or the zk proof for the block (zk mode) has been generated (roughly 30m), any withdrawals from the rollup to other chains can be processed.\n\n/$/$[PreviousDesign Goals](/bullet-network/design-goals)[NextSequencer](/bullet-network/architecture/sequencer)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Sequencer",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/sequencer",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Sequencer\n$\n## Role Of The Sequencer\nA sequencer has four main responsibilities, namely to:\n\n1. Order transactions.\n2. Execute transactions.\n3. Filter transactions (i.e. prevent spam making its way to the L1).\n4. Group transactions into larger batches, and write them to the DA layer.\n\n## Execution\nThe Bullet runtime executes transactions as native Rust code (i.e. without any sort of virtual machine) which frees it from the strict CU budgets, block sizes and stack limits one might experience in EVM and SVM programming environments. This allows Bullet to achieve best in class performance and make no compromises. Whilst this does come at the cost of some out-of-the-box compatibility with existing Solana smart contracts and tooling, we aim to address this by deploying an SVM module later in our roadmap to enable Solana builders to deploy their existing programs on Bullet.\n\n### Streaming Transaction Model\nBullet's transaction processing model has been engineered from the ground up to process transactions in real-time as \"streams\". In comparison to traditional blockchains, which process transactions in discrete \"blocks\" (i.e. every 400ms on Solana), Bullet can execute transactions continuously as soon as they are received. This is fundamentally important in creating web2 like product interactions, where actions feel snappy and instantaneous. Likewise it is important for trading experiences as markets are highly event driven and change in real time.\n\nWe can come up with some more clever analogies of single lane racing track vs being stuck between traffic lights$\n### Soft Confirmations\n/$$In addition to processing transactions as they arrive, Bullet issues extremely fast 2ms 'soft confirmations' (also called pre-confirmations, as popularized by Justin Drake). These are the secret sauce behind what makes trading on Bullet feel as fast (or in fact faster) than a centralized exchange like Binance.\n\n/$$These soft confirmations are issued immediately after the sequencer executes an incoming user transaction, informing them of the transaction's success and, optionally, any resulting state changes (e.g., the new state of the orderbook post-trade).\n\n/$$Although these soft confirmations are not the finalized state, the chances of invalidation are extremely rare in practice, barring a liveness failure of K slots in the DA layer (where K represents the maximum allowed slot 'lag' between the actual slot number and the slot number observed by the preferred sequencer when building its current bundle). Thankfully, Solana has not experienced a serious liveness failure in over a year (in Toly and Anza we trust).\n\n/$$\n### Application Specific Sequencing\n/$$To improve the overall market microstructure and reduce toxic MEV on DeFi platforms built on Bullet, we adopt the concept of application specific sequencing. In essence, this means Bullet's sequencer can contain pre-determined ordering rules for incoming transactions, something that is difficult to achieve on general purpose rollups.\n\n/$$To frame this as a concrete example, Bullet's sequencer makes liquidity provisioning on orderbooks much more sustainable and accessible. By prioritising maker orders and order-types such as PostOnly (which cannot take by definition), we can encourage deep liquidity without the risk of severe adverse selection. This moves us away from a typical HFT front-running race and typical CEX-DEX arbitrage, to one where two-sided markets can be made sustainably.\n\n/$$\n## Checks & Spam Prevention\n/$$Bullet uses the underlying Solana network for consensus, however it should be noted that Solana nodes don't inherently understand the transaction validity rules of the rollup. As the base layer for the rollup, Solana can be thought of as a \"lazy ledger\" of sorts (to quote @musalbas). Not knowing the rules of the rollup, it can't enforce them, and hence we have be prepared for the situation in which this ledger is dirty.\n\n/$$This is where the sequencer comes into play, which executes transactions and performs the validity checks before sending to the Solana leader. Each sequencer locks up a certain amount of stake to register itself, hence if it's found to have posted invalid batches to the DA layer, it is slashed and de-registered.\n\n/$$\n### Stateless Checks\n/$$These are the first checks we perform, and are mostly concerned with checking the validity of each transaction's signatures (like Solana's sigverify stage).\n\n/$$\n### Stateful Checks\n/$$These are more complicated and check for things like whether the transaction is a duplicate, whether the account has enough gas to cover the transaction.\n\n/$$\n## Writing to DA\n/$$Transactions that have been executed and passed validation checks can then be grouped into batches, and send to the L1 proposer (the current Solana leader). It is worth noting that the sequencer processes and issues soft confirmations in a streaming manner, but later batches the transactions in the background to be written to DA. This allows the end user experience to be lightning quick, whilst still ensuring that blocks are packed efficiently and write costs to DA are amortized (i.e. a single 1kB Solana transaction can hold 5 Bullet transactions).\n\n/$$\n## Maintaining Censorship Resistance\n/$$Since the design goal of Bullet is to inherit the security of the underlying blockchain (Solana), it is paramount that even though users should primarily interact with the rollup, they should always able to fall back on the censorship resistance of the L1. Hence if a user detects that the sequencer is censoring them, they can submit a \"forced transaction\" directly to the L1 inbox, which we ensure is always processed within a reasonable number of slots K.\n\n/$$Furthermore, sequencers undoubtedly wield a lot of power, and with great power comes great responsibility. Therefore to ameliorate the concerns of sequencer centralization, we allow anyone to register a sequencer by depositing a bond into the sequencer - a radical departure from existing rollups that rely on a single trusted sequencer. Secondly, similar to the above, we allow new sequencers to register directly via transactions sent to the L1. Lastly, we will also have sequencer slashing as outlined above.\n\n/$/$[PreviousArchitecture](/bullet-network/architecture)[NextFull & Light Nodes](/bullet-network/architecture/full-and-light-nodes)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Full & Light Nodes",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/full-and-light-nodes",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Full & Light Nodes\n$\n## Full Nodes\nFull nodes can be thought of as the backbone of the Bullet network. Similar to Solana validators, they receive and execute transaction data to sync with the tip of the rollup network. Unlike Solana validators, however, they receive their data from the DA layer (rather than from gossip) and don't participate in consensus voting, only execution.\n\nSince transactions have to first be ordered, batched and written to DA before they can be read by full nodes, they lag the sequencer state by several seconds (this is essentially the difference between sequencer \"soft\" and full node \"hard\" finality). But for the sake of a typical user interacting via an application, soft finality is all they should need.\n\nFull nodes as we say above have to download full blocks from DA and execute every transaction in them, requiring their hardware specs to be non-negligible in order to keep up with the breakneck pace of Bullet. To trustlessly read the state of the network you can run your own full node (more expensive), else you can choose to trust a 3rd party RPC provider to run one as is common on Solana.\n\n### Prover Nodes\nProver nodes are basically identical to full nodes, except that they run their computation in a zero-knowledge Virtual Machine (zkVM) instead of native Rust. This allows them to either create validity proofs of entire blocks (zk-mode), or simply create fraud proofs (optimistic mode) which can be posted to the DA layer where any disputes can be publicly verified and settled. If a prover is successful in challenging the integrity of a sequencer's work, the prover can earn the bond that has been slashed from the dishonest sequencer.\n\n## Light Nodes\nLight nodes, also known as lightweight clients, require only block headers—containing the zero-knowledge (zk) proofs, rather than the full block data—to be downloaded and verified. This approach eliminates the need for heavy transaction execution, resulting in much lower hardware requirements. Light nodes are excellent for decentralization since they allow frontends, mobile devices, and other client-side hardware to trustlessly determine the state of the rollup.\n\n/$[PreviousSequencer](/bullet-network/architecture/sequencer)[NextZero-knowledge Virtual Machine](/bullet-network/architecture/zero-knowledge-virtual-machine)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Zero-knowledge Virtual Machine",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/zero-knowledge-virtual-machine",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Zero-knowledge Virtual Machine\n$\n## State Transition Function (STF)\nBlockchains can be thought of as a \"state machine\". Starting with an initial state (A=1, B=0), applying a transaction (transferring 1 token from A to B) results in a new state (A=0, B=1).\n\ns′=f(s,tx)s' = f(s, tx)s′=f(s,tx)In this case the state is basically all the accounts, token balances, orderbooks and whatever else we care about. The state transition function is the transaction processing rules of the rollup i.e. the BulletX matching engine, any user deployed smart contract etc.\n\n## Verifiable Computation\nNow that we understand this, why don't we just run our STF on a single server and call ourselves a world leading crypto exchange? No, because that approach would not improve upon the centralized exchanges that preceded us. Users would still have to trust the party running the exchange to process transactions fairly.\n\n### Zero-Knowledge Virtual Machine\nCan we do better? Why yes, we absolutely can. With the invention of zero-knowledge cryptography  (computerphile primer here for the uninitiated) and its commercialization via RISC-V compatible zkVMs like Risc0 and Succinct SP1, we can now process trades secured by math rather than the next Sam Bankman-Fried. zkVMs open the door to the concept of \"verifiable computation\", the notion that every single computation performed by Bullet can be cryptographically proven to have been executed correctly.\n\nTo facilitate this, our STF (i.e. the entire rollup logic: matching engine, risk systems, lending markets and so on) has been written in pure Rust, and cross-compiled into zk-circuits thanks to the aforementioned general purpose zkVMs. To create a proof of the validity of our STF, the mathematical statement reads something along the lines of:\n\n> I know of a Solana block with hash X and a Bullet state root Y such that the rollup transitions to state Z when you apply its transaction processing rules.\n\nwhere X, Y and Z are all public inputs to the proof.\n\n### Boundless Scalability\nThe beauty of this design is Bullet's sequencers can execute transactions and produce blocks as fast as we can vertically scale the CPU power, whilst the prover network can prove said blocks asynchronously and in parallel on hardware like GPUs. Risc0 already has been been able to prove full Ethereum blocks in a matter of minutes as opposed to hours since 2023, and this has only gotten an order of magnitude more efficient since. We're already seeing zk proving cost on the order of mere cents per transaction, making it now very feasible for consumer grade networks like Bullet.\n\n### Proof Aggregation\nAnother incredible property of ZKPs is the computational cost to verify a proof is roughly constant. Importantly this means that verifying a recursive \"aggregate\" proof of all blocks back to genesis is no more expensive than verifying a single block. This has significant potential in enabling light clients to sync to the network in seconds.\n\n/$[PreviousFull & Light Nodes](/bullet-network/architecture/full-and-light-nodes)[NextState Database](/bullet-network/architecture/state-database)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "State Database",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/state-database",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# State Database\n$\n## Overview\nThe State Database (State DB) is responsible for storing and managing blockchain state, including account balances, smart contract storage, and other critical on-chain data. It ensures efficient access and updates to state data while maintaining security and integrity through cryptographic structures.\n\n## Blockchain's Biggest Scaling Bottleneck\nEthereum and other EVM-based chains struggle with state access, in fact it's the biggest limiting factor hindering Ethereum's TPS:\n\n• Slow Reads/Writes: Every transaction requires multiple state lookups and modifications, known as 'read amplification' ( O(log(n)2O(log(n)^2O(log(n)2 to be exact, where n is the number of items in global state).\n• Expensive Merklization: Recalculating Merkle trees adds significant computational overhead.\n• High Update Latency: Deep trie structures slow down transaction execution.\n\nSolana sidesteps this by avoiding merklization altogether, prioritizing raw performance over cryptographic proof availability with its usage of Concurrent Merkle Trees. This approach sacrifices trust-minimized state verification, making light clients and rollups harder to support. You can read more about Solana's state growth problem on Anatoly Yakovenko's blog.\n\n### Why Rollups Need Merklization\nRollups rely on cryptographic proofs to inherit L1 security. Merkle trees allow rollups to efficiently verify state updates and generate fraud or validity proofs. Without merklization, proving state correctness to L1s becomes infeasible.\n\nAdditionally, merklization enables light clients, which verify state transitions without storing full data. Ethereum’s Merkle Patricia Tree (MPT) supports this, while Solana does not. However, Bullet bridges this gap—delivering Solana-level performance while ensuring verifiability for rollups!\n\n## Bullet's State of the Art State DB\n\n### JMT (Jellyfish Merkle Tree)\n$/$$Bullet currently uses JMT, developed by Diem (Meta). JMT improves on Ethereum’s MPT with a sparse Merkle tree, making updates more efficient. However, it still has its limitations at the scales and latencies we are building for.\n\n/$$\n### NOMT (Nearly Optimal Merkle Tree)\n/$$In the coming months we're moving to NOMT, a cutting-edge state DB designed by Preston Evans of Sovereign Labs, and built in collaboration with Polkadot’s Robert Habermeier. This is ideal for high-throughput rollups as it excels in:\n\n/$$\n• Reducing Merklization Overhead: Unlike traditional Merkle trees that require multiple hash recalculations per state update, NOMT significantly reduces redundant hashing by restructuring how state updates propagate through the tree. This allows faster inclusion proofs without compromising cryptographic integrity.\n• Optimizing State Access: Ethereum's MPT suffers from inefficient key-value storage, leading to deep trie traversals. NOMT restructures state storage to minimize depth, reducing lookup latency and improving worst-case access performance. This allows rollups like Bullet to handle state updates in near-constant time, independent of the state’s size.\n• Efficient Caching & SSD Layouts: NOMT integrates a more cache-efficient design, reducing redundant disk reads by aligning state updates with SSD-friendly access patterns. Instead of frequent small writes that degrade performance, NOMT batches updates into sequential disk writes and makes heavy use of pipelining to maximise SSD throughput. This is a major improvement over traditional state DBs that suffer from excessive random access penalties.\n• Scaling for High TPS: NOMT can comfortably sustain 40,000 TPS with 128M accounts, even under worst-case random access patterns. This is a massive leap over JMT, where performance degrades as state size increases.\n\n/$$Unlike Ethereum rollups, which are constrained by slow state access, Bullet will not be state DB bottlenecked.\n\n/$/$[PreviousZero-knowledge Virtual Machine](/bullet-network/architecture/zero-knowledge-virtual-machine)[NextData Availability](/bullet-network/architecture/data-availability)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Data Availability",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/data-availability",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Data Availability\n$\n## The Data Availability (DA) Problem in Blockchains\nData availability is a fundamental problem in blockchain scaling. For a rollup to operate trust-minimally, all transaction data must be published somewhere verifiable so that anyone can reconstruct the state independently. If transactions are not fully accessible, validators cannot verify state transitions, leading to potential fraud or censorship.\n\nHistorically, rollups have relied on posting call data directly to Ethereum L1, which is both expensive and limited in throughput, but provides a high level of trust. Over time we are starting to see more alternative DA solutions come to market.\n\n## Why Solana for Data Availability?\nWe have chosen Solana as our DA layer because we believe it will become the liquidity and asset hub for DeFi. Settling on Solana allows for trust-minimized and near-instant deposits between our rollup and the L1. Using Solana as our DA layer simplifies the architecture by reducing dependencies on external networks while maintaining high throughput. We also benefit from Solana’s ongoing bandwidth improvements (e.g., Firedancer) which will only further improve DA capacity.\n\n## Bullet’s DA Solution: Solana-Native Smart Contracts\nOur DA solution consists of several smart contracts and functions deployed natively on Solana. These include:\n\n#### 1. Chunker Program\n\n• Splits Bullet transaction batches (blobs) into smaller chunks, since Solana transactions have a maximum size of 1,232 bytes.\n• Chunks are stored by writing them into the transaction logs, utilizing Solana’s ledger storage instead of costly account storage.\n• Chunks are incrementally hashed into a Merkle tree, with the final blob_digest stored in the chunker account.\n\nIllustrative example of what a chunk consists of$\n#### 2. Hasher Program\n/$$\n• Once all chunks are submitted, the hasher program finalizes the data by hashing the blob_digest itself.\n• The final hash is stored in the hasher account, which provides a well-known address that can be checked for inclusion in Solana’s updated accounts list.\n• This ensures that data is provably available in Solana’s block history, even if it is not stored in a regular account.\n\n/$$Rollup blocks are split into chunks and hashed into a Merkle Tree/$$\n#### 3. Proofs\n/$$\n• To verify data availability, our proof system ensures that any blob stored in the chunker and hasher accounts can be reconstructed.\n• Inclusion proofs allow users to verify that specific chunks were submitted.\n• Completeness proofs ensure that a full blob is available and correctly stored.\n\n/$$\n#### 4. Indexer\n/$$\n• Monitors the chunker and hasher accounts for updates off-chain.\n• Uses Solana’s Geyser plugin (Yellowstone) to stream data availability events in real time.\n• Stores indexed data in an embedded Redb key-value database, enabling efficient querying of stored rollup data.\n\n/$$\n## Throughput & Performance\n/$$Currently, our primary DA limitation is the asynchronous posting rate of rollup batches to Solana. Based on current Solana mainnet-beta benchmarks:\n\n/$$\n• We already achieve 100 kB/s of sustained DA throughput today.\n• Each rollup transaction is approximately 200 bytes, allowing for a throughput of at least 500 transactions per second (TPS).\n• By batching transactions, we can amortize overhead, significantly increasing TPS.\n• In an optimal case, a market maker could pack approximately 96 orders into one Solana transaction blob, increasing throughput to 7,840 exchange orders per second.\n\n/$$\n## Future DA Scaling\n/$$While Solana provides a high-performance DA layer, we recognize that DA throughput could become a long-term constraint, especially when compared to the improvements we've made in the sequencer and state database. If bandwidth limitations persist, we may explore:\n\n/$$\n• Celestia: Specialized DA network which is hitting 27MB/s on their Mammoth Mini testnet.\n• Hybrid Approach: Posting batch commitments to Celestia while keeping execution tightly coupled to Solana.\n\n/$$For now, our focus remains on maximizing Solana’s DA throughput, leveraging its low-cost ledger storage, and integrating deeply with Solana’s DeFi ecosystem.\n\n/$/$[PreviousState Database](/bullet-network/architecture/state-database)[NextBridge](/bullet-network/architecture/bridge)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Bridge",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/bridge",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Bridge\n$\n## Overview\nBullet’s bridging infrastructure is built for fast, trust-minimized cross-chain interoperability. Our primary bridge is powered by Hyperlane, supporting deposits from Solana and all other major chains, with Solana deposits finalizing in 15s—far faster than Ethereum rollups. Additionally, Relay will enable near-instant, intent-based bridging, making cross-chain funding seamless.\n\nUnlike traditional rollups that feel like separate ecosystems, Bullet is designed as a seamless extension of Solana, not an isolated Layer 2, where bridging is so fast and frictionless that it barely feels like you bridged at all.\n\n## Bridging Architecture\n\n### Hyperlane Bridge (Primary)\n\n• Supports deposits from Solana and any other major chain.\n• Solana-native deposits finalize in 15s, aligning with Solana’s finality speed.\n• Allows direct asset transfers and execution without the need for wrapped tokens.\n• Our Hyperlane adapter is built, end-to-end tested and currently in audit.\n\n### Relay (Instant Intents-Based Bridging)\n\n• Enables frictionless bridging from major chains via off-chain intents, with settlement within seconds, even from non-Solana chains.\n\n## Withdrawals: Optimistic vs. ZK\n\n### Optimistic Withdrawals (Launch Phase)\n$Bullet will initially launch with an optimistic security model, leveraging fraud proofs and crypto-economic incentives to secure the network. Unlike previous optimistic rollups like Optimism and Arbitrum, which rely on interactive fraud proofs that can take up to a week to resolve, Bullet does not require interactive disputes.\n\n/$$Instead, attestations play a central role in Bullet’s security. Validators stake tokens on claims such as \"the state at block N is X.\" If a claim is challenged and proven incorrect, the attester's stake is slashed—half burned and half rewarded to the challenger. This mechanism ensures that light clients can quickly gain confidence in the state, even before full finality is reached.\n\n/$$\n• Fast Confidence, Delayed Finality – Once an attestation is posted, clients immediately know that either the state is correct or the attester is about to be slashed. If no one challenges the claim, certainty increases over time.\n• Finality Period – Initially set to ~24 hours, allowing time for challenges before a state is fully accepted.\n• Guaranteed Fraud Proofs – Unlike past optimistic rollups that shipped without fraud proofs, Bullet will have fraud proofs ready shortly after launch.\n\n/$$\n### ZK Withdrawals (Future Upgrade)\n/$$While optimistic security is simpler and more efficient, it is ultimately crypto-economic—relying on economic incentives rather than cryptographic certainty. Bullet plans to transition to ZK proofs as proving technology rapidly accelerates, which we believe can get us to sub 15m withdrawal times.\n\n/$$\n• Security by Math, Not Incentives – Instead of requiring attesters and challenges, validity proofs cryptographically prove the correctness of every state transition.\n• Faster Dispute Resolution – Instead of waiting for a predetermined period of time like in optimistic settings, ZK proofs settle disputes in a single proof submission.\n• Higher Cost, But Rapidly Improving – While proving today is expensive and can take hours, hardware acceleration and recursive proof techniques are driving costs down rapidly.\n\n/$$\n## Path to a Fully Trust-Minimized Bridge\n/$$Unlike traditional rollups relying on multisig-controlled bridges, Bullet is committed to decentralization. Once light client implementations are complete, we will support trust-minimized bridging, ensuring cryptographic security without relying on intermediaries.\n\n/$/$[PreviousData Availability](/bullet-network/architecture/data-availability)[NextOracle](/bullet-network/architecture/oracle)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Oracle",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/oracle",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Oracle\n$\n## The Role of Oracles\nOracles provide off-chain data to on-chain applications, enabling smart contracts to access real-world market prices securely and trustlessly. In Bullet, oracles are critical for ensuring accurate mark prices, particularly for our perpetual futures exchange.\n\n## How Bullet Uses Oracles\n\n• Set Mark Prices – Ensuring liquidations, funding payments, and Profit and Loss (PnL) calculations use an accurate global price.\n• Enable Diverse Listings – BulletX can list any perp market that has a reliable on-chain price feed, even if a spot market does not exist.\n• Protect Against Manipulation – Using real-time oracle updates and aggregating from multiple publishers reduces the risk of stale or manipulated price data.\n\n## High Frequency Oracle\nBullet is excited to be a launch partner for Pyth Lazer, a groundbreaking real-time market data oracle, delivering:\n\n• Millisecond Latency – Prices update in near real-time, far beyond traditional block-based oracles, which is essential for networks like Bullet that process trades every few milliseconds.\n• Direct Exchange Feeds – Data sourced directly from major exchanges for high-fidelity pricing.\n• Optimized for High-Frequency DeFi – Ensuring smooth operation for Bullet’s perp traders, market makers, and automated strategies.\n\nBy leveraging Pyth, Bullet achieves low-latency, highly accurate price updates, creating a CEX-like trading experience on a trust-minimized rollup.\n\n/$[PreviousBridge](/bullet-network/architecture/bridge)[NextGas & Paymaster](/bullet-network/architecture/gas-and-paymaster)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Gas & Paymaster",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/gas-and-paymaster",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Gas & Paymaster\n$\n## Gas Abstraction for Regular Users\nBullet ensures users never have to manage Solana’s fee markets or transaction inclusion. The sequencer pays all L1 gas fees, batching and submitting transactions to Solana efficiently.\n\n• No Need to Manage Solana Fees – Users trade on Bullet without handling priority fees or gas calculations.\n• Optimized Inclusion – The sequencer packs transactions efficiently, minimizing costs and ensuring fast finality. A transaction on Bullet costs roughly one-fifth of a typical Solana transaction and is less prone to spikes in fee market prices.\n• Focus on Trading – Traders execute seamlessly, without worrying about L1 execution details.\n\n## Bullet Token for Gas & Network Protection\nBullet utilizes a native token for gas payments, which is particularly relevant for power users and market makers. While fees are minimal, charging for computation prevents spam, ensuring the network remains efficient:\n\n• Prevents network abuse – Transactions incur a small cost, deterring excessive resource consumption.\n• Fair resource allocation – Users pay for the computation the network performs on their behalf.\n• Optimized for High-Frequency Traders – Power users benefit from stable, predictable fees, addressing the variability often observed in Solana's local fee markets.\n\n### Paymaster: Gas-Free Onboarding\nBullet’s Paymaster allows for gas fees to be subsidised on behalf of new users, either for their first several transactions, or for any transactions under a certain value. This allows for seamless onboarding of new users to Bullet without having to worry about any tokens other than their trading collateral.\n\n### Multidimensional Gas Market\nBullet is designed to support a multidimensional gas market, optimizing fees based on specific resource usage, e.g.:\n\n$\n• Compute-heavy transactions have different costs from storage-heavy ones.\n• Prioritization fees allow for dynamic inclusion without congestion spikes.\n• Certain computation being more expensive whether running in \"native\" or \"zk\" mode.\n\n/$/$[PreviousOracle](/bullet-network/architecture/oracle)[NextWallet Abstraction](/bullet-network/architecture/wallet-abstraction)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Wallet Abstraction",
+        "url": "https://docs.bullet.xyz/bullet-network/architecture/wallet-abstraction",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Architecture\n\n# Wallet Abstraction\n$On-chain trading is often too slow. Signing every transaction manually creates friction, leads to missed trades, and makes the experience feel clunky compared to centralized platforms and Web2. Bullet eliminates this friction by making the wallet experience seamless, efficient, and secure, whether traders use an embedded wallet or bring their own Solana wallet.\n\n## Embedded Wallets\nFor new users and traders who want a CEX-like experience, Bullet integrates Privy-powered embedded wallets to remove unnecessary complexity.\n\n• Headless signing eliminates constant approval pop-ups, allowing transactions to execute seamlessly in the background.\n• No browser extension or seed phrases are required, making it very much an app-centric wallet experience.\n• Social login support (Google, Apple, Discord, etc.) lets users create a wallet instantly even if they're new to crypto.\n• Built-in onramps (coming soon) will allow users to deposit funds directly without needing to fund their accounts through a CEX.\n\n## BYO Solana Wallet\nFor those who prefer full control, Bullet supports all Solana wallets, including Phantom, Solflare, Backpack, and many more. Since Bullet does not yet have Solana Virtual Machine (SVM) support, Solana transactions are difficult to parse due to raw byte formatting. However, Bullet implements EIP-712, making transactions human-readable and easier to verify before signing.\n\n• Clear, structured transaction formatting prevents users from signing raw, unreadable byte strings.\n• A schema hash check prevents transaction spoofing, protecting against frontend attacks like the infamous Bybit hack.\n• No extra setup required—Solana wallets work exactly as they do on L1, but with Bullet’s speed and efficiency.\n\n## 1:1 with Solana Cryptography Standards\nTo keep Bullet as familiar as possible for Solana users, we adopt the same cryptography and signature schemes as Solana (Ed25519) and retain Base58 address formatting.\n\n/$[PreviousGas & Paymaster](/bullet-network/architecture/gas-and-paymaster)[NextNetwork Specifications](/bullet-network/network-specifications)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Network Specifications",
+        "url": "https://docs.bullet.xyz/bullet-network/network-specifications",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n\n# Network Specifications\n$NetworkSettlementData AvailabilityChain IDSequencer URLTestnet\n\nNot settled yet, simply using mock assets\n\nMockDA (migrating soon to Solana mainnet)\n\n4321\n\nhttps://rollup-testnet.zeta.markets/\n\nMainnet\n\nSolana mainnet-beta\n\nSolana mainnet-beta\n\n/$[PreviousWallet Abstraction](/bullet-network/architecture/wallet-abstraction)[NextBuild on Bullet](/bullet-network/build-on-bullet)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Build on Bullet",
+        "url": "https://docs.bullet.xyz/bullet-network/build-on-bullet",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n\n# Build on Bullet\n[REST/WS APIs](/bullet-network/build-on-bullet/rest-ws-apis)[BulletSVM](/bullet-network/build-on-bullet/bulletsvm)[PreviousNetwork Specifications](/bullet-network/network-specifications)[NextREST/WS APIs](/bullet-network/build-on-bullet/rest-ws-apis)",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "REST/WS APIs",
+        "url": "https://docs.bullet.xyz/bullet-network/build-on-bullet/rest-ws-apis",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Build on Bullet\n\n# REST/WS APIs\n$\n## REST Interface\nTestnet: https://rollup-testnet.zeta.markets/swagger-ui/\n\nMainnet: coming soon\n\n## Client Implementations\n\n• Rust - releasing soon\n• Typescript - releasing soon\n\n/$[PreviousBuild on Bullet](/bullet-network/build-on-bullet)[NextBulletSVM](/bullet-network/build-on-bullet/bulletsvm)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "BulletSVM",
+        "url": "https://docs.bullet.xyz/bullet-network/build-on-bullet/bulletsvm",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n2. Build on Bullet\n\n# BulletSVM\n$Coming soon ™️\n\n/$[PreviousREST/WS APIs](/bullet-network/build-on-bullet/rest-ws-apis)[NextAudits](/bullet-network/audits)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Audits",
+        "url": "https://docs.bullet.xyz/bullet-network/audits",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Bullet Network\n\n# Audits\n$DateAuditorReport21/4/25 (In Progress)\n\nSigma Prime\n\n/$[PreviousBulletSVM](/bullet-network/build-on-bullet/bulletsvm)[NextProducts](/bulletx-exchange/products)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Products",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/products",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n\n# Products\nBullet offers the trifecta of derivatives, spot and lending products all under the one roof.\n\n$\n## Markets\n\n### Perpetual Futures\nFor active traders who want to go long or short with flexible margin options.\n\nCrypto perpetual contracts are derivative products that allow traders to speculate on the price of cryptocurrencies without owning the underlying asset. Unlike traditional futures, perps don’t have an expiry date. Over the years, they have quickly become the top choice in the crypto trader arsenal thanks to their versatility, capital efficiency and liquidity.\n\nKey Features:\n\n• Cross Margin allows you to trade all markets using the same shared collateral, enhancing capital efficiency\n• Multi-collateral support lets you deposit most major assets from your wallet and user them as margin, no need to sell them into USDC\n• High leverage up to 100x cross (on selected markets) and isolated coming soon\n• Deep liquidity across major pairs\n• Funding rates apply to keep perp prices in line with spot prices\n\n### Spot\nFor investors and traders who want to own the underlying crypto assets directly.\n\nSpot trading lets users buy and sell crypto assets at current market prices. You own the actual tokens once a trade is settled.\n\nKey Features:\n\n• Wide asset support — top coins and select emerging projects\n• Secure wallet infrastructure (coming soon)\n• Margin trading (coming soon)\n\n$\n### Lending\n/$$For yield seekers who want to put their assets to work or unlock liquidity without selling.\n\n/$$Lending allows users to earn passive income by supplying crypto assets, or borrow against their holdings.\n\n/$$Key Features:\n\n/$$\n• Earn yield on idle assets\n• Overcollateralized loans for safety, with customizable asset weightings based on risk\n• Variable rates which can be looped to earn higher returns\n\n/$$\n## Strategy Vaults\n/$$For passive investors looking to tap into sophisticated strategies with minimal effort.\n\n/$$Vaults are hands-off investment products built for users who want exposure to trading strategies without doing the hard work themselves. You deposit funds into a strategy vault, and Bullet's systems handle execution, risk management, and rebalancing.\n\n/$$Key Features:\n\n/$$\n• Fully automated — no active trading required\n• Transparent performance — track returns in real-time\n• Diverse strategies — from conservative to high-risk\n• Withdraw anytime (subject to strategy-specific rules)\n\n/$$More information on the strategies themselves can be found at Vaults.\n\n/$/$[PreviousAudits](/bullet-network/audits)[NextArchitecture](/bulletx-exchange/architecture)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Architecture",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n\n# Architecture\n[Orderbook](/bulletx-exchange/architecture/orderbook)[Unified Margin Engine](/bulletx-exchange/architecture/unified-margin-engine)[Lending Engine](/bulletx-exchange/architecture/lending-engine)[Liquidation](/bulletx-exchange/architecture/liquidation)[Insurance Fund & ADL](/bulletx-exchange/architecture/insurance-fund-and-adl)[Funding](/bulletx-exchange/architecture/funding)[Price Indices](/bulletx-exchange/architecture/price-indices)[Order Types & TP/SL](/bulletx-exchange/architecture/order-types-and-tp-sl)[Fees](/bulletx-exchange/architecture/fees)[Vaults](/bulletx-exchange/architecture/vaults)[PreviousProducts](/bulletx-exchange/products)[NextOrderbook](/bulletx-exchange/architecture/orderbook)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Orderbook",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/orderbook",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Orderbook\nThe core engine of price discovery on Bullet.\n\n$\n## Overview\nThe exchange operates with an on-chain orderbook that is enshrined directly into the runtime of the rollup. Unlike platforms that run an off-chain orderbook, Bullet's matching engine runs as part of the rollup’s core logic, making the entire process transparent and verifiable.\n\nAll matching logic is executed on-chain and proven using zero-knowledge proofs. This allows every node in the rollup network to independently verify that trades are matched correctly, without needing to trust a centralized operator.\n\nBy embedding the orderbook and matching engine into the rollup itself, the system ensures that trade execution is consistent, tamper-proof, and provably correct.\n\n## Sequencing Rules\nTo encourage competitive liquidity and sustainable market microstructure, we mandate opinionated Application Specific Sequencing rules at the network level, namely that maker cancels and post-only orders are prioritised over taker orders like limit and IOC. This allows tight liquidity to be posted without excessive interference from arbitrageurs, which often leads to a FIFO latency race in most exchanges.\n\n/$[PreviousArchitecture](/bulletx-exchange/architecture)[NextUnified Margin Engine](/bulletx-exchange/architecture/unified-margin-engine)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Unified Margin Engine",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/unified-margin-engine",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Unified Margin Engine\nBullet delivers unparalleled capital efficiency and breadth of collateral options through its sophisticated margin and risk system, on par with leading centralized exchanges.\n\n$Our platform features a sophisticated Unified Margin Engine, designed to provide exceptional capital efficiency and robust risk management across all your trading activities. This engine consolidates your margin across spot, perpetuals, and borrow-lend markets within a single account.\n\n## Key Capabilities:\n\n• Cross Margin: Our unified system allows you to leverage the total eligible collateral in your account to support positions across all trading products. This maximizes capital utilization compared to segregated margin systems.\n• Multi-Asset Collateral: We support margining with a range of blue-chip assets (e.g., BTC, ETH, SOL), each with its own margin weighting. This enables you to utilize your existing holdings as collateral – for instance, trading SOL-PERP directly with your SOL, enhancing capital efficiency for users with specific asset preferences.\n• Scaling Leverage: To balance capital efficiency with risk control, our leverage scales based on the notional size of your positions. Higher leverage is available for smaller positions, while margin requirements increase proportionally for larger positions, mitigating the risks associated with highly leveraged \"whale\" accounts.\n• Open Interest Caps: We implement platform-wide open interest caps on all trading pairs to limit the total aggregate size of open positions. This crucial measure helps prevent systemic risk in our permissionless environment.\n• Isolated Margin (Coming Soon): For granular risk management, we will soon offer isolated margin, allowing you to allocate specific collateral to individual positions and limit potential losses to that amount.\n\n## Margin Requirements and Risk Management:\nUnderstanding margin requirements is crucial for managing your risk effectively:\n\n• Initial Margin Requirement (IMR): This is the minimum collateral needed to open a new position, expressed as a percentage of the notional value. The IMR increases with larger position sizes due to our scaling leverage model. If your margin ratio falls below the IMR, you will be unable to open new positions, and existing orders may be cancelled.\n• Maintenance Margin Requirement (MMR): This is the minimum collateral you must maintain to keep your positions open (50% of the IMR). If your margin ratio drops below the MMR, your positions will be subject to liquidation. For detailed information, please refer to Liquidation.\n\n## Profit & Loss (PNL):\n\n• PNL Settlement (USDC Denominated): Profit and loss for perpetual contracts is settled in USDC. Negative UPNL is first deducted from your USDC balance. If insufficient USDC is available, a USDC loan will be taken out against your non-USDC collateral. Persistent negative PNL can lead to the liquidation of your spot collateral to cover these debts. To ensure smooth settlements, the platform maintains a dedicated USDC PNL pool.\n• Unrealized PNL (UPNL): Currently, UPNL cannot be withdrawn. While positive UPNL increases your available margin, it is only realized upon closing the associated positions.\n\n/$[PreviousOrderbook](/bulletx-exchange/architecture/orderbook)[NextLending Engine](/bulletx-exchange/architecture/lending-engine)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Lending Engine",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/lending-engine",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Lending Engine\n$Our Borrow & Lend feature allows you to interact directly with our on-platform money market protocol, providing opportunities to earn yield on your idle assets or borrow funds for your trading strategies by supplying collateral.\n\n## Opportunities\n\n• Deposit Assets to Earn Yield: Supply your assets to our lending pools and earn a variable yield. Your deposited assets become available for other users to borrow, and you receive the interest paid by borrowers.\n• Borrow Assets with Collateral: After depositing eligible assets as collateral, you can borrow other supported assets to facilitate your trading activities or pursue other investment opportunities. Borrowed assets accrue a variable interest rate.\n\n## Key Principles\nIn general, users who borrow assets pay interest, and these interest payments are then distributed to users who have deposited those assets. Currently, depositing and borrowing the same asset simultaneously is not supported.\n\n### Deposit and Borrow APR:\nThe Annualized Percentage Rate (APR) for both depositing and borrowing assets is dynamic and determined by an interest rate curve that reacts to the asset utilization rate. Each asset has its own utilization rate (total amount borrowed divided by the total amount supplied), and therefore, the APR will vary between different assets.\n\n### Borrow Interest Rate Calculation:\nThe borrow interest rate for each asset is calculated algorithmically based on its current utilization rate (u). The calculation follows a piecewise function with an inflection point at the optimal utilization rate (u_opt​):\n\n• If the current utilization rate (u) is below the optimal utilization rate (u_opt​):Borrow Rate=(u/uopt)×(bopt−bmin)+bmin\\text{Borrow Rate} = (u/u_{opt}) \\times (b_{opt} - b_{min}) + b_{min}Borrow Rate=(u/uopt​)×(bopt​−bmin​)+bmin​\n• If the current utilization rate (u) is equal to or above the optimal utilization rate (u_opt​): Borrow Rate=(u−uopt)/(1−uopt)×(bmax−bopt)+bopt\\text{Borrow Rate} = (u - u_{opt})/(1-u_{opt}) \\times (b_{max} - b_{opt}) + b_{opt}Borrow Rate=(u−uopt​)/(1−uopt​)×(bmax​−bopt​)+bopt​\n\nWhere:\n\n• u: Current Utilization Rate = Total borrows / Total supply\n• u_opt​: Optimal Utilization Rate = The point at which the interest rate curve steepens\n• b_min​: Minimum Borrow Rate = The base borrow rate when utilization is 0%\n• b_opt​: Optimal Borrow Rate = The borrow rate at the optimal utilization rate (uopt​)\n• b_max​: Maximum Borrow Rate = The borrow rate when the utilization rate reaches 100%\n\n$This piecewise function results in an interest rate curve where the increase in borrowing costs is gradual when the asset utilization is below the optimal level. As utilization surpasses the optimal point, the borrowing rate increases more sharply. This steeper increase is designed to incentivize more deposits into the pool, helping to balance supply and demand.\n\n/$$/$$\n### Interest Payments:\n/$$Interest accrued by borrowers is automatically and directly distributed to depositors in proportion to the amount of assets they have deposited. All interest payments received by depositors and interest owed by borrowers are accrued to their respective accounts automatically.\n\n/$$\n### Money Market Risks:\n/$$TODO\n\n/$/$[PreviousUnified Margin Engine](/bulletx-exchange/architecture/unified-margin-engine)[NextLiquidation](/bulletx-exchange/architecture/liquidation)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Liquidation",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/liquidation",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Liquidation\nBullet employs multiple lines of defence to mitigate risk and bad debt from accruing.\n\n$When your account falls below margin requirements, a few automated steps kick in to protect the system and limit further losses. Liquidation is handled in a clear order, and most of it happens automatically behind the scenes. Here’s how it works:\n\n## Liquidation Process\n\n### 1. Initial Margin Breach: Orders Are Cancelled\nIf your margin balance drops below the initial margin requirement, your open orders that increase risk will be force cancelled. You’re still allowed to:\n\n• Close out positions\n• Place risk-reducing orders\n• Repay borrowed assets\n\nBut you can’t place new risk-increasing orders or borrow more while under this threshold.\n\n### 2. Maintenance Margin Breach: Positions Are Liquidated\nIf your margin balance falls below the maintenance margin requirement, your account is now eligible for liquidation. The system will:\n\n• Cancel all remaining orders\n• Begin selling off your open positions as market orders on the orderbook\n\nIf this is enough to restore your margin health, the process stops there and the user retains any remaining collateral.\n\n### 3. Backstop Liquidations\n$If your account continues to deteriorate — meaning liquidation via the orderbook fails and your equity drops too low — a backstop liquidator vault steps in. This vault takes over the position at a worst-case price (known as the bankruptcy price) and receives a reward for doing so. In this way, liquidations are democratized for the community, allowing them to earn a share of the liquidation rewards.\n\n/$$This final step ensures that the system remains solvent and that losses are contained, even in volatile conditions.\n\n/$/$[PreviousLending Engine](/bulletx-exchange/architecture/lending-engine)[NextInsurance Fund & ADL](/bulletx-exchange/architecture/insurance-fund-and-adl)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Insurance Fund & ADL",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/insurance-fund-and-adl",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Insurance Fund & ADL\nIn the event of a Black Swan scenario, these measures ensure the exchange remains solvent while minimising the negative consequences to users.\n\n$Our platform is designed to be resilient, even in extreme market conditions. Two key mechanisms help protect against systemic risk: the Insurance Fund and Auto-Deleveraging (ADL). Together, they ensure that the platform remains solvent without passing losses onto innocent traders.\n\n## Insurance Fund\nThe insurance fund is USDC-denominated and acts as a buffer in the event a user’s account drops below the bankruptcy threshold and there isn’t enough collateral left to cover their losses.\n\nThis can happen if:\n\n• Markets move too fast for the system to liquidate a position in time\n• There’s a sudden liquidity crunch and the orderbook can’t absorb the position\n\nIn these cases, the insurance fund covers the shortfall to protect counterparties and maintain overall solvency.\n\n## Auto-Deleveraging (ADL)\nIf the insurance fund is ever depleted — which should be extremely rare — the final line of defense is auto-deleveraging.\n\nHere’s how it works:\n\n• Traders are ranked by leverage and unrealized PnL\n• Profitable traders at high leverage may have their positions automatically reduced\n• These reductions offset the losses of liquidated traders whose positions couldn’t be closed safely\n\nADL ensures the system remains solvent without socialized loss — meaning we never spread losses across all users. Only the most risk-exposed profitable traders are affected, and only as a last resort.\n\n/$[PreviousLiquidation](/bulletx-exchange/architecture/liquidation)[NextFunding](/bulletx-exchange/architecture/funding)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Funding",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/funding",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Funding\nFunding rates are an important rebalancing mechanism with which perpetuals markets track their underlying asset.\n\n$Perpetual contracts don’t expire, so to keep their prices in line with spot markets, we use a funding rate — a recurring payment between long and short traders. It’s designed to reduce price divergence between the perpetual and spot price.\n\nWhen the perp price is higher than spot, longs pay shorts. When it’s lower, shorts pay longs. This creates an incentive for the market to rebalance itself.\n\n## Funding Calculation\nFunding is calculated and applied at the start of every hour, based on two components:\n\n1. A fixed interest rate of 0.00125% per hour (≈11.6% APR) which represents the cost to borrow spot\n2. A Premium Index, which tracks how far perp prices deviate from spot\n\nWe sample the Premium Index every 5 minutes, then compute a time-weighted average (TWAP) over the hour to smooth out volatility.\n\n#### Step 1: Premium Index ( P )\nP=max(0,Impact Bid Price−Index Price)−max(0,Index Price−Impact Ask Price)Index PriceP= \\frac{\\text{max}(0,\\text{Impact Bid Price}−\\text{Index Price})−\\text{max}(0,\\text{Index Price}−\\text{Impact Ask Price})}{\\text{Index Price}}P=Index Pricemax(0,Impact Bid Price−Index Price)−max(0,Index Price−Impact Ask Price)​\n• Impact Price: Simulated buy execution price based on an order with a predefined Impact Margin Notional (IMN)\n• Index Price: Spot price reference\n\nThis captures price dislocation and slippage pressure from either side of the book.\n\n#### Step 2: Funding Rate ( F )\n$F=clamp(P+clamp(I−P,0.0000625,−0.0000625),0.04,−0.04)F=\\text{clamp}(P+\\text{clamp}(I−P, 0.0000625, −0.0000625), 0.04, -0.04)F=clamp(P+clamp(I−P,0.0000625,−0.0000625),0.04,−0.04)/$$\n• The hourly interest rate (I=0.00125%)\n• The first clamp limits the premium from diverging from the interest rate by ±0.00625% per hour\n• The second clamp keeps the final funding rate bounded within ±4% (~350% APR)\n\n/$$This ensures the funding rate stays within reasonable bounds, even during volatile periods.\n\n/$$\n#### Step 3: Funding Payment\n/$$If you’re holding a position at the funding time, the amount paid or received is:\n\n/$$Funding Payment=Position Notional×Mark Price×F\\text{Funding Payment} = \\text{Position Notional} \\times \\text{Mark Price} \\times FFunding Payment=Position Notional×Mark Price×F/$$The payment flows between longs and shorts depending on whether the funding rate is positive or negative.\n\n/$/$[PreviousInsurance Fund & ADL](/bulletx-exchange/architecture/insurance-fund-and-adl)[NextPrice Indices](/bulletx-exchange/architecture/price-indices)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Price Indices",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/price-indices",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Price Indices\nBullet utilizes two key price indices: the Oracle Price and the Mark Price, allowing for fair and accurate references and exchange calculations.\n\n$\n## Oracle Price\nThe Oracle Price provides a reliable reference to the spot market value of an asset.\n\n### Key Functions:\n\n• Funding Rate Calculation: Used to calculate funding rates for perpetual swaps, aligning them with spot market conditions.\n• Lending Position Liquidations: Serves as the reference price for determining liquidation thresholds in our lending markets.\n\n### Implementation:\nSourced from reputable external providers. For details, refer to Oracle.\n\n## Mark Price\nThe Mark Price represents the fair value of a perpetual contract, crucial for risk management and preventing unnecessary liquidations.\n\n### Key Functions:\n\n• Margin Calculations: Used to evaluate account margin and collateral, providing a stable assessment of position value.\n• Futures Liquidation Price Determination: The primary trigger for liquidations on perpetual contracts, mitigating liquidations due to short-term volatility.\n• Unrealized PNL Marking: Calculates unrealized profits and losses on open perpetual positions for a consistent view.\n• Trigger Order Execution: Activation price for trigger orders on perpetual contracts is compared against the Mark Price.\n\n$\n### Implementation:\n/$$The Mark Price is the median of the following, updated every few seconds:\n\n/$$\n1. Oracle Price + 150-second EMA of (Order Book Mid-Price - Oracle Price)\n2. Median of Best Bid, Best Ask, Last Trade\n3. Median of Binance, OKX, Bybit, and Hyperliquid perpetual mid-prices\n\n/$/$[PreviousFunding](/bulletx-exchange/architecture/funding)[NextOrder Types & TP/SL](/bulletx-exchange/architecture/order-types-and-tp-sl)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Order Types & TP/SL",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/order-types-and-tp-sl",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Order Types & TP/SL\nThis section outlines the order types and conditional orders available on our exchange.\n\n$\n## Order Types\n\n• Limit (GTC): Buy/sell at a specified price or better, remains active until filled or cancelled.\n• Fill or Kill (FOK): Must fill the entire order immediately, otherwise cancelled.\n• Immediate or Cancel (IOC): Fills any portion immediately, cancels the rest.\n• Post Only: Ensures your order adds liquidity, will not cross existing orders.\n• Post-Only Slide: If crossing, places order 1 tick away from the opposing best price.\n• Post-Only Front: If crossing, places order 1 tick above the best price on the same side.\n• Time In Force (Coming Soon): Order expires if not filled within a set time.\n\n## Conditional Orders\n\n### Price Conditional\nAble to be triggered by either the oracle, mark or last traded price.\n\n• Take Profit: Automatically closes your position with a market order when the trigger price is reached, securing profits.\n• Stop Loss: Automatically closes your position with a market order when the trigger price is reached, limiting losses.\n\n### Time Conditional\n$\n• TWAP (Coming Soon): Automatically places orders at a predefined cadence, perfect for minimizing market impact or DCA strategies.\n\n/$/$[PreviousPrice Indices](/bulletx-exchange/architecture/price-indices)[NextFees](/bulletx-exchange/architecture/fees)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Fees",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/fees",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Fees\n$TODO\n\n/$[PreviousOrder Types & TP/SL](/bulletx-exchange/architecture/order-types-and-tp-sl)[NextVaults](/bulletx-exchange/architecture/vaults)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Vaults",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/architecture/vaults",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n2. Architecture\n\n# Vaults\nVaults are passive investment strategies on Bullet that also help to bolster the liquidity and safety of the exchange.\n\n$\n## Strategies\n\n• Liquidity Provisioning Vault (BLP)\nEarn yield by passively providing liquidity on volatile assets or low-liquidity markets, stepping in when spreads widen and prices dislocate.\n• Community Liquidation Vault\nTake part in on-chain liquidation opportunities, helping protect the platform from Black Swan scenarios while earning fees and potential discounts on collateral.\n• Basis Trade\nA classic market-neutral strategy: take advantage of the price difference between spot and futures markets (e.g., long spot, short perps) to capture funding rate or spread arbitrage.\n\n### Want to run these yourself?\nWe are actively collaborating with third-party fund managers to launch generalizable vault infrastructure, allowing good traders to BYO strategy and accept external capital.\n\n/$[PreviousFees](/bulletx-exchange/architecture/fees)[NextContract Specifications](/bulletx-exchange/contract-specifications)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Contract Specifications",
+        "url": "https://docs.bullet.xyz/bulletx-exchange/contract-specifications",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. BulletX (Exchange)\n\n# Contract Specifications\n$\n## Perpetual Futures\nSpecificationDescriptionExample (Illustrative)Contract Type\n\nPerpetual Futures Contract\n\nSOL-PERP\n\nUnderlying Asset\n\nThe asset that the perpetual contract tracks.\n\nSolana (SOL)\n\nQuoting Currency\n\nThe currency in which the contract is priced.\n\nUSD\n\nSettlement Currency\n\nThe currency in which profit and loss (PNL) and funding rates are settled.\n\nUSDC\n\nContract Size/Lot Size\n\nThe quantity of the underlying asset represented by one contract.\n\n0.1 SOL\n\nTick Size\n\nThe minimum price increment for order placement and price movements.\n\n$0.001\n\nMargin Type\n\nThe method with which margin usage is calculated.\n\nCross or Isolated (coming soon)\n\nMark Price Source\n\nThe methodology used to determine the Mark Price (refer to Price Indices)\n\nMedian of Multiple Sources\n\nOracle Price Source\n\nThe source of our spot reference price (refer to Oracle Price).\n\nAggregation of Multiple Sources\n\nMaximum Leverage\n\nThe maximum leverage allowed for the contract. Subject to scaling leverage based on position size.\n\nUp to 100x\n\nInitial Margin (IMR)\n\nThe minimum percentage of the notional order value required to open a position. Varies based on scaling leverage and position size.\n\n1 / user_set_leverage\n\nMaintenance Margin (MMR)\n\nThe minimum percentage of the notional position value required to maintain open positions. Typically 50% of the IMR.\n\n1 / (2 * max_leverage)\n\nOpen Interest Cap\n\nThe maximum total notional value or number of contracts that can be open for this specific perpetual contract across the entire platform.\n\nVaries\n\nPosition Limits\n\nMaximum allowable position size per account. May vary based on the contract and account tier.\n\nVaries\n\nContract Expiration\n\nNever (hence \"Perpetual\").\n\nN/A\n\nFees\n\nTrading fees vary based on your tier and whether you are a maker or taker. Refer to our Fee Schedule.\n\nFees\n\n/$[PreviousVaults](/bulletx-exchange/architecture/vaults)[NextBullet Token](/tokenomics/bullet-token)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Bullet Token",
+        "url": "https://docs.bullet.xyz/tokenomics/bullet-token",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Tokenomics\n\n# Bullet Token\n$The Bullet token is a network token used to keep the Bullet network operational. There are several sources of token utility.\n\n• Gas Fees: Users of the chain will use the token to pay gas fees for transactions on the network, acting as a spam deterrent mechanism and covering a part of the cost of writing the transaction data to Solana. For more information refer to Gas & Paymaster.\n• Network Operation: There are several key roles that nodes play which keep the network operational. These nodes will need to stake tokens in order to participate - in return for their activities they will receive network rewards however they will be subject to slashing if they submit false transaction attestations or otherwise harm the integrity of the network.\n• Staking: Users will be able to stake tokens to reputable nodes which operate the network in order to boost the security of the network and to share in the network rewards. Similarly to L1s, the core governance will also be facilitated by the staking mechanism.\n• Trading Fee Discounts: Stakers will receive fee discounts on their usage of the core DeFi primitives (e.g. more favourable VIP perp trading fee tiers).\n• Fee Switch: As the protocol continues to scale, there may be opportunities to optimize how fees contribute to ecosystem sustainability. One potential pathway is directing a portion of the revenue generated by the trading primitives towards mechanisms that reinforce long-term alignment between users, builders, and governance participants.\n\n### Token Supply\nCategoryAllocationZEX Liquid Migration to BULLET tokens\n\n1:1 conversion of the ZEX circulating supply into Bullet circulating supply (also 20%) to occur at BULLET TGE.\n\nNote this circulating supply is community owned -  this is not the team or investors.\n\n20%\n\nStrategic Treasury \n\nTokens to be used for future growth strategies, not limited to market expansion strategies, ecosystem grants, partnerships and incentives.\n\n42.2%\n\nPrivate Sales \n\nVesting to begin at BULLET TGE, linearly over 2 years.\n\n17.8%\n\nTeam\n\nVesting to begin at BULLET TGE, linearly over 3 years.\n\n20%\n\nDisclaimer: The details presented above are for the purpose of transparency and feedback collection and may be subject to change. Official documentation will be posted closer to the token's launch.\n\n/$[PreviousContract Specifications](/bulletx-exchange/contract-specifications)[NextZEX Token Migration](/tokenomics/zex-token-migration)Last updated 7 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "ZEX Token Migration",
+        "url": "https://docs.bullet.xyz/tokenomics/zex-token-migration",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Tokenomics\n\n# ZEX Token Migration\n$Zeta Markets has evolved from being a DEX on Solana into Bullet, a network purpose-built for trading featuring a flagship exchange. As a part of this evolution the token will also change to become a network token used for more fundamental chain operations such as gas fees on the Bullet network and for nodes which operate and secure the network. In order to facilitate this new network functionality we will need to deploy a new token, the Bullet token.\n\nThe ZEX community members will be migrated to Bullet with 1:1 rights into the Bullet token to ensure that community members are prioritised and do not face dilution. This token migration will occur after the Bullet mainnet release once the network is stable.\n\nFor further clarification please refer to the FAQs.\n\n/$[PreviousBullet Token](/tokenomics/bullet-token)[NextFrequently Asked Questions](/faqs/frequently-asked-questions)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Frequently Asked Questions",
+        "url": "https://docs.bullet.xyz/faqs/frequently-asked-questions",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. FAQs\n\n# Frequently Asked Questions\n$What is Bullet?Bullet is the trading layer for DeFi. It’s designed as a Network Extension that’s purpose-built for high-speed DeFi, bringing performance and capabilities that exceed CEXs on-chain, while maintaining transparency and verifiability. It features perpetuals, spot and lending capabilities as core primitives and is built to be fast, congestion proof and resilient to MEV. It still ultimately posts transactions to Solana where consensus, data availability and settlement occurs, allowing it to inherit the security guarantees of the L1.\n\nWhy is Zeta evolving into Bullet?Zeta Markets started out as an options exchange on Solana, it then transitioned into perps and grew to trade $15bn in volume and onboard over 100k users at times taking up mid single digit percentages of Solana’s network bandwidth. Throughout this journey it has become clear that in order to build a trading platform on DeFi that can scale past CeFi we must not only build the application but also be deeply involved in the infrastructure stack. As such we are evolving into Bullet as a way to solve all the trading and technological scaling challenges we faced when building a purpose-built trading blockchain. It features perps, spot and lending as core primitives that enable an ecosystem of trading applications.\n\nBullet marks a clear shift into becoming an ecosystem and a network with a focus on being a scalable and unstoppable trading layer. As such the token will exist as a network token used to operate and secure the network. Existing ZEX community members will be able to migrate into this new token with 1:1 rights ensuring no dilution at genesis. Bullet will also launch with a fully featured DEX.\n\nWhat is a Network Extension?A network extension is a dedicated execution environment that sits on top of Solana built for application specific use cases. In Bullet’s case it allows for the execution of complex exchange and risk engine logic while bringing latency down to 2ms. Bullet still ultimately settles and posts transactions back to Solana where the transactions can be verified and the network is secured.\n\nHow does Bullet work?Bullet is a Network Extension, it is a dedicated execution layer for trading which process transactions in real-time brining latency down to 2ms, which is 200x faster than other Solana DEXs and faster than Binance. It then posts the transactions to the Solana L1 and due to Bullet’s zkVM (zero-knowledge-virtual-machine) provers can then generate ZK-proofs for these transactions ensuring fairness, transparency and verifiability.\n\nWhat happens to Zeta?Zeta will slowly be wound down and the DEX will be absorbed into Bullet as the flagship application. The primary reason for doing so is to consolidate liquidity, time and resources into one outstanding platform. Users will be given ample heads up to wind down their existing positions and migrate over to Bullet to benefit from the enhanced liquidity and trade execution it offers.\n\nWhat happens to ZEX?ZEX will be depreciated/not maintained going forward, and the BULLET token will be launched. ZEX community members/holders will be able to migrate their tokens in a 1:1 conversion into the new Bullet network token at genesis. This migration will occur after the Bullet mainnet release once the network is stable and begins its roadmap towards proper decentralization.\n\n$What happens to my staked ZEX?$Users who have staked ZEX will be migrated as stakers to the Bullet network. When the token migration into Bullet occurs, these users will split a significant pool of bonus tokens as boosts to their stake, rewarding their long term alignment. A users share of bonus tokens will be based on the users staking activity.\n\n/$/$$Why is a new token needed?$Bullet is not just a rebrand, it is a new network with a fundamentally different token with features such as gas fees, staking and node operations/rewards which are used to power the operation of the Bullet network which would not be possible with the existing token.\n\n/$/$$What is the Bullet token used for?$The Bullet token is a network token that will be deeply integrated with the core trading primitives. Its network functionality will be similar to L1 tokens where users pay gas fees in the native token and various node operators will stake Bullet tokens to operate nodes and support network security. The token will also tie the core trading primitives into the Bullet network, read more here.\n\n/$/$$How will the token migration work?$Community members will be able to migrate their ZEX tokens into Bullet tokens through an online portal once the migration goes live. Users will be given 3 months to migrate their tokens.\n\n/$/$$When will the token migration happen?$The token migration will occur after the mainnet release of Bullet, once the network is operational and has proven to be stable.\n\n/$/$$/$/$[PreviousZEX Token Migration](/tokenomics/zex-token-migration)[NextLinks](/links)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Links",
+        "url": "https://docs.bullet.xyz/links",
+        "level": 0,
+        "components": [],
+        "raw_content": "# Links\n$Twitter/X: https://x.com/bulletxyz_\n\nWebsite: https://www.bullet.xyz/\n\nDEX (testnet): https://app.bullet.xyz/trade\n\nDiscord: https://discord.com/invite/QuP3YsRAtx\n\nTelegram: https://t.me/bullet_xyz\n\nExplorer: https://explorer.bullet.xyz/\n\n/$[PreviousFrequently Asked Questions](/faqs/frequently-asked-questions)[NextTestnet Trading Cup](/campaigns/testnet-trading-cup)Last updated 23 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Testnet Trading Cup",
+        "url": "https://docs.bullet.xyz/campaigns/testnet-trading-cup",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Campaigns\n\n# Testnet Trading Cup\n$Bullet is Solana’s first Network Extension built for trading. It features an integrated institutional grade DEX, Bullet X, with Perpetual Futures and Lending capabilities (Spot launching soon!).\n\nThe Bullet testnet trading competition is designed to collect feedback from the community and to stress test the network. The competition is incentivised with $100,000 USDC in prizes across 2 rounds. These prizes will be distributed when the Bullet mainnet goes live directly into the users Bullet X trading account as trading credits. \n\nTraders should note that the trading competition uses mock tokens which will be airdropped on testnet during the sign-up process - creating the perfect environment for community members to test the network, build their trading skills and win prizes to bootstrap their mainnet trading account. All account balances will be reset at the start of the competition to ensure fairness.\n\nTraders will be distributed prizes based on their rankings in the competition. These rankings will be based on the traders' dollar-denominated PnL, where the trader with the most profit is ranked in first place.\n\n### Trading Cup Summary\n$Prize Pool\n\n/$$$100,000 USDC over 2 rounds ($50,000 USDC in each round). Deposited into users accounts when mainnet goes live.\n\n/$$Dates\n\n/$$Round 1: TBD\n\nRound 2: TBD\n\n/$$Trading Instruments\n\n/$$Perpetual Futures\n\n/$$Winning Criteria\n\n/$$Traders are ranked in order of profit (dollar amount PNL) and will be placed for prizes accordingly.\n\n/$\n### Prize Schedule (Per Round)\nTierPrize Description$Grand Prize\n\n/$$$10,000 USDC\n\n/$$Tier 1\n\n/$$2nd Place: $5,000 USDC\n3rd Place: $3,500 USDC\n4th Place: $2,500 USDC\n5th Place: $1,500 USDC\n\n/$$Tier 2\n\n/$$Ranks 6th-10th (inclusive)\n$1,000 USDC each.\n\n/$$Tier 3\n\n/$$Ranks 11th to 50th (inclusive)\n$312.50 USDC each.\n\n/$$Tier 4\n\n/$$Ranks 51st to 100th (inclusive)\n$200 USDC each.\n\n/$Note: Prizes are paid out as USDC trading credits into the users trading accounts on Bullet when mainnet goes live. These prizes can only be used on Bullet, however any profits earned using these can be withdrawn by the user to wherever they wish.\n\n### NFT Boost\nOGs will be able to mint the Bullet NFT, if they hold this when the competition starts they will be given a 10% boost in starting capital. There may also be future campaigns for NFT holders. The mint has already happened.\n\n$\n### Referrals\n/$$When you join the competition you will be generated a referral link - share this to onboard fellow traders. When these traders sign up you will be tagged as their referrer. Referrers will win an additional 15% on any prizes that their referrals earn. For example if you refer 5 people and they win $10,000 USDC in prizes you will earn $1,500 USDC in additional prizes. \n\nReferral rewards are paid as USDC approximately 1 week after round 2 of the competition ends.\n\n/$$\n### Rules\n/$$\n#### Eligibility\n/$$\n1. Each participant is limited to one account, duplicate accounts will result in disqualification.\n2. Each participant must sign up by verifying that they are indeed a real person. This is done by authenticating via your X account. You may chose to keep you X account anonymous by clicking on the checkbox during the sign up flow to ensure privacy.\n3. Your X account must have been created before the 18th of March. This is to ensure that users don’t sibyl by spinning up multiple X accounts specifically for the competition.\n4. Users may register to compete in a round after the respective rounds begin.\n5. Users who register for round 1 will automatically be registered for round 2.\n6. Bullet reserves the right to disqualify Users deemed outside of Bullet’s risk appetite, as well as due to non-adherence to the terms as set out herein.\n7. Bullet will actively be removing users who are identified as Sibyls.\n\n/$$\n#### Trading Rules\n/$$\n1. All trades must be executed on the designated testnet trading platform during the event period.\n2. Participants are restricted to using the airdropped mock assets provided in the testnet environment.\n3. No additional external funds or resources can be added to accounts.\n4. User activity will be monitored for manipulation or abnormal patterns - if they are identified the user will be disqualified from the competition.\n5. Only trades made within the official competition timeframe will count toward the final standings.\n6. Users will be ranked based on the dollar value of their profit, with the most profitable trader ranking first.\n\n/$$\n#### Prohibited Actions\n/$$\n1. No trading strategies involving manipulation or exploitation of system bugs or loopholes.\n2. Participants must not engage in collusion or coordinated trading with other participants.\n3. Users must not violate the integrity of the competition by spinning up multiple trading accounts.\n\n/$$\n#### Rewards and Disbursement\n/$$\n1. Prizes will be distributed according to the prize schedule.\n2. Trader prizes will be deposited into users mainnet trading accounts as trading credits when Bullet mainnet launches.\n3. Referral rewards will be distributed as USDC to the referrers approximately 1 week after round 2 ends.\n4. Prizes are non-transferable and cannot be exchanged for cash or other assets.\n5. In case of disqualification, the prize will be awarded to the next eligible participant.\n\n/$$\n#### Disclaimers\n/$$\n1. The event organizers reserve the right to modify or cancel the competition at any time.\n2. Participants acknowledge the testnet environment may have limitations, bugs, or other technical issues, and no compensation will be provided for such occurrences.\n3. The competition is a testnet competition using mock assets. As such it is a simulated trading platform and any profits/losses are for demonstration purposes only.\n\n/$$\n#### Technical Issues\n/$$\n1. In the event of technical disruptions (e.g., testnet outages), the competition timeline may be extended or adjusted.\n2. Organizers will investigate and resolve disputes regarding technical glitches at their discretion\n\n/$/$[PreviousLinks](/links)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      }
+    ]
+  },
+  "failed_pages": [
+    {
+      "url": "https://docs.bullet.xyz/",
+      "error": "Duplicate content"
+    }
+  ]
+}

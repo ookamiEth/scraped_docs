@@ -1,0 +1,3420 @@
+ed with voting successfully are automatically added to your staked balance after the voting period ends.
+
+/$[PreviousDAO Proposals](/community/governance/dao-proposals)[NextVoter Guide](/using-uma/voting-walkthrough/voter-guide)Last updated 5 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Voter Guide
+
+Source: https://docs.uma.xyz/using-uma/voting-walkthrough/voter-guide
+Extraction Method: playwright
+
+1. Using UMA
+2. Voting Walkthrough
+
+# Voter Guide
+Voting best practices and warnings
+
+$
+• Read through the vote Description under the Details tab. Carefully review how the vote should resolve and if provided, the timing of when the request can resolve and any listed sources.
+• Review the Timestamp under the Details tab. This is the point in time at which the vote should be evaluated.
+• The vote Discussion tabs lists comments from the UMA Discord with arguments, resources, and suggested votes that may be helpful. However, some commenters may try to influence the vote for their own profit. Always ​independently verify​ any claims before relying on them.
+• For prediction market votes, it is helpful to review the market odds over time to sanity check your vote. The market odds after an event has expired are a reflection of how bettors with skin in the game think a market should resolve. You should not vote based on the market odds, but if you are planning on voting against strong market odds you may want to do extra research to ensure your vote is correct.
+
+/$[PreviousVoting Walkthrough](/using-uma/voting-walkthrough)[NextVoting Gas Rebates](/using-uma/voting-walkthrough/voting-gas-rebates)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Voting Gas Rebates
+
+Source: https://docs.uma.xyz/using-uma/voting-walkthrough/voting-gas-rebates
+Extraction Method: playwright
+
+1. Using UMA
+2. Voting Walkthrough
+
+# Voting Gas Rebates
+$Risk Labs currently provides gas rebates for voters who have staked 500 or more UMA to encourage more community members to participate in securing the Optimistic Oracle.
+
+• Rebates cover the gas cost for commit and reveal transactions and are denominated in ETH.
+• Voters must have at least 500 UMA staked at the start of the commit period for that voting period's commit and reveal transactions to be rebated.
+• Commited votes must be revealed to be rebated.
+• If a voter commits more than once on a dispute, only the first commit will be rebated.
+• If a delegate address is used to vote, the rebate will be sent to the delegate address.
+• Rebates are calculated for one calendar month and are sent out within the first half of the following month. Announcements are made in the UMA Discord at the time each rebate is sent out.
+
+/$[PreviousVoter Guide](/using-uma/voting-walkthrough/voter-guide)[NextProposing Oracle Data](/using-uma/providing-oracle-data)Last updated 5 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Proposing Oracle Data
+
+Source: https://docs.uma.xyz/using-uma/providing-oracle-data
+Extraction Method: playwright
+
+1. Using UMA
+
+# Proposing Oracle Data
+$This tutorial describes how to propose answers to data requests. The data could be anything from token prices, to who won a basketball game, to whether an optimistic governance action is valid.
+
+Step 1: Go to the Optimistic Oracle dApp, if you are answering requests on a live network like Ethereum, Optimism, or Polygon, or go to the Testnet dApp if you are answering requests (probably your own) on Goerli.
+
+Step 2: Locate requests under the Requests tab for outstanding requests.
+
+Step 3: Click on the request you are interested in proposing data for.
+
+Step 4: Click the 'Connect wallet' button in the top right corner and go through the steps to connect your wallet. Confirm you are on the same network as the data request.
+
+Step 5: Before proposing, confirm the details of the request and ancillary data to ensure you are proposing accurate data. You may also want to check the instructions in the UMIP for the identifier.
+
+Step 6: Once you are sure of the proposed value and connected to your wallet, input the value and click the 'Submit Proposal' button.
+
+Step 7: Confirm the transaction details through your wallet provider. After confirming, the proposal will be sent!
+
+/$[PreviousVoting Gas Rebates](/using-uma/voting-walkthrough/voting-gas-rebates)[NextDisputing Oracle Data](/using-uma/disputing-oracle-data)Last updated 2 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Disputing Oracle Data
+
+Source: https://docs.uma.xyz/using-uma/disputing-oracle-data
+Extraction Method: playwright
+
+1. Using UMA
+
+# Disputing Oracle Data
+$
+1. Go to the Optimistic Oracle dApp, if you are disputing proposals on a live network like Ethereum, Optimism, or Polygon, or go to the Testnet dApp if you are disputing test data on Görli. Disputes will be resolved by the DVM if you are on a live network, or by a mock oracle if you are on Görli (see Resolving Disputes).
+2. Locate proposals under the Proposals tab for outstanding proposals that are within the challenge window and can be disputed.
+3. Click on the proposal you want to dispute.
+4. Click the 'Connect wallet' button in the top right corner and go through the steps to connect your wallet. Confirm you are on the same network as the proposal.
+5. Before disputing, confirm the details of the request and ancillary data to ensure the proposal is actually incorrect. You may also want to check the instructions in the UMIP for the identifier.
+6. Click the 'Dispute Proposal' button.
+7. Confirm the transaction details through your wallet provider. After confirming, the proposal will be disputed.
+8. If you are on a live network, the dispute will escalate to the DVM on Ethereum for resolution. If you are on Görli, you will need to manually resolve the dispute through the Mock Oracle.
+
+/$[PreviousProposing Oracle Data](/using-uma/providing-oracle-data)[NextResolving Disputes](/using-uma/resolving-disputes)Last updated 2 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Resolving Disputes
+
+Source: https://docs.uma.xyz/using-uma/resolving-disputes
+Extraction Method: playwright
+
+1. Using UMA
+
+# Resolving Disputes
+$If the dispute is on a live network, it will be resolved by the DVM on Ethereum, and the results returned within 48-72 hours (depending on when the dispute was raised during the DVM voting cycle).
+
+If you are testing the dispute flow on Görli, you will need to manually resolve the dispute through the Mock Oracle. This contract stands in for the DVM on Görli and allows you to manually return your own values for testing purposes.
+
+1. Go to the Mock Oracle contract on Görli Etherscan.
+2. Click 'Write Contract.'
+3. Click 'Connect to Web3' to connect your wallet.
+4. Click 'OK' on the pop-up that warns you that writing to contracts on Etherscan is a beta test feature.
+5. Connect through your wallet interface, and switch networks to Görli if necessary.
+6. Click pushPrice to see the parameters you will need to enter.
+7. Enter the original request's identifier, time, and ancillaryData, and enter the value you want to return for price.
+8. Click 'Write' and submit the transaction.
+9. Depending on how the contract you are testing was written, you may need to call settleAndGetPrice from your contract to the Optimistic Oracle contract to get the value returned from the mock oracle, or you may be able to call settle on the Optimistic Oracle and have your contract automatically receive and handle the return value with a priceSettled callback function.
+
+/$[PreviousDisputing Oracle Data](/using-uma/disputing-oracle-data)[NextVerification System](/verification-guide/verification-system)Last updated 2 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Verification System
+
+Source: https://docs.uma.xyz/verification-guide/verification-system
+Extraction Method: playwright
+
+1. Verification Guide
+
+# Verification System
+Human research and logic to secure valid Oracle requests
+
+$
+### Prerequisites
+Before getting into the specifics of how to verify proposals from the Optimistic Oracle, please make sure to go through the following resources to understand how UMA works:
+
+• Understanding UMA
+• Understanding oSnap
+
+### Why Verification Matters:
+When a project integrates with UMA, they do so with the understanding that someone is always watching for the opportunity to dispute bad proposals. The Verification Team is one form of defence against these bad proposals, and an important one at that. This team is responsible for bringing the human element to proposal resolution. Sometimes the truth can only be discovered through intensive research and lengthy discussion. Our job is to highlight those moments and provide the best source of truth available for UMA voters to consider. By joining our team, you become a key contributor to our shared goal of maintaining the integrity of our oracle.
+
+Join the Verification Team here --> https://discord.gg/muN6tBaG4d
+
+/$[PreviousResolving Disputes](/using-uma/resolving-disputes)[NextPolymarket](/verification-guide/yes_or_no)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Polymarket
+
+Source: https://docs.uma.xyz/verification-guide/yes_or_no
+Extraction Method: playwright
+
+1. Verification Guide
+
+# Polymarket
+How to verify Polymarket Proposals
+
+$
+#### What is the YES_OR_NO_QUERY?
+The YES_OR_NO_QUERY (UMIP can be read here) is a price identifier intended for plaintext binary questions. Requesters encode their questions in ancillary data. For a full overview of how ancillary data is formatted, refer here.
+
+The YES_OR_NO_QUERY is most typically used by Polymarket today to resolve the outcome of information markets. This can come in the form of asking for the outcome of sports games, a crypto or nft price at a specific point in time or world events among many other things.
+
+Note that this price identifier is often in the form of YES or NO, but could also be in the form of THIS or THAT - ie “did the Lakers or Clippers win the game last night” can work even though it is not really a YES or NO question. The example used in the rest of this document will illustrate how this can be done.
+
+#### Components of Ancillary Data
+From the UMIP:
+
+When converted from bytes to UTF-8, the ancillary data should be a dictionary object containing q (question), p1, p2, p3 and p4 keys and values. p4 is optional and will only apply in certain situations.
+
+Example:
+
+q: title: French Open Final: Djokovic vs. Ruud, description: This market will resolve to "Djokovic" if Novak Djokovic wins the final, or to "Ruud" if Casper Ruud wins the final. res_data: p1: 0, p2: 1, p3: 0.5. Where p1 corresponds to Ruud, p2 to Djokovic, p3 to unknown/50-50,initializer:91430cad2d3975766499717fa0d66a78d814e5c5
+
+The UMIP goes on to note default values for p1, p2, p3 and p4.
+
+• p1 is usually used for “NO” values and defaults to `0` if not explicitly assigned
+• p2 is used for “YES” values and defaults to `1` if not explicitly assigned
+• p3 is for “UNKNOWN” or “CANNOT BE DETERMINED” and defaults to `0.5` if not explicitly assigned.
+• p4 is for situations where the question is expected to eventually be able to be evaluated, but cannot be at this time. An example would be if the outcome to a sports game was asked for, but the game has not yet happened or finished. This will be referred to as the “magic number” and defaults to the minimum int256 value or before e18 scaling: -57896044618658097711785492504343953926634992332820282019728.792003956564819968
+
+Important Note: Polymarket currently uses OptimisticOracleV2. Therefore, the early request should only be used if a proposed value is proposed earlier than the expected event resolution time noted in ancillary data.
+
+For additional context on when the magic number or p3 are expected to be returned, from the UMIP:
+
+p4 is intended to be used for situations where it is not a given that the price request (or contract settlement) should even occur yet. An example of this would be the UMA event-based expiry LSP. A request to settle an event-based expiry LSP can be submitted at any time but if the question can not be resolved yet it should be ignored.
+
+The default p4 value is the minimum int256 value and is used as a "magic number" to indicate that an event-based expiry request is invalid and the contract should continue as normal. For example, if the question is related to a basketball game on January 6th and a settlement request comes in on January 5th, the question can not be resolved yet, and voters should return the p4 value with the magic number to reject the settlement request. This value also moves the decimal place 18 spaces to the left, due to the default behavior of the UMA voting interface to scale input values to 18 decimals. After scaling by the interface, the value will be -57896044618658097711785492504343953926634992332820282019728792003956564819968
+
+Notice that a p3 value would never be returned earlier than the final price request time noted in the ancillary data or the requesting contract's expiration timestamp and a p4 value would never be returned after that point. Consider an unresolvable question like, "Was the weather nice on January 6th, 2022?" If the question was asked on January 7th, 2022, you would return the p3 value. If the same question was asked on January 5th, 2022, you would return the p4 value.
+
+#### Scaling values
+Also noted in the UMIP is the fact that return values are not scaled when referred to in the UMIP or present in ancillary data.
+
+This simply means that if the ancillary data contains “p2:1”, this should really be returned on-chain as 1e18 (not 1 wei). So 1000000000000000000 instead of 1.
+
+All price identifier values are treated this way in the UMA system. The UMA voter dapp and Optimistic Oracle proposer interface both perform this scaling automatically for UMA voters or proposers.
+
+#### Understanding Question Data
+When verifying a proposal, it is important to assess the question data and arrive at their own conclusion for what the return value should be. Here is the example above in the oracle UI:
+
+Key data in the proposal is the identifier, timestamp, and the ancillaryData.
+
+The YES_OR_NO_QUERY identifier tells us which “pricing methodology” we should be referring to. This is best understood by reading the corresponding UMIP. For all price identifiers, the UMIP can be looked up here by price identifier name.
+
+The proposed time tells us the timestamp a value was proposed and therefore should be evaluated.
+
+The Additional Text Data above represents the ancillary data and contains the plaintext version of the binary question that a proposer should be evaluating. It is important to read the full text data as it could also contain pricing specifications or data sources that should be used.
+
+In the example, I can see that the question is asking if Novak Djokovic or Casper Ruud wins the French Open Final. It does not specify a data source so I can use a wide array of publicly available information to determine what I think the correct answer should be. Referring to ESPN scores:
+
+I see that Djokovic won and I should continue to read the ancillary data to determine which return value should be used in this scenario.
+
+Ancillary data question:
+
+This market will resolve to "Djokovic" if Novak Djokovic wins the final, or to "Ruud" if Casper Ruud wins the final.
+
+Resolution key:
+
+res_data: p1: 0, p2: 1, p3: 0.5.
+Where p1 corresponds to Ruud, p2 to Djokovic, p3 to unknown/50-50
+
+Since Djokovic won and p2 corresponds to 1, the proposed value should be p2:1.
+
+Voters/proposers should typically evaluate all price requests independent of the party that has requested the data. But as a validation tool, the requestor can sometimes provide information that will help us verify the values that we are about to propose. As an example, this question was from https://polymarket.com/.
+
+This is one simple example of evaluating a YES_OR_NO_QUERY, but almost all questions follow the same format.
+
+/$[PreviousVerification System](/verification-guide/verification-system)[NextAcross](/verification-guide/across)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Across
+
+Source: https://docs.uma.xyz/verification-guide/across
+Extraction Method: playwright
+Components: code_block(4)
+
+1. Verification Guide
+
+# Across
+How to verify Across Bundles
+
+$Step 1: Install Required Dependencies:
+
+git:
+
+• Documentation: https://github.com/git-guides/install-git
+
+yarn:
+
+• Documentation: https://classic.yarnpkg.com/lang/en/docs/install/#mac-stable
+
+node.js
+
+• Documentation: https://nodejs.org/en/download
+• Run the following command to check what version of node you are running: node -v
+Make sure it is greater than 16.18.0.
+
+redis:
+
+• Documentation: https://redis.io/docs/getting-started/installation/
+• Note: Follow the relayer-v2 README instructions
+
+ts-node
+
+• You can use the following to install globally: npm install -g ts-node
+
+Nvm (optional)
+
+• Documentation: https://github.com/nvm-sh/nvm#installing-and-updating
+• Note: Optional, but nvm allows you to easily install and switch between node versions
+
+VS Code (optional)
+
+• Highly recommend using a code editor like VS code.
+
+Step 2: Clone the relayer-v2 repo:
+
+• If using VS code, open the terminal and run the following command:
+
+Copy
+```
+git clone https://github.com/across-protocol/relayer-v2
+```
+
+Step 3: Run Redis
+
+Open a terminal window and run:
+
+Copy
+```
+redis-server
+From the README, run the three commands:
+cd relayer-v2
+yarn install
+yarn build
+```
+
+Step 4: Environment Variables
+
+• Change the .env.example file to .env
+• In line 8 and 9, uncomment either the MNEMONIC or PRIVATE_KEY and input a private key that has no money on it.I used https://vanity-eth.tk/ to create a private key to use for the demo but again, do not use one that has any money on it as it is an unnecessary risk.
+• Sign up for an Infura account https://www.infura.io/ and click ‘Create New API Key’. After you create the key, you should see a list of endpoints for each network.
+• In the .env file, update the following env variables to the URL for your infura account. The underscore number at the end of the variable represents the chain ID. So RPC_PROVIDER_ALCHEMY_1 is mainnet. You can use https://chainlist.org/ to find the ID by network. Include the NODE_URL_324 for zksync below even though it hasn’t been added to the .env.example file yet:
+
+Copy
+```
+RPC_PROVIDER_ALCHEMY_1=https://eth-mainnet.g.alchemy.com/v2/{API_KEY}
+RPC_PROVIDER_ALCHEMY_10=https://opt-mainnet.g.alchemy.com/v2/{API_KEY}
+RPC_PROVIDER_ALCHEMY_137=https://polygon-mainnet.g.alchemy.com/v2/{API_KEY}
+RPC_PROVIDER_ALCHEMY_42161=https://arb-mainnet.g.alchemy.com/v2/{API_KEY}
+NODE_URL_324=https://mainnet.era.zksync.io
+```
+
+Step 5: Run the script
+
+The below is an example, however the two changes that need to be made based on the request are:
+
+• REQUEST_TIME=CHANGE_THIS_TO_THE_TIMESTAMP
+• I used privateKey for the below, however, if you used mnemonic in your env variables, it should be changed to –wallet mnemonic
+
+Note: The first time you run this, it is going to take a long time.
+
+REQUEST_TIME=1692110627 ts-node ./src/scripts/validateRootBundle.ts --wallet privateKey
+
+When the script finishes running, check the Validation results as shown below. The below shows an example of an invalid bundle as it shows “valid”: false:
+
+Copy
+```
+{
+  "at": "RootBundleValidator",
+  "message": "Validation results",
+  "rootBundle": {
+    "poolRebalanceRoot": "0x7005c47a8e476a2551d5325a6c53cd5b71f308b2ac670742ad7cceb8078a193f",
+    "relayerRefundRoot": "0x9edefc2fc000e71fa1ea1c6ce666a0f8cb2d6da422c45a372585da5e3b738713",
+    "slowRelayRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "proposer": "0xf7bAc63fc7CEaCf0589F25454Ecf5C2ce904997c",
+    "unclaimedPoolRebalanceLeafCount": 5,
+    "challengePeriodEndTimestamp": 1692117191,
+    "bundleEvaluationBlockNumbers": [
+      17920824,
+      108255396,
+      46338509,
+      977154,
+      121659934,
+      11305323
+    ],
+    "proposalBlockNumber": 17920860
+  },
+  "valid": false,
+  "invalidReason": "Disputed pending root bundle:\n.....
+// removed the rest of the invalidReason for the example
+```
+
+Appendix
+
+For additional documentation on Across root bundles, visit:
+
+https://docs.across.to/v/developer-docs/how-across-works/overview/disputing-root-bundles https://docs.across.to/v/developer-docs/how-across-works/overview/validating-root-bundles
+
+/$[PreviousPolymarket](/verification-guide/yes_or_no)[NextoSnap](/verification-guide/osnap)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# oSnap
+
+Source: https://docs.uma.xyz/verification-guide/osnap
+Extraction Method: playwright
+Components: code_block(2)
+
+1. Verification Guide
+
+# oSnap
+How to verify oSnap Proposals
+
+$
+#### What is the ASSERT_TRUTH identifier?
+oSnap uses the ASSERT_TRUTH identifier can be found here. ASSERT_TRUTH is intended to be used as a default price identifier for UMA's Optimistic Oracle V3 contract that allows asserters to make claims about the state of the world.
+
+Price settlement can happen only in one of two ways:
+
+• Return the 1 value if the claim is true.
+• Return the 0 value if the claim is false or cannot be resolved.
+
+Part 1: Snapshot Proposal Created
+
+When a Snapshot proposal is created, a Discord ticket is created with a Tenderly simulation of the transaction payload. Here is an example:
+
+The main objective of verifying the Snapshot proposal before voting is to ensure:
+
+• The transaction payload can be executed
+• Comparing the intent of the proposal against the transaction payload
+• The transaction payload doesn't have any unintended consequences or malicious intent
+
+In the Tenderly simulation, if the Status value is not Success, that is an indicator the transaction payload is unable to be executed and requires further review.
+
+The input shows the transactions array that will be executed if the Snapshot proposal passes:
+
+Verifying the transaction data
+
+1. Go to https://lab.miguelmota.com/ethereum-input-data-decoder/example/.
+2. Input the contract ABI into the ABI sectionTake the ‘to’ value from the transaction object and input it into etherscan (or the block explorer based on the chainID. For etherscan, you would go to https://etherscan.io/address/{to}. Click the ‘contract’ tabScroll down to the ‘Contract ABI’ section and copy everythingPaste it into the ABI section
+
+Here is what the example would look like:
+
+The ‘Output’ for a Transfer should look as the below:
+
+Copy
+```
+{
+  "method": "transfer",
+  "types": [
+    "address",
+    "uint256"
+  ],
+  "inputs": [
+    "9040e41eF5E8b281535a96D9a48aCb8cfaBD9a48",
+    {
+      "type": "BigNumber",
+      "hex": "0x14adf4b7320334b9000000"
+    }
+  ],
+  "names": [
+    "to",
+    "amount"
+  ]
+}
+```
+
+Verify the following:
+
+• For any BigNumber values, go to https://playground.ethers.org/ and input BigNumber.from("{INPUT_VALUE}").toString(). For example, BigNumber.from("0x14adf4b7320334b9000000").toString() would be 25000000000000000000000000. To scale this value, go to the token contract address and check decimals. For the ACX token, the decimals are 18 so the scaled value is 25000000. You can use https://eth-converter.com/ if the decimals are 18.
+• Confirm that the above value is mentioned in the actual Snapshot proposal.
+• Search for the token in coingecko.com with the token address and confirm there is liquidity.
+
+Part 2: oSnap Transactions Proposed
+
+After a Snapshot proposal is completed, if the proposal is valid the transactions are proposed which creates another Discord ticket. Here is an example thread in the UMA Discord.
+
+The first objective is to verify the oSnap rules against Snapshot Proposal. Click the Snapshot space URL, in the above example that is https://snapshot.org/#/acrossprotocol.eth. Go through the list of proposals and confirm the explanation from the Discord message matches the Snapshot space.
+
+Validators should do the following to verify the oSnap proposal:
+
+• Check the Snapshot space referenced in the rules string.
+• Check that the IPFS hash passed as the explanation lines up with an actual vote in that Snapshot space. They should be able to cross-reference the value with a link from a specific Snapshot proposal.
+• Check the Snapshot proposal tied to the IPFS explanation value met the minimum voting period and quorum.
+• Check that the Snapshot proposal passed according to the Snapshot strategy.
+
+Compare Snapshot IPFS Transaction data against Proposed Transactions
+
+1. Go to the Snapshot proposal and click the ‘View Details’ link in the Transactions container:
+
+1. Copy the “transactions” array into https://jsonformatter.org/. You should use Firefox or Brave so that backslashes “\” aren’t included in the array which will give you an error message when trying to parse:
+
+3. In the Discord post, click the transaction:’
+
+Then copy the ‘Transaction Hash’:
+
+Go to https://dashboard.tenderly.co/ and paste the ‘Transaction Hash’. Then click ‘Show’ to check the input data.
+
+In the Discord Ticket, paste the screenshots of Tenderly and json formatter and also paste the transaction data into another thread message as below:
+
+Copy
+```
+Tenderly:
+[
+  {
+    "to": "0x44108f0223a3c3028f5fe7aec7f9bb2e66bef82f",
+    "operation": 0,
+    "value": "0",
+    "data": "0xa9059cbb0000000000000000000000009040e41ef5e8b281535a96d9a48acb8cfabd9a4800000000000000000000000000000000000000000014adf4b7320334b9000000"
+  }
+]
+
+Snapshot IPFS:
+[
+  {
+    "operation": "0",
+    "data": "0xa9059cbb0000000000000000000000009040e41ef5e8b281535a96d9a48acb8cfabd9a4800000000000000000000000000000000000000000014adf4b7320334b9000000",
+    "to": "0x44108f0223A3C3028F5Fe7AEC7f9bb2E66beF82F",
+    "value": "0"
+  }
+]
+```
+
+The following should be verified:
+
+• ‘data’ from Tenderly matches the transaction data from Snapshot.
+• ‘value’ from Tenderly matches the transaction data from Snapshot.
+• ‘to’ from Tenderly matches the transaction data from Snapshot.
+• Verify the explanation:Go to https://playground.ethers.org/ and input the following explanation to ethers.utils.toUtf8String(“{explanation}”).toString()Take the returned value and input it into the following url ‘https://snapshot.4everland.link/ipfs/{explanation} and verify that the data matches from Snapshot
+
+/$[PreviousAcross](/verification-guide/across)[NextY2K](/verification-guide/y2k)Last updated 6 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Y2K
+
+Source: https://docs.uma.xyz/verification-guide/y2k
+Extraction Method: playwright
+
+1. Verification Guide
+
+# Y2K
+$Y2K uses UMA's oracle to assert the price of Chainlink’s crvUSD price on Ethereum mainnet. Here is an example Y2K assertion that will be used for reference:
+
+> As of assertion timestamp 1705089029. Using the following resources for validation {chain: Ethereum, dataSource: Chainlink, assetIdOnDataSource: CRVUSD/USD, methodologyUrl: https://shorturl.at/cIP39}. The price of crvUSD/USD is 99908022000000000000000000 for roundId 18446744073709551762.
+
+The first step is to use methodologyUrl to retrieve the assertion methodology. Included in the file are steps to recalculate the price of crvUSD/USD and compare the value against the asserted price of 99908022000000000000000000 at roundId 18446744073709551762.
+
+To fetch the relevant price for the query, follow these steps from the methodology:
+
+1. Fetch the address for Chainlink’s EACAggregatorProxy contract for crvUSD on Ethereum mainnet (address: 0xEEf0C605546958c1f899b6fB336C20671f9cD49F)
+
+2. Query the getRoundData(<roundId>) on this contract which will return a struct with the following information → {roundId, answer, startedAt,updatedAt, answeredInRound}
+
+3. The answer should be scaled by 10 ** 18 (e.g. answer * 10 **18) and the scaled value should be compared against the value for <AssertionPrice> - both should be the same
+
+The contract for crvUSD on mainnet can be found here or by going to https://etherscan.io/ and searching for address 0xEEf0C605546958c1f899b6fB336C20671f9cD49F. To query the roundId:
+
+1. Click on the "Contract" tab
+2. Click on the "Read Contract" tab
+3. Input RoundId referenced in the assertion into the getRoundId input
+
+Inputting the roundId and clicking "Query" provides an answer of 99908022.
+
+This value needs to be scaled by 10 ** 18. https://eth-converter.com/ can be used to scale the value by inputting the answer into the "Ether" input and the "Wei" value can be used to compare against the assertion price.
+
+For this assertion, 99908022000000000000000000 matches the asserted value of 99908022000000000000000000 . Therefore, this assertion should not be disputed.
+
+/$[PreviousoSnap](/verification-guide/osnap)[NextIndex](/verification-guide/index)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# Index
+
+Source: https://docs.uma.xyz/verification-guide/index
+Extraction Method: playwright
+Components: code_block(3)
+
+1. Verification Guide
+
+# Index
+$Index uses UMA's optimistic oracle to bring rebalance methodology onchain. The methodology determines whether a re-weighting proposal is valid and also specifies auction parameter values related to rebalancing execution.
+
+Here is an example assertion for Index:
+
+> proposalHash:624170ec238408ef83180e50a7be13836a80ffb01c3e9090e32b7dfda37b5662,rules:"I assert that this transaction proposal is valid according to the rules stored on IPFS under hash: QmaQmtteNydU2c6H9MJoKwVaspAsgMYJ44YE9mkNNuJmGL"
+
+The IPFS hash can be appended to https://ipfs.io/ipfs/. So for the example above, https://ipfs.io/ipfs/QmdHftq7GK552HHVoLdU41DTzxSyFhhPnPoEEuySKM7nWK can be used to view the methodology.
+
+Index has provided a reference query https://github.com/IndexCoop/dseth-methodology-reference to make verifying assertions easier.
+
+The first step is to clone the repo by running:
+
+Copy
+```
+git clone https://github.com/IndexCoop/dseth-methodology-reference.git
+```
+
+After cloning, create a .env file with the following variables:
+
+Copy
+```
+MAINNET_RPC_URL="https://eth-mainnet.g.alchemy.com/v2/{INFURA_URL}"
+RATED_API_URL="https://api.rated.network/v0"
+RATED_API_ACCESS_TOKEN="{RATED_API_TOKEN}"
+MOCK_RATED_API="false"
+```
+
+You can sign up for a Rated API key here: https://www.rated.network/signUp. Once you receive the API key, input it as the RATED_API_ACCESS_TOKEN.
+
+Run the following command once the .env variables are set:
+
+Copy
+```
+yarn calculate-auction-rebalance-params
+```
+
+Check the input data of the assertion transaction and compare it against the script output. Here is the assertion transaction for the example above.
+
+/$[PreviousY2K](/verification-guide/y2k)[NextNetwork Information](/resources/network-addresses)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Network Information
+
+Source: https://docs.uma.xyz/resources/network-addresses
+Extraction Method: playwright
+
+1. Resources
+
+# Network Information
+$UMA Contract AddressesChain IDFully Permissionless SettlementBot SupportDVM SupportoSnap SupportOracle UIEthereum  Mainnet
+
+1
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Ethereum Sepolia
+
+11155111
+
+Yes
+
+No
+
+Yes
+
+Yes
+
+Yes
+
+Polygon Mainnet
+
+137
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Polygon Mumbai
+
+80001
+
+Yes
+
+No
+
+Yes
+
+Yes
+
+Yes
+
+Polygon Amoy
+
+80002
+
+Yes
+
+No
+
+Yes
+
+Yes
+
+Yes
+
+Optimism Mainnet
+
+10
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Arbitrum Mainnet
+
+42161
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Arbitrum Rinkeby
+
+421611
+
+Yes
+
+No
+
+Yes
+
+No
+
+No
+
+Gnosis Chain Mainnet
+
+100
+
+Multi-sig relay
+
+No
+
+Yes
+
+Yes
+
+No
+
+Avalanche C-Chain
+
+43114
+
+Multi-sig relay
+
+No
+
+Yes
+
+No
+
+No
+
+Base Mainnet
+
+8453
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Base Sepolia
+
+84532
+
+Yes
+
+No
+
+Yes
+
+No
+
+No
+
+Blast Mainnet
+
+81457
+
+Yes
+
+Yes
+
+Yes
+
+No
+
+Yes
+
+Blast Sepolia
+
+168587773
+
+Yes
+
+No
+
+Yes
+
+No
+
+No
+
+Core Mainnet
+
+1116
+
+Multi-sig relay
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Story Mainnet
+
+1514
+
+Multi-sig relay
+
+Yes
+
+Yes
+
+No
+
+Yes
+
+Story Odyssey
+
+1516
+
+Yes
+
+No
+
+Yes
+
+No
+
+Yes
+
+Boba Mainnet (Deprecated)
+
+288
+
+Yes
+
+No
+
+No
+
+No
+
+No
+
+Ethereum Kovan (Deprecated)
+
+42
+
+n/a
+
+n/a
+
+No
+
+No
+
+No
+
+Ethereum Rinkeby (Deprecated)
+
+4
+
+n/a
+
+n/a
+
+No
+
+No
+
+No
+
+Ethereum Göerli (Deprecated)
+
+5
+
+Yes
+
+Yes
+
+Yes
+
+No
+
+Yes
+
+UMA's data verification mechanism (DVM), which is used to resolve disputes, is on Ethereum mainnet. Where possible, UMA uses a chain's native messaging bridge to relay dispute and governance information between that chain and Ethereum.
+
+On chains where no such native messaging bridge exists, UMA uses a multi-sig controlled by UMA core engineers at Risk Labs to relay disputes to the DVM, to return data from the DVM to requesters on that chain, and to execute governance actions (for instance, adding new identifiers).
+
+UMA is researching decentralized cross-chain messaging systems to make these chains fully permissionless.
+
+Anyone can propose and dispute on any chain, and run bots to monitor contracts or propose and dispute automatically. For convenience, Risk Labs runs monitoring bots connected to UMA Discord channels, as well as proposer and disputer bots, on chains that secure significant value.
+
+If you plan to launch on a chain not currently supported by the bots, we recommend you contact Risk Labs to add bot support, which will make it easier for third-party proposers and disputers to monitor your contracts. We also recommend running your own bots to provide additional resiliency.
+
+/$[PreviousIndex](/verification-guide/index)[NextNew Network Requests](/resources/network-addresses/new-network-requests)Last updated 3 months ago
+
+Was this helpful?
+
+================================================================================
+
+# New Network Requests
+
+Source: https://docs.uma.xyz/resources/network-addresses/new-network-requests
+Extraction Method: playwright
+
+1. Resources
+2. Network Information
+
+# New Network Requests
+The following are the evaluation criteria UMA considers when adding Optimistic Oracle support for a new network. UMA aims to support as many networks as possible to deliver the best experience for our integrating protocols and users. However, integrating a new network requires a significant investment. Therefore, the evaluation criteria were established to ensure that the benefits to UMA's integrating protocols and users outweigh the development, security, and operational costs of adding a new network.
+
+Please note that these requirements are subject to change as the EVM (Ethereum Virtual Machine) and Layer 2 ecosystem continue to evolve. Meeting these requirements is the initial step in our evaluation process and does not guarantee support.
+
+### Non-Negotiable Criteria:
+The below are a pre-requisite to any consideration:
+
+• EVM-Compatible Network a canonical token and message bridge to mainnet
+• ≥ 2 or more Independent RPC Node Providers (without block range limits for log queries)
+• 30-Day Moving Average TVL on the network > $75M
+• Block Explorer with Etherscan-Compatible API, contract verification and ABI fetching
+• Availability of token mappings data source with Ethereum mainnet
+• Dedicated support channel containing technical members of the network with priority support commitment to advise on contract development and debug data quality
+• Subgraph support for testnet and mainnet
+• Wallet connector libraries support for  testnet and mainnet
+
+Additional Criteria for oSnap Support:
+
+• Snapshot network support for testnet and mainnet
+• SAFE App support for testnet and mainnet Requires app opener with deep linking and transaction service
+• Zodiac support for testnet and mainnet
+• Support for Covalent service Required for balance fetching in transaction builder
+
+### Get in Touch with UMA
+
+• Drop a message in the UMA Discord Server
+• Send an email to integrations@umaproject.org
+
+[PreviousNetwork Information](/resources/network-addresses)[NextAudit & Bug Bounty Programs](/resources/audit-and-bug-bounty-programs)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Audit & Bug Bounty Programs
+
+Source: https://docs.uma.xyz/resources/audit-and-bug-bounty-programs
+Extraction Method: playwright
+
+1. Resources
+
+# Audit & Bug Bounty Programs
+$Security of the platform is our highest priority. All contract code and balances are publicly verifiable, and security researchers are eligible for a bug bounty for reporting undiscovered vulnerabilities.
+
+### Audits
+OpenZeppelin has performed the following audits on UMA contracts:
+
+• Common and oracle directory contracts: April 28, 2020
+• Financial-templates directory contracts: May 12, 2020
+• Updates to the Expiring Multiparty contracts and flash loan mitigations for the voting contracts: September 9, 2020
+• Perpetual Multiparty template contracts: February 2, 2021
+• Insured Bridge contracts: December 1, 2021
+• Governance, cross-chain oracle, and optimistic rewarder contracts: January 7, 2022
+• UMA Optimistic Governor Audit: July 21, 2022
+• Across Token and Token Distributor Audit: July 21, 2022
+
+Additionally, OpenZeppelin audits incremental upgrades to UMA's contracts on a continuous basis. The continuous audit report can be found here.
+
+### Bug Bounty Rewards
+UMA encourages the community to audit our contracts and security; we also encourage the responsible disclosure of any issues. The bug bounty program is intended to recognize the value of working with the community of independent security researchers and sets out our definition of good faith in the context of finding and reporting vulnerabilities, as well as what you can expect from us in return.
+
+UMA offers substantial rewards for discoveries that can prevent the loss of assets, the freezing of assets, or harm to users.
+
+All rewards will be paid in $UMA, and the amount of compensation will vary depending on bug severity. Reward amounts typically correspond to severity in the following manner.
+
+SeverityReward amount in USDLow
+
+$250
+
+Medium
+
+$3,000
+
+High
+
+$10,000
+
+Critical
+
+up to $1,000,000
+
+Severity is calculated according to the OWASP risk rating model based on Impact and Likelihood.
+
+### Scope
+The scope of our bug bounty program includes any and all of UMA's production smart contracts. It does not include known issues with the intended behavior.
+
+#### In scope
+
+• All UMA, Oval, or Across smart contracts that are deployed to mainnet or are otherwise noted as being applicable.
+• Bot or other offchain code to support deployed smart contracts.
+
+#### Examples of what’s in scope:
+
+• Being able to steal funds
+• Being able to freeze funds or render them inaccessible by their owners
+
+#### Out of scope:
+
+• Issues that have already been submitted by another user or are already known to the UMA teamNote: this includes bugs known to the UMA team, but have not been disclosed due to active mitigation efforts.
+• Vulnerabilities in contracts built on top of the protocol by third-party developers (such as smart contract wallets)
+• Vulnerabilities that require ownership of an admin key
+• Any files, modules or libraries other than the ones mentioned above
+• More efficient gas solutions (although these suggestions are appreciated)
+• Any points listed as an already known weaknesses
+• Any points listed in an audit report
+
+### Submissions
+Please email your submissions to bugs@umaproject.org.
+
+The submission must include clear and concise steps to reproduce the discovered vulnerability.
+
+### Terms & Conditions
+If you comply with the policies below when reporting a security issue to us, we will not initiate a lawsuit or law enforcement investigation against you in response to your report.
+
+We ask that you:
+
+• Report any vulnerability you’ve discovered promptly.
+• Avoid violating the privacy of others, disrupting our systems, destroying data, or harming user experience.
+• Use only bugs@umaproject.org to discuss vulnerabilities with us.
+• Keep the details of any discovered vulnerabilities confidential until they are publicly announced by Risk Labs.
+• Perform testing only on in-scope systems, and respect systems and activities which are out-of-scope.
+• Not engage in blackmail, extortion, or any other unlawful conduct.
+• Not be a current or former UMA Foundation employee, vendor, contractor, or the employee of an UMA vendor or contractor.
+
+Public disclosure of the bug or the indication of an intention to exploit it on Mainnet will make the report ineligible for a bounty. If in doubt about other aspects of the bounty, most of the Ethereum Foundation bug bounty program rules will apply.
+
+Any questions? Reach us via email (bugs@umaproject.org). For more information on the UMA platform, check out our website and Github.
+
+All reward determinations, including eligibility and payment amount, are made at UMA’s sole discretion. UMA reserves the right to reject submissions and alter the terms and conditions of this program without notice.
+
+/$[PreviousNew Network Requests](/resources/network-addresses/new-network-requests)[NextApproved Price Identifiers](/resources/approved-price-identifiers)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Approved Price Identifiers
+
+Source: https://docs.uma.xyz/resources/approved-price-identifiers
+Extraction Method: playwright
+
+1. Resources
+
+# Approved Price Identifiers
+$This table includes identifiers that could be useful for new contracts and are likely to be encountered by proposers, disputers, and voters. It does not include identifiers that have been deprecated, identifiers that have fallen out of use, or specific token pairs.
+
+If you need the price of one fungible token asset denominated in another token or USD (such as BTC/USD, or ETH/DAI), you can use TOKEN_PRICE. Fiat forex pairs are still included in the list, as well as certain non-USD-fiat/token pairs, since they are not supported by TOKEN_PRICE (since they don't involve a token).
+
+If you need an identifier that is not included in this list, you can submit a new UMIP for approval. If a price request is made with an identifier that is not on this table, please refer to the canonical UMIP directory on GitHub. The absence of an identifier from this table does not necessarily mean the identifier is not approved, it just means it is not recommended for new contracts.
+
+If you want to use an approved identifier that is not on this list, let us know and we can add the identifier back to this table for easier voter/disputer reference.
+
+Price IDSummaryLink to UMIPACROSS-V2
+
+Verification of whether a bundle of Across bridge transactions submitted to mainnet is valid.
+
+UMIP-157
+
+ALTDOM
+
+An altcoin dominance index price.
+
+UMIP-21
+
+AUDUSD
+
+The price of AUD in USD.
+
+UMIP-139
+
+ARSUSD
+
+The price of the Argentine peso in USD.
+
+UMIP-19
+
+APT
+
+APT reflects the price of an Athlete Performance Token (APT).
+
+UMIP-154
+
+BCHDOM
+
+A Bitcoin-cash dominance index price.
+
+UMIP-69
+
+BNBDOM
+
+A Binance dominance index price.
+
+UMIP-69
+
+BRLUSD
+
+The price of BRL in USD.
+
+UMIP-139
+
+BSVDOM
+
+A Bitcoin-SV dominance index price.
+
+UMIP-69
+
+BTCDOM
+
+A Bitcoin dominance index price.
+
+UMIP-21
+
+CADUMA
+
+The price of Canadian Dollars in UMA.
+
+UMIP-95
+
+CADUSD
+
+The price of Canadian Dollars in USD.
+
+UMIP-90
+
+CHFUMA
+
+The price of Swiss franc in UMA.
+
+UMIP-95
+
+CHFUSD
+
+The price of the Swiss franc in USD.
+
+UMIP-29
+
+CNYUSD
+
+The price of CNY in USD.
+
+UMIP-32
+
+CONSTANT
+
+A price identifier which will always return the value, that is specified in the ancillary data passed along with the price request, or default to a value of "1" if no ancillary data is used.
+
+UMIP-83
+
+COPUSD
+
+The price of COP in USD.
+
+UMIP-139
+
+COVENANT_V1
+
+The COVENANT_V1 identifier is intended to be used with an Optimistic Distributor contract to verify Covenant bribing protocol payouts
+
+UMIP-160
+
+CZKUSD
+
+The price of CZK in USD.
+
+UMIP-139
+
+DOTDOM
+
+A Polkadot dominance index price.
+
+UMIP-69
+
+ETHDOM
+
+An Ethereum dominance index price.
+
+UMIP-69
+
+EURUMA
+
+The price of Euro in UMA.
+
+UMIP-95
+
+EURUSD
+
+The price of the Euro in USD.
+
+UMIP-29
+
+GBPUSD
+
+The price of the pound sterling in USD.
+
+UMIP-29
+
+General_KPI
+
+General_KPI price identifier will allow any team to use the KPI identifier to track any verifiable key performance metric a team would want to create KPI options for. Ancillary data will guide voters to reach the KPI result correctly.
+
+UMIP-117
+
+IS_RELAY_VALID
+
+IS_RELAY_VALID will allow the DVM to validate relay requests coming from Optimism or Arbitrum using the bridge contracts here.
+
+UMIP-136
+
+JPYUMA
+
+The price of Japanese YEN in UMA.
+
+UMIP-95
+
+JPYUSD
+
+The price of Japenese YEN in USD.
+
+UMIP-90
+
+KRWUMA
+
+The price of Korean WON in UMA.
+
+UMIP-95
+
+KRWUSD
+
+The price of Korean WON in USD.
+
+UMIP-90
+
+LINKDOM
+
+A Chainlink dominance index price.
+
+UMIP-69
+
+LTCDOM
+
+A Litecoin dominance index price.
+
+UMIP-69
+
+NGNUMA
+
+The price of Nigerian Naira in UMA.
+
+UMIP-95
+
+NGNUSD
+
+The price of Nigerian Naira in USD.
+
+UMIP-90
+
+NUMERICAL
+
+Generalized identifier that returns a number value based on a question asked in the ancillary data.
+
+UMIP-165
+
+NZDUSD
+
+The price of New Zealand Dollars in USD
+
+UMIP-159
+
+PHPUMA
+
+The price of Philippine Peso in UMA.
+
+UMIP-95
+
+PHPUSD
+
+The price of Philippine Peso in USD.
+
+UMIP-90
+
+PLNUSD
+
+The price of PLN in USD.
+
+UMIP-139
+
+SEKUSD
+
+The price of SEK in USD.
+
+UMIP-139
+
+SHERLOCK_CLAIM
+
+The SHERLOCK_CLAIM price identifier is intended to allow users of Sherlock to request the DVM for arbitration in the case of a disagreement about a smart contract exploit insurance claim.
+
+UMIP-132
+
+TOKEN_PRICE
+
+The TOKEN_PRICE identifier returns a price of any fungible token expressed in units of another fungible token, cryptocurrency or fiat currency. Ancillary data will guide voters in identifying which token should be priced, what should be its quote currency, which markets should be queried and any other processing instructions for resolving a particular price request.
+
+UMIP-121
+
+USDTDOM
+
+A Tether dominance index price.
+
+UMIP-69
+
+uSPAC10
+
+The purpose of these price identifier is to create synthetic token, price of which is linked to the value of index of 10 most active SPACs (Special Purpose Acquisition Companies) shares.
+
+UMIP-140
+
+VolatilityDAOracle
+
+The Volatility DAOracle is a collection of methodologies and implementations for indices and benchmarks. Each index can be verified by decentralized users through its data endpoint, open-source code, and methodology paper.
+
+UMIP-151
+
+XAUPERL
+
+A troy ounce of gold returned in PERL.
+
+UMIP-26
+
+XAUUSD
+
+A troy ounce of gold returned in USD.
+
+UMIP-26
+
+XRPDOM
+
+A Ripple dominance index price.
+
+UMIP-69
+
+XSUSHI_APY
+
+A price identifier that tracks the xSushi APY derived from an arbitrary number of days of sushi yield data.
+
+UMIP-123
+
+YES_OR_NO_QUERY
+
+YES_OR_NO_QUERY is intended to be used with ancillary data to allow anyone to request an answer to a "yes or no" question from UMA governance.
+
+UMIP-107
+
+ZARUMA
+
+The price of South African RAND in UMA.
+
+UMIP-95
+
+ZARUSD
+
+The price of South African RAND in USD.
+
+UMIP-90
+
+ZODIAC
+
+The ZODIAC identifier is intended to be used with a Zodiac module that allows you to control a Gnosis Safe according to a set of rules defined off-chain and enforced with UMA's Optimistic Oracle. Unless the module contract has extra restrictions, any address can propose transactions that follow the rules and any address can dispute a proposal to UMA's Optimistic Oracle within a challenge window.
+
+UMIP-152
+
+/$[PreviousAudit & Bug Bounty Programs](/resources/audit-and-bug-bounty-programs)[NextApproved Collateral Types](/resources/approved-collateral-types)Last updated 2 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Approved Collateral Types
+
+Source: https://docs.uma.xyz/resources/approved-collateral-types
+Extraction Method: playwright
+
+1. Resources
+
+# Approved Collateral Types
+$Collateral CurrencyFinal FeeUMIPNetworkWETH
+
+0.135
+
+UMIP-10
+
+Ethereum, Polygon
+
+renBTC
+
+0.025
+
+UMIP-11, UMIP-120
+
+Ethereum, Polygon
+
+PERL
+
+20000
+
+UMIP-12
+
+Ethereum
+
+DAI
+
+250
+
+UMIP-8
+
+Ethereum, Polygon
+
+USDC
+
+250
+
+UMIP-18
+
+USDC-Ethereum, USDC-Polygon
+
+USDT
+
+250
+
+UMIP-18
+
+USDT-Ethereum, USDT-Polygon
+
+rDAI
+
+1500
+
+UMIP-17
+
+Ethereum
+
+bwBTC/ETH SLP
+
+0.00000002
+
+UMIP-35
+
+Ethereum
+
+bBadger
+
+45
+
+UMIP-35
+
+Ethereum
+
+DSD
+
+135000
+
+UMIP-36
+
+Ethereum
+
+renDOGE
+
+6400
+
+UMIP-42
+
+Ethereum
+
+OCEAN
+
+1800
+
+UMIP-43
+
+Ethereum
+
+YAM
+
+4000
+
+UMIP-44
+
+Ethereum, Polygon
+
+wBTC
+
+0.025
+
+UMIP-45
+
+Ethereum, Polygon
+
+AAVE
+
+6
+
+UMIP-56
+
+Ethereum, Polygon
+
+LINK
+
+55
+
+UMIP-56
+
+Ethereum
+
+SNX
+
+180
+
+umip-56
+
+Ethereum, Polygon
+
+UMA
+
+250
+
+UMIP-56
+
+Ethereum, Polygon
+
+UNI
+
+75
+
+UMIP-56
+
+Ethereum, Polygon
+
+WBTC-ETH
+
+0.0000004
+
+UMIP-58
+
+Ethereum
+
+USDC-ETH
+
+0.000007
+
+UMIP-58
+
+Ethereum
+
+UNI-ETH
+
+1.2
+
+UMIP-58
+
+Ethereum
+
+UMA-ETH
+
+2.25
+
+UMIP-58
+
+Ethereum
+
+ANT
+
+330
+
+UMIP-60
+
+Ethereum
+
+INDEX
+
+70
+
+UMIP-63
+
+Ethereum
+
+DPI
+
+4.5
+
+UMIP-63
+
+Ethereum
+
+SUSHI
+
+170
+
+UMIP-67
+
+Ethereum, Polygon
+
+BAL
+
+75
+
+UMIP-72
+
+Ethereum, Polygon
+
+xSUSHI
+
+145
+
+UMIP-67
+
+Ethereum
+
+XIO
+
+8400
+
+UMIP-70
+
+Ethereum
+
+bDigg
+
+0.15
+
+UMIP-75
+
+Ethereum
+
+yUSD
+
+1130
+
+UMIP-77
+
+Ethereum
+
+RAI
+
+500
+
+UMIP-77
+
+Ethereum
+
+COMP
+
+5
+
+UMIP-77
+
+Ethereum, Polygon
+
+YFI
+
+0.05
+
+UMIP-77
+
+Ethereum, Polygon
+
+ALCX
+
+4
+
+UMIP-77
+
+Ethereum
+
+ALPHA
+
+1600
+
+UMIP-77
+
+Ethereum
+
+MKR
+
+0.5
+
+UMIP-77
+
+Ethereum
+
+REN
+
+2000
+
+UMIP-77
+
+Ethereum
+
+CRV
+
+360
+
+UMIP-77
+
+Ethereum, Polygon
+
+RGT
+
+50
+
+UMIP-77
+
+Ethereum
+
+NFTX
+
+14
+
+UMIP-77
+
+Ethereum
+
+LON
+
+850
+
+UMIP-82
+
+Ethereum
+
+MASK
+
+140
+
+UMIP-82
+
+Ethereum
+
+BANK
+
+15
+
+UMIP-82
+
+Ethereum
+
+SFI
+
+3.3
+
+UMIP-82
+
+Ethereum
+
+VSP
+
+260
+
+UMIP-82
+
+Ethereum
+
+FRAX
+
+500
+
+UMIP-82
+
+Ethereum
+
+DEXTF
+
+5000
+
+UMIP-82
+
+Ethereum
+
+ORN
+
+210
+
+UMIP-82
+
+Ethereum
+
+BOND
+
+55
+
+UMIP-82
+
+Ethereum, Polygon
+
+PUNK-BASIC
+
+0.015
+
+UMIP-82
+
+Ethereum
+
+LUSD
+
+1500
+
+UMIP-86
+
+Ethereum
+
+iFARM
+
+9
+
+UMIP-88
+
+Ethereum
+
+yvUSDC
+
+1400
+
+UMIP-93
+
+Ethereum
+
+UST
+
+1500
+
+UMIP-94
+
+Ethereum
+
+BNT
+
+380
+
+UMIP-96
+
+Ethereum
+
+vBNT
+
+1200
+
+UMIP-96
+
+Ethereum
+
+BAND
+
+200
+
+UMIP-96
+
+Ethereum
+
+SDT
+
+740
+
+UMIP-96
+
+Ethereum
+
+KP3R
+
+1.2
+
+UMIP-96
+
+Ethereum
+
+CREAM
+
+35
+
+UMIP-96
+
+Ethereum
+
+CHAIN
+
+9400
+
+UMIP-96
+
+Ethereum
+
+ERN
+
+110
+
+UMIP-96
+
+Ethereum
+
+OPEN
+
+8700
+
+UMIP-102
+
+Ethereum
+
+DFX
+
+800
+
+UMIP-104, UMIP-128
+
+Ethereum, Polygon
+
+BASK
+
+300
+
+UMIP-105
+
+Ethereum
+
+GYSR
+
+6100
+
+UMIP-111
+
+Ethereum
+
+MPH
+
+32
+
+UMIP-111
+
+Ethereum
+
+APW
+
+400
+
+UMIP-111
+
+Ethereum
+
+SNOW
+
+175
+
+UMIP-111
+
+Ethereum
+
+NDX
+
+1000
+
+UMIP-111
+
+Ethereum
+
+BPRO
+
+270
+
+UMIP-115
+
+Ethereum
+
+Badger
+
+60
+
+UMIP-116
+
+Ethereum, Polygon
+
+OHM
+
+2
+
+UMIP-116
+
+Ethereum
+
+IDLE
+
+530
+
+UMIP-116
+
+Ethereum
+
+GNO
+
+4
+
+UMIP-116
+
+Ethereum
+
+QI
+
+3400
+
+UMIP-116
+
+Polygon
+
+POOL
+
+170
+
+UMIP-116
+
+Ethereum, Polygon
+
+PieDAO DOUGH V2
+
+2200
+
+UMIP-116
+
+Ethereum
+
+FEI
+
+1500
+
+UMIP-116
+
+Ethereum
+
+TRIBE
+
+1500
+
+UMIP-116
+
+Ethereum
+
+FOX
+
+2000
+
+UMIP-116
+
+Ethereum
+
+RBN
+
+10 000
+
+UMIP-120
+
+Polygon
+
+BANK
+
+20 000
+
+UMIP-124
+
+Ethereum
+
+MATIC
+
+1000
+
+UMIP-125
+
+Ethereum
+
+wMATIC
+
+1000
+
+UMIP-125
+
+Polygon
+
+INST
+
+380
+
+UMIP-125
+
+Ethereum, Polygon
+
+JRT
+
+22 000
+
+UMIP-125
+
+Ethereum, Polygon
+
+YEL
+
+20 500
+
+UMIP-126
+
+Ethereum, Polygon
+
+VOL
+
+3200
+
+UMIP-131
+
+Ethereum
+
+IF
+
+980
+
+UMIP-131
+
+Ethereum
+
+miMATIC
+
+1500
+
+UMIP-131
+
+Polygon
+
+BIFI
+
+1.3
+
+UMIP-131
+
+Polygon
+
+ICE
+
+520 000
+
+UMIP-131
+
+Polygon
+
+IRON
+
+1500
+
+UMIP-131
+
+Polygon
+
+PERP
+
+105
+
+UMIP-133
+
+Ethereum
+
+GRO
+
+210
+
+UMIP-133
+
+Ethereum
+
+AQUA
+
+6 600 000
+
+UMIP-134
+
+Ethereum
+
+IDIA
+
+700
+
+UMIP-134
+
+Ethereum
+
+QUARTZ
+
+220
+
+UMIP-137
+
+Ethereum
+
+ibBTC
+
+0.025
+
+UMIP-137
+
+Ethereum
+
+AX
+
+22 000
+
+UMIP-142
+
+Polygon
+
+BOBA
+
+600
+
+UMIP-145
+
+Ethereum, Boba
+
+DOM
+
+150 000
+
+UMIP-148
+
+Ethereum, Polygon, Boba
+
+CRE8R
+
+6000
+
+UMIP-148
+
+Ethereum
+
+COMFI
+
+1200
+
+UMIP-148
+
+Ethereum, Polygon
+
+FDT
+
+9000
+
+UMIP-153
+
+Ethereum
+
+VSQ
+
+250
+
+UMIP-155
+
+Polygon
+
+PSP
+
+15 000
+
+UMIP-158
+
+Ethereum, Polygon
+
+BEAN
+
+1 500
+
+UMIP-158
+
+Ethereum
+
+TETU
+
+40 000
+
+UMIP-158
+
+Polygon
+
+MAGIC
+
+5 500
+
+UMIP-161
+
+Ethereum, Arbitrum
+
+THOR
+
+6 500
+
+UMIP-164
+
+Ethereum
+
+Total
+
+No of Approved collateral currencies
+
+115
+
+\
+
+/$[PreviousApproved Price Identifiers](/resources/approved-price-identifiers)[NextSubgraphs](/resources/subgraph-data)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Subgraphs
+
+Source: https://docs.uma.xyz/resources/subgraph-data
+Extraction Method: playwright
+
+1. Resources
+
+# Subgraphs
+$This section explains the UMA subgraph and how to interact with it. The UMA subgraph indexes data from UMA contracts over time. It organizes data about tokenholders, contracts, DVM requests, voting, and more. The subgraph updates for each UMA contract interaction. The subgraph runs on The Graph protocol’s hosted service and can be openly queried.
+
+UMA has a GraphQL API Endpoint hosted by The Graph called a subgraph for indexing and organizing data from the smart contracts. The schema of GraphQL elements available is defined in the subgraphs repo .
+
+## Ethereum Mainnet
+Creating an API Key Video Tutorial
+
+• Explorer Page
+• Graphql Endpoint: https://gateway.thegraph.com/api/[api-key]/subgraphs/id//41LCrgtCNBQyDiVVyZEuPxbvkBH9BxxLU3nEZst77V8o
+• Code Repo
+
+## Helpful Links
+Querying from an Application
+
+Managing your API Key & Setting your indexer preferences
+
+## Resources
+LSP Subgraphs
+
+• Mainnet Subgraph
+• Polygon Subgraph
+• Kovan Subgraph
+
+EMP Subgraphs (includes query for whitelisted collateral)
+
+• Mainnet Subgraph
+• Kovan Subgraph
+
+Voting Subgraphs
+
+• Mainnet Subgraph
+• Kovan Subgraph
+
+Here is the source code for deployed subgraphs.
+
+## Making Queries
+To learn more about querying a subgraph refer to The Graph’s documentation.
+
+/$[PreviousApproved Collateral Types](/resources/approved-collateral-types)[NextMainnet Voting Entities](/resources/subgraph-data/mainnet-voting-entities)Last updated 2 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Mainnet Voting Entities
+
+Source: https://docs.uma.xyz/resources/subgraph-data/mainnet-voting-entities
+Extraction Method: playwright
+
+1. Resources
+2. Subgraphs
+
+# Mainnet Voting Entities
+$
+### Entities
+
+• User
+• Collateral
+• PriceIdentifier
+• PriceRequest
+• PriceRequestRound
+• VoterGroup
+• CommittedVote
+• RevealedVote
+• RewardsClaimed
+• FinancialContract
+
+### User
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+Utility entity that links data from a single Ethereum address. Id of the entity is the Ethereum address itself
+
+address
+
+Bytes!
+
+countReveals
+
+BigInt
+
+Number of price requests that this user has revealed a vote for, and therefore participated in as a voter
+
+countRetrievals
+
+BigInt
+
+Provides a lower bound on the number of votes a user has correctly voted for. Users may not have retrieved rewards for all of their correct votes
+
+votesCommited
+
+Int!
+
+### Collateral
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+Represents approved collateral that is whitelisted in the AddressWhitelist and whose fees are set in the Store. Id of the entity is its address
+
+decimals
+
+Int!
+
+name
+
+String!
+
+symbol
+
+String!
+
+isOnWhitelist
+
+Boolean!
+
+Is token currently whitelisted as collateral
+
+finalFee
+
+BigDecimal
+
+### PriceIdentifier
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+isSupported
+
+Boolean!
+
+Depicts whether this PriceIdentifier is currently among the identifiers supported on the whitelist. It will only be false if it was removed from the whitelist
+
+priceRequests
+
+PriceRequest!
+
+List of all the PriceRequest entities related to this particular PriceIdentifier
+
+### PriceRequest
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+ID is the PriceIdentifier ID + the timestamp
+
+isResolved
+
+Boolean!
+
+Depicts whether the request has been resolved
+
+price
+
+BigInt
+
+Price resolved for this request
+
+latestRound
+
+PriceRequestRound
+
+PriceRequestRound entity corresponding to the last round of voting
+
+time
+
+BigInt!
+
+identifier
+
+PriceIdentifier!
+
+PriceIdentifier for the request
+
+ancillaryData
+
+String
+
+resolutionTransaction
+
+Bytes
+
+Transaction where the resolution of the request took place
+
+resolutionTimestamp
+
+Bigint
+
+Timestamp when the resolution of the request took place
+
+resolutionBlock
+
+BigInt
+
+Block number when the resolution of the request took place
+
+rounds
+
+PriceRequestRound!
+
+List of all the rounds involved in this PriceRequest
+
+committedVotes
+
+CommittedVote!
+
+List of all the votes committed on this request
+
+revealedVotes
+
+RevealedVote!
+
+List of all the votes revealed on this request
+
+rewardsClaimed
+
+RewardsClaimed!
+
+List of all the rewards claimed events for this request
+
+### PriceRequestRound
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+ID is the PriceIdentifier ID + the timestamp + the roundId + ancillaryData (if available)
+
+request
+
+PriceRequest!
+
+identifier
+
+PriceIdentifier!
+
+ancillaryData
+
+String
+
+time
+
+BigInt!
+
+snapshotId
+
+BigInt
+
+votersAmount
+
+BigDecimal!
+
+Total amount of users who voted on this round
+
+votersClaimedAmount
+
+BigDecimal!
+
+Total amount of users who claimed rewards on this round
+
+totalVotesRevealed
+
+BigDecimal!
+
+totaRewardsClaimed
+
+BigDecimal!
+
+totalSupplyAtSnapshot
+
+BigDecimal
+
+tokenVoteParticipationRatio
+
+BigDecimal
+
+Ratio of the total supply of tokens that were weighted on this vote
+
+tokenVoteParticipationPercentage
+
+BigDecimal
+
+Ratio of correct voters over total voters on this price request
+
+votersEligibleForRewardRatio
+
+BigDecimal
+
+Ratio of correct voters over total voters on this price request
+
+votersEligibleForRewardsPercentage
+
+BigDecimal
+
+Percentage of correct voters over total voters on this price request
+
+votersClaimRatio
+
+BigDecimal
+
+Ratio of correct voters who claimed their rewards
+
+votersClaimedPercentage
+
+BigDecimal
+
+Percentage of correct voters who claimed their rewards
+
+tokensClaimedRatio
+
+BigDecimal
+
+Ratio of rewards claimed over total supply of voting token
+
+tokensClaimedPercentage
+
+BigDecimal
+
+Percentage of rewards claimed over total supply of voting token
+
+getPercentageRaw
+
+BigDecimal
+
+getPercentage expressed exactly as in the contract. 1 = 100%
+
+getPercentage
+
+BigDecimal
+
+getPercentage expressed as a percentage value
+
+inflationRateRaw
+
+BigDecimal
+
+inflationRate expressed exactly as in the contract. 1 = 100%
+
+inflationRate
+
+BigDecimal
+
+inflationRate expressed as a percentage value
+
+winnerGroup
+
+VoterGroup
+
+committedVotes
+
+CommittedVote!
+
+revealedVotes
+
+RevealedVote!
+
+groups
+
+VoterGroup!
+
+rewardsClaimed
+
+RewardsClaimed!
+
+### VoterGroup
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+Just a helper entity to group voters who voted the same price result. ID is composed of round ID + voted price
+
+price
+
+BigInt!
+
+round
+
+PriceRequestRound!
+
+votes
+
+RevealedVote!
+
+totalVoteAmount
+
+BigDecimal!
+
+totalVoteAmount
+
+BigInt
+
+votersAmount
+
+BigDecimal!
+
+won
+
+Boolean!
+
+### CommittedVote
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+Committed votes won't show the price until a reveal happens and a RevealedVote is created
+
+identifier
+
+PriceIdentifier!
+
+ancillaryData
+
+String
+
+request
+
+PriceRequest!
+
+time
+
+BigInt!
+
+round
+
+PriceRequestRound!
+
+voter
+
+User!
+
+### RevealedVote
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+identifier
+
+PriceIdentifier!
+
+ancillaryData
+
+String
+
+request
+
+PriceRequest!
+
+time
+
+BigInt!
+
+round
+
+PriceRequestRound!
+
+price
+
+BigInt!
+
+voter
+
+User!
+
+numTokens
+
+BigInt!
+
+group
+
+VoterGroup!
+
+### RewardsClaimed
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+identifier
+
+PriceIdentifier!
+
+ancillaryData
+
+String
+
+request
+
+PriceRequest!
+
+time
+
+BigInt!
+
+round
+
+PriceRequestRound!
+
+claimer
+
+User!
+
+numTokens
+
+BigInt!
+
+NumTokens will be 0 if the claim is not 'valid'. This can happen if the function was called for a voter who didn't get the correct vote for example
+
+group
+
+VoterGroup!
+
+### FinancialContract
+Description:
+
+FieldTypeDescriptionid
+
+ID!
+
+This entity represents a contract that can make price requests to the DVM. ID is the address of the contract
+
+creator
+
+Bytes!
+
+registrationTimestamp
+
+BigInt!
+
+/$[PreviousSubgraphs](/resources/subgraph-data)[NextQueries](/resources/subgraph-data/queries)Last updated 2 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Queries
+
+Source: https://docs.uma.xyz/resources/subgraph-data/queries
+Extraction Method: playwright
+Components: code_block(3)
+
+1. Resources
+2. Subgraphs
+
+# Queries
+$Below are some sample queries you can use to gather information from UMA contracts.
+
+You can build your own queries using a GraphQL Explorer and enter your endpoint to limit the data to exactly what you need.
+
+## Financial Contracts
+Copy
+```
+{
+  financialContracts {
+    id
+    creator {
+      id
+      isRemoved
+      manager
+    }
+    deployer {
+      id
+    }
+    address
+    collateralToken {
+      id
+      name
+    }
+    collateralRequirement
+    expirationTimestamp
+    totalSyntheticTokensBurned
+    totalSyntheticTokensCreated
+    totalTokensOutstanding
+    cumulativeFeeMultiplier
+    globalCollateralizationRatio
+    rawTotalPositionCollateral
+    totalCollateralDeposited
+    totalCollateralWithdrawn
+    totalPositionCollateral
+    rawLiquidationCollateral
+    positions {
+      id
+      rawCollateral
+      collateral
+      tokensOutstanding
+      isEnded
+    }
+    liquidations {
+      id
+      status
+      amountWithdrawn
+    }
+  }
+}
+```
+
+## Liquidations
+Copy
+```
+{
+  liquidations {
+    id
+    status
+    sponsor {
+      id
+    }
+    liquidator {
+      id
+    }
+    disputer {
+      id
+    }
+    liquidationId
+    tokensLiquidated
+    lockedCollateral
+    liquidatedCollateral
+    disputeBondAmount
+    disputeSucceeded
+    amountWithdrawn
+    events {
+      __typename
+    }
+  }
+}
+```
+
+## Price Requests
+Copy
+```
+{
+  priceRequests {
+    id
+    isResolved
+    price
+    latestRound {
+      roundId
+      snapshotId
+      totalVotesRevealed
+      totalRewardsClaimed
+      totalSupplyAtSnapshot
+      votersAmount
+      votersClaimedAmount
+      tokenVoteParticipationRatio
+      tokenVoteParticipationPercentage
+      votersEligibleForRewardsRatio
+      votersEligibleForRewardsPercentage
+      votersClaimedRatio
+      votersClaimedPercentage
+      tokensClaimedRatio
+      tokensClaimedPercentage
+      winnerGroup {
+        votersAmount
+        totalVoteAmount
+      }
+      groups {
+        price
+        totalVoteAmount
+        won
+        votersAmount
+      }
+    }
+    time
+    identifier {
+      id
+      isSupported
+    }
+    committedVotes(first: 2) {
+      time
+    }
+    revealedVotes(first: 2) {
+      price
+      time
+    }
+  }
+}
+```
+
+/$[PreviousMainnet Voting Entities](/resources/subgraph-data/mainnet-voting-entities)[NextVoting with a 2-Key Contract](/resources/voting-with-a-2-key-contract)Last updated 2 years ago
+
+Was this helpful?
+
+================================================================================
+
+# Voting with a 2-Key Contract
+
+Source: https://docs.uma.xyz/resources/voting-with-a-2-key-contract
+Extraction Method: playwright
+
+1. Resources
+
+# Voting with a 2-Key Contract
+$The UMA DVM two-key contract enables you to actively engage in voting using hot keys (private keys stored on machine and used often), but protect your funds with the stronger, and preferable, use of cold keys (private keys stored offline and used rarely). Another way this contract can be used is to delegate voting rights to an EOA, while still maintaining token ownership with a multisig or other ownership structure.
+
+Each two-key contract is a unique smart contract that you deploy. It keeps track of:
+
+• The number of UMA tokens you have deposited into the two-key contract
+• The address of your hot wallet; the hot wallet is permissioned to sign transactions and vote in DVM governance
+• The address of your cold wallet; only the cold wallet (and importantly, not the voting wallet or any other address) is permissioned to withdraw UMA tokens from the two-key contract
+
+> DANGERIf you do not know exactly why you are setting up a 2-Key contract, then you likely do not need one. Deploying the contract is expensive and unnecessary unless you need to vote with separate hot and cold keys.Voting with a hardware wallet is not a reason that necessitates needing to set up a 2-Key contract. You can likely vote by connecting your hardware wallet to MetaMask or another wallet provider.If you have any doubt about your need for a 2-Key contract, please ask in the UMA Discord before proceeding.
+
+### Prerequisites
+
+• You need ETH in your hot wallet for the initial deployment of the 2-key contract and for submitting all subsequent votes.
+• You need ETH in your cold wallet to make the initial UMA token deposit, and also if you ever want to withdraw tokens from the 2-key contract.
+
+### Instructions to deploy your own 2-key contract
+
+#### Connect
+Navigate to the UMA voter dApp (vote.umaproject.org) and connect your MetaMask hot wallet. This will be your voting wallet going forward.
+
+#### Deploy
+Click on the gear icon on the far right.
+
+In the modal, click Add Cold Wallet Address
+
+Input your cold wallet address and click Save.
+
+#### Verify your deployment was correct
+The following steps help you verify that your two-key contract was deployed correctly and check that the permissions are held by the correct address.
+
+• Copy the 2-key smart contract address (i.e., DesignatedVoting Escrow Account) from the voter dApp and view it on Etherscan
+• Under Read Contract input roleID 0 in function 1. getMember, and click query. Check that the address output matches your cold wallet address.
+• Input roleID 1 in function 1. getMember, and click query. Check that the address output matches your hot wallet address.
+
+#### Voting
+To vote with the 2-key contract, you will need to send UMA tokens to it. After sending UMA tokens to the two-key contract address, you can immediately start voting with your hot keys at the voter dApp. This will exclude you from voting with any additional UMA tokens that are in your hot wallet through the voter dApp.
+
+#### Withdraw tokens
+The following steps let you withdraw UMA tokens from the two-key contract using your cold keys. You will have to withdraw and deploy a new two-key contract if you want to designate a new hot key for voting.
+
+• Navigate to your DesignatedVotingContract on Etherscan
+• Connect your cold wallet by clicking the “Connect to web3” button
+• Use function 11. withdrawErc20
+• Input erc20Address: 0x04fa0d235c4abf4bcf4787af4cf447de572ef828
+• Input the number of tokens that you want to withdraw * 10^18 (for example, if you want to withdraw 1.1 tokens, you should input 1100000000000000000)
+• Click “Write”
+• Confirm the transaction with your cold keys and wait for the transaction to finish mining
+
+Changing the voter address
+
+To change the voter address for a DesignatedVotingContract, you just need to call resetMember(newAddress) with your cold keys (owner address) and pass in the new address that you wish to use as the voter.
+
+/$[PreviousQueries](/resources/subgraph-data/queries)[NextUnsupported Contracts](/resources/unsupported-contracts)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Unsupported Contracts
+
+Source: https://docs.uma.xyz/resources/unsupported-contracts
+Extraction Method: playwright
+
+1. Resources
+
+# Unsupported Contracts
+$Risk Labs/UMA protocol no longer actively supports or improves:
+
+• The Expiring Multi-Party (EMP)
+• The Perpetual Multi-Party
+
+These contracts are open-source code, and anyone is free to use, improve, or fork the code. However note that for these contracts to be safe, it requires a robust system of well capitalized off-chain watchers (liquidator & disputer bots) to continually check that positions are appropriately collateralized, or that positions are not being liquidated unfairly. Anyone using this code in production must ensure that there are well-capitalized liquidators and disputers running at all times; failure to do so could result in a loss of all locked funds. Risk Labs does not and will not run liquidators for these contracts, nor does it give any security assurances about any EMP or Perp contracts.
+
+As always, UMA protocol and Risk Labs will continue to support proposed addition or request of price identifiers for general use including within EMP/Perp contracts.
+
+/$[PreviousVoting with a 2-Key Contract](/resources/voting-with-a-2-key-contract)[NextAdditional Resources](/resources/additional-resources)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Additional Resources
+
+Source: https://docs.uma.xyz/resources/additional-resources
+Extraction Method: playwright
+
+1. Resources
+
+# Additional Resources
+Additional tutorials and resources about UMA that are not featured on this docs site
+
+$Internal Learning Sessions
+
+• Validating an Across v2 Dispute
+• Across v2 Architecture
+• Optimistic Distributor
+• L2 Bridge Architecture
+• How to use Storybook
+• LM 2.0
+• Protected Tokens
+• KPI Options 2.0
+• Optimistic Governance
+• Introduction to using UMA's Optimistic Oracle
+• Introduction to Merkle Roots
+• UMA Call Options
+• Introduction to the LSP
+• Range Tokens
+
+/$[PreviousUnsupported Contracts](/resources/unsupported-contracts)[NextGlossary](/resources/glossary)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Glossary
+
+Source: https://docs.uma.xyz/resources/glossary
+Extraction Method: playwright
+
+1. Resources
+
+# Glossary
+$
+#### Optimistic Oracle
+The "Optimistic Oracle" (OO) allows contracts to quickly request and receive price information. Unlike mechanically restrictive price feed oracles, an optimistic oracle can serve any arbitrary data on-chain.
+
+#### DVM
+The “Data Verification Mechanism” (DVM) is the name of the oracle service provided by UMA. The DVM does not provide an on-chain price feed. Instead, it is only used to resolve disputes of liquidations and to settle synthetic token contracts upon expiration.
+
+### Parameters of a Long Short Pair (LSP) smart contract:
+
+#### Financial Product Library (FPL)
+The financial product libraries are used to transform the value returned by the price identifier into a final settlement value. Financial product libraries can be applied to create different types of financial contracts and payout functions.
+
+Refer to github for a list of deployed financial product libraries for each network. If your desired financial product library is not already deployed, refer here for instructions on deploying and verifying your own financial product library contract.
+
+#### collateralPerPair
+The collateralPerPair parameter determines the amount of collateral required to mint each pair of long and short tokens.
+
+• Example: If a contract uses WETH as collateral and the collateralPerPair parameter is set to 0.25 on deployment, each long and short token that is minted would require 0.25 WETH as collateral.
+
+#### expiryPercentLong
+ExpiryPercentLong is used to determine the redemption rate between long and short tokens. ExpiryPercentLong is a number between 0 and 1, where 0 assigns all collateral to the short tokens and 1 assigns all collateral to the long tokens.
+
+### UMA Product Types:
+
+#### Range Tokens
+Range tokens enable a DAO to use its native token as collateral to borrow funds. At maturity, if the debt is not paid, the range token holder is instead compensated with an amount of the collateral (the native token) using the settlement price of the native token to determine the number of tokens. This is similar to a tokenized convertible debt structure.
+
+#### Success Tokens
+Success tokens offer an alternative way for DAOs to diversify their treasury and sell tokens to investors in an incentive-aligned way. Success tokens are two financial products wrapped into one token: a set amount of a project token which is combined with a covered call option on that token backed by a set amount of the same token.
+
+#### KPI Options
+Key Performance Indicator (KPI) Options are synthetic tokens that will pay out more rewards if a project’s KPI reaches predetermined targets before a given expiry date. Every KPI Option holder has an incentive to improve that KPI because their option will be worth more. This is intended to align individual token holder interests with the collective interests of the protocol.
+
+/$[PreviousAdditional Resources](/resources/additional-resources)[NextLinks](/resources/links)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Links
+
+Source: https://docs.uma.xyz/resources/links
+Extraction Method: playwright
+
+1. Resources
+
+# Links
+$
+#### Links
+You can keep up to date with what is happening with UMA across our various social media platforms and community resources:
+
+• Discord
+• Twitter
+• Discourse
+• Medium
+• YouTube
+• UMAverse
+• UMA Protocol Calendar
+• UMA Press Kit
+
+#### Employment at UMA
+If you are interested in working at UMA, please see our vacancies below. If you know someone that might be a good fit, check out our “talent referral options” program that offers up to 1000 $UMA to anyone who refers suitably qualified candidates for any of our open positions.
+
+• Risk Labs Job Postings
+• "Talent Referral Options" Program
+
+/$[PreviousGlossary](/resources/glossary)[NextUMA TVS Methodology](/resources/uma-tvs-methodology)Last updated 2 months ago
+
+Was this helpful?
+
+================================================================================
+
+# UMA TVS Methodology
+
+Source: https://docs.uma.xyz/resources/uma-tvs-methodology
+Extraction Method: playwright
+
+1. Resources
+
+# UMA TVS Methodology
+$This page outlines UMA’s approach to calculating Total Value Secure or TVS. Calculating TVS is done slightly differently by many projects and popular decentralized statistics projects. At UMA, we pride ourselves on transparency and will always be open about our data calculation methodologies. We are always happy to share the detailed logic for specific queries upon request.
+
+### Methodology
+The UMA TVS calculation follows one major principle: UMA TVS = the total value secured by UMA’s optimistic oracle.
+
+UMA’s TVS consists of various sub components for which we can calculate aggregated USD values at a point in time. We use the DeBank Cloud API and the Web3 Package on Python to achieve this.
+
+We divide this into four subcategories: Optimistic Oracle integrations, oSnap integrations, LSP contracts, and EMP contracts.
+
+#### Optimistic Oracle
+The UMA Optimistic Oracle and dispute arbitration system securely allows for arbitrary types of data to be brought on-chain. UMA’s oracle system provides data for projects including a cross-chain bridge, insurance protocols, custom derivatives and prediction markets.
+
+Each protocol integration requires bespoke logic to calculate the total value secured (TVS). We use one of the following sub-methods to calculate TVS:
+
+• Use the DeBank API to return the total protocol TVL for that protocol’s addressAcross, Cozy Finance, Sherlock, Polymarket
+• Find all the markets and/or subcontracts for which collateral tokens are used for security. Use DeBank to get the USD value for each subcontract at the time of the callFORE Protocol, Index COOP, Y2K Finance
+• Each protocol’s TVS data is then uploaded daily to Dune via the dune.risk_labs.dataset_uma_oo_tvs dataset.
+
+#### oSnap
+oSnap is a governance tool that integrates with SAFE and Snapshot, allowing DAOs to vote on transactions to be executed onchain. The Optimistic Oracle plays a crucial role by determining whether transactions proposed to the SAFE can be executed.
+
+The methodology for calculating oSnap TVS is straightforward. When a DAO integrates their SAFE with oSnap, we use the Debank Pro API to fetch the total balance of the SAFE to attribute to the oSnap TVS. In the event the Safe has control over another contract’s mint function we count the total supply of the tokens that Safe controls.
+
+Some statistics projects, such as DeFi Llama, do not count funds in smart contract wallets, such as Gnosis Safe. However, UMA is securing these funds as we determine the validity of a proposed transaction. For oSnap, protocol native tokens are included in TVS.
+
+We calculate the USD value for a collection of Safe’s on which oSnap has been deployed:
+
+#### Long/Short Pairs (LSP)
+We use a very similar process to the following methodology for calculating the total value locked (TVL) of LSP contracts. We fetch the USD values for the collateral for each LSP contract. This data is made available on Dune via the dune.risk_labs.dataset_uma_oo_tvs dataset.
+
+#### Expiring Multi Party (EMP)
+We use a very similar process to the following methodology for calculating the total value locked (TVL) of EMP contracts. We fetch the USD values for the collateral for each EMP contract. This data is made available on Dune via the dune.risk_labs.dataset_uma_oo_tvs dataset.
+
+### Dashboards
+The UMA team has created two dashboards to showcase our TVS for oSnap and the OO. The wallet balances for this dashboard and retrieved from the DeBank Cloud API and data is refreshed everyday by 7AM UTC.
+
+https://dune.com/risk_labs/osnap-total-value-secured
+
+https://dune.com/risk_labs/uma-total-value-secured
+
+/$[PreviousLinks](/resources/links)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Welcome to UMA
+
+Source: https://docs.uma.xyz/~gitbook/pdf?page=oW8GipCzIDos7DMqwhiu&only=yes&limit=100
+Extraction Method: playwright
+
+[All pages](?limit=100)[Powered by GitBook](https://www.gitbook.com/?utm_source=content&utm_medium=trademark&utm_campaign=KdaoNjf9AzgWFNHyPo5b)1of1$
+# Welcome to UMA
+A decentralized truth machine
+
+An optimistic oracle (OO) that can record any verifiable truth or data onto a blockchain 🔮
+
+UMA is an optimistic oracle and dispute arbitration system that securely allows for arbitrary types of data to be brought onchain. UMA’s oracle system provides verified onchain data for projects including:
+
+1. Crosschain bridge
+2. Prediction markets
+3. Insurance protocols
+4. Custom derivatives
+
+UMA's optimistic oracle (OO) is designed to be modular and extensible with focus on building real-world use cases. Two main versions of the optimistic oracle (OO) are currently live: OOv2 and OOv3. Choosing the right one depends on your use case.
+
+## Core Concepts
+Learn the fundamentals of UMA's optimistic oracle.
+
+[Image: Cover]Optimistic Oracle V2
+
+Build prediction markets and insurance protocols
+
+[Image: Cover]Optimistic Oracle V3
+
+Build data asserters and escalation managers
+
+[Image: Cover]Voting Walkthrough
+
+Learn how to stake tokens, vote, and claim rewards
+
+### Correct Oracle for Your Use Case
+UMA offers OOv2 and OOv3. Based on your idea and product, let's learn which one fits your use case best:
+
+OOv2OOv3Integrations must submit data requests that can then be answered by third-party proposers.
+
+Integrations submit assertions, where they propose data to their own request along with its parameters.
+
+The specific parameters for proposers and disputers to follow must be included in the request.
+
+The challenge period and dispute process remains the same.
+
+Primary use cases: Prediction markets, sports betting applications, and insurance protocols.
+
+Primary use cases: Crosschain infrastructure, content moderation, transaction verification.
+
+We understand that your product needs can be complex and would require a larger discussion on which optimistic oracle version to use. Feel free to reach out to us here and get help.
+
+## Developer Quickstart
+Having decided the correct optimistic oracle for your use case, let's now dive deeper into how you can ship apps powered by verifiable onchain truth using UMA's optimistic oracle.
+
+OOv2OOv2 prioritizes protocols that need third-parties to propose answers to data requests.
+
+Here are some app guides to help you build on UMA OOv2:
+
+[Image: Cover]Prediction Market
+
+Use OOv2 to identify and settle real-world events in prediction markets.
+
+[Image: Cover]Insurance
+
+Use OOv2 to verify and resolve claims in insurance applications.
+
+OOv3OOv3 prioritizes protocols that simply needs asserted data to be verified.
+
+Here are some app guides to help you build on UMA OOv3:
+
+[Image: Cover]Data Asserter
+
+Use OOv3 to asserts arbitrary offchain data onchain through flexible assertions
+
+[Image: Cover]Escalation Managers
+
+Use OOv3 to enable modular functionality via custom escalation managers
+
+## Community
+The UMA token secures UMA’s optimistic oracle through decentralized governance and economic guarantees against corruption. Token holders vote on upgrades, price requests, and disputes, earning rewards for honest participation.
+
+UMA Improvement Proposals (UMIPs) are design documents used to propose changes to the UMA ecosystem. They are an important part of UMA's governance processes.
+
+The UMA DAO accepts proposals for onchain actions that require tokenholders approval. An example would be a request for funding from the UMA treasury.
+
+[Image: Cover]Governance
+
+Learn about UMA token, UMIPs and voting on UMA's DVM
+
+[Image: Cover]UMIP Process
+
+Learn how UMIPs propose changes to the UMA Ecosystem
+
+[Image: Cover]DAO Proposals
+
+Learn how you can submit onchain proposals to the UMA Ecosystem
+
+## Resources and Support
+We request all community members and developers to join our discord server and gain instant help on any issues they face while voting or submitting proposals to UMA.
+
+You can find more support resources here.
+
+The security of our protocol is extremely crucial. If you notice any bugs in the protocol, please report them here. You can also find details of our audits here.
+
+/$$/$$/$(self.__next_f=self.__next_f||[]).push([0])self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[47132,[],\"\"]\n3:I[75082,[],\"\"]\n6:I[50700,[],\"MetadataBoundary\"]\n8:I[50700,[],\"OutletBoundary\"]\nb:I[87748,[],\"AsyncMetadataOutlet\"]\nd:I[50700,[],\"ViewportBoundary\"]\nf:I[87563,[\"4219\",\"static/chunks/app/global-error-6ba4cc308476e045.js\"],\"default\"]\n10:\"$Sreact.suspense\"\n11:I[87748,[],\"AsyncMetadata\"]\n:HC[\"https://static-2v.gitbook.com\",\"\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/610bef761aaaa0b8.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/a40b68df878fd408.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/e4670420fc569cb1.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/a73ed85726fb0435.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/044e2992d9ef36c6.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/c511dcbb282ef6ae.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/11b085092f7ab861.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/8037b62836803760.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/53ba230a3ad5cee2.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/95b358fb5c9305a3.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/c2fc55a2f6ac227d.css\",\"style\"]\n:HL[\"https://static-2v.gitbook.com/_next/static/css/4af9aafd612346fe.css\",\"style\"]\n"])self.__next_f.push([1,"0:{\"P\":null,\"b\":\"A1NsAaB30xOimacK6Mszs\",\"p\":\"https://static-2v.gitbook.com\",\"c\":[\"\",\"url\",\"docs.uma.xyz\",\"~gitbook\",\"pdf?page=oW8GipCzIDos7DMqwhiu\u0026only=yes\u0026limit=100\"],\"i\":false,\"f\":[[[\"\",{\"children\":[\"sites\",{\"children\":[\"dynamic\",{\"children\":[[\"mode\",\"url-host\",\"d\"],{\"children\":[[\"siteURL\",\"docs.uma.xyz%2F\",\"d\"],{\"children\":[[\"siteData\",\"(apiToken%3AeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjb250ZW50X2M3MTMxNDE2YjBiMWEyNWExYTNkYTZmNDA5NmUyMWQ2YzRlMmZmNzUiLCJ0YXJnZXQiOiJjb250ZW50Iiwia2luZCI6InNpdGUiLCJvcmdhbml6YXRpb24iOiJNWjA2Wjd1Y3BKdFRPNDZoVVVRciIsInNwYWNlcyI6WyJLZGFvTmpmOUF6Z1dGTkh5UG81YiJdLCJzaXRlIjoic2l0ZV9wNEVUbyIsInNpdGVTcGFjZSI6InNpdGVzcF9paGFzRiIsInNwYWNlIjoiS2Rhb05qZjlBemdXRk5IeVBvNWIiLCJyYXRlTGltaXRNdWx0aXBsaWVyIjoxMDAwMDAwLCJpYXQiOjE3NTE1MDA4MDAsImV4cCI6MTc1MjEwNTkwMH0.TvRyhZnmD4CyRzYK_L1nqb4PIUm2T29EzXaM5r_b9Ik%2CbasePath%3A%2F%2CimagesContextId%3Adocs.uma.xyz%2Corganization%3AMZ06Z7ucpJtTO46hUUQr%2Csite%3Asite_p4ETo%2CsiteBasePath%3A%2F%2CsiteSpace%3Asitesp_ihasF%2Cspace%3AKdaoNjf9AzgWFNHyPo5b)\",\"d\"],{\"children\":[\"~gitbook\",{\"children\":[\"pdf\",{\"children\":[\"__PAGE__?{\\\"page\\\":\\\"oW8GipCzIDos7DMqwhiu\\\",\\\"only\\\":\\\"yes\\\",\\\"limit\\\":\\\"100\\\"}\",{}]},\"$undefined\",\"$undefined\",true]}]}]}]}]}]}]}],[\"\",[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":[[[\"$\",\"title\",null,{\"children\":\"403: This page could not be accessed.\"}],[\"$\",\"div\",null,{\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:style\",\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style\",\"children\":403}],[\"$\",\"div\",null,{\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style\",\"children\":[\"$\",\"h2\",null,{\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style\",\"children\":\"This page could not be accessed.\"}]}]]}]}]],[]],\"unauthorized\":[[[\"$\",\"title\",null,{\"children\":\"401: You're not authorized to access this page.\"}],[\"$\",\"div\",null,{\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:style\",\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style\",\"children\":401}],[\"$\",\"div\",null,{\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style\",\"children\":[\"$\",\"h2\",null,{\"style\":\"$0:f:0:1:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style\",\"children\":\"You're not authorized to access this page.\"}]}]]}]}]],[]]}]]}],{\"children\":[\"sites\",[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[\"dynamic\",[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"mode\",\"url-host\",\"d\"],[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"siteURL\",\"docs.uma.xyz%2F\",\"d\"],[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"siteData\",\"(apiToken%3AeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjb250ZW50X2M3MTMxNDE2YjBiMWEyNWExYTNkYTZmNDA5NmUyMWQ2YzRlMmZmNzUiLCJ0YXJnZXQiOiJjb250ZW50Iiwia2luZCI6InNpdGUiLCJvcmdhbml6YXRpb24iOiJNWjA2Wjd1Y3BKdFRPNDZoVVVRciIsInNwYWNlcyI6WyJLZGFvTmpmOUF6Z1dGTkh5UG81YiJdLCJzaXRlIjoic2l0ZV9wNEVUbyIsInNpdGVTcGFjZSI6InNpdGVzcF9paGFzRiIsInNwYWNlIjoiS2Rhb05qZjlBemdXRk5IeVBvNWIiLCJyYXRlTGltaXRNdWx0aXBsaWVyIjoxMDAwMDAwLCJpYXQiOjE3NTE1MDA4MDAsImV4cCI6MTc1MjEwNTkwMH0.TvRyhZnmD4CyRzYK_L1nqb4PIUm2T29EzXaM5r_b9Ik%2CbasePath%3A%2F%2CimagesContextId%3Adocs.uma.xyz%2Corganization%3AMZ06Z7ucpJtTO46hUUQr%2Csite%3Asite_p4ETo%2CsiteBasePath%3A%2F%2CsiteSpace%3Asitesp_ihasF%2Cspace%3AKdaoNjf9AzgWFNHyPo5b)\",\"d\"],[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[\"~gitbook\",[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[\"pdf\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/610bef761aaaa0b8.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"1\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/a40b68df878fd408.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"2\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/e4670420fc569cb1.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"3\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/a73ed85726fb0435.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"4\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/044e2992d9ef36c6.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"5\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/c511dcbb282ef6ae.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"6\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/11b085092f7ab861.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"7\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/8037b62836803760.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"8\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/53ba230a3ad5cee2.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"9\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/95b358fb5c9305a3.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"10\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/c2fc55a2f6ac227d.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"11\",{\"rel\":\"stylesheet\",\"href\":\"https://static-2v.gitbook.com/_next/static/css/4af9aafd612346fe.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]],\"$L4\"]}],{\"children\":[\"__PAGE__\",[\"$\",\"$1\",\"c\",{\"children\":[\"$L5\",[\"$\",\"$L6\",null,{\"children\":\"$L7\"}],null,[\"$\",\"$L8\",null,{\"children\":[\"$L9\",\"$La\",[\"$\",\"$Lb\",null,{\"promise\":\"$@c\"}]]}]]}],{},null,false]},null,false]},null,false]},null,false]},null,false]},null,false]},null,false]},null,false]},null,false],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$1\",\"KoNa80VRN_eFOAlD6u8v1\",{\"children\":[[\"$\",\"$Ld\",null,{\"children\":\"$Le\"}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],null]}],false]],\"m\":\"$undefined\",\"G\":[\"$f\",[]],\"s\":false,\"S\":false}\n"])self.__next_f.push([1,"7:[\"$\",\"$10\",null,{\"fallback\":null,\"children\":[\"$\",\"$L11\",null,{\"promise\":\"$@12\"}]}]\na:null\ne:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n9:null\n"])self.__next_f.push([1,"12:{\"metadata\":[[\"$\",\"title\",\"0\",{\"children\":\"UMA Documentation\"}],[\"$\",\"meta\",\"1\",{\"name\":\"robots\",\"content\":\"noindex, nofollow\"}]],\"error\":null,\"digest\":\"$undefined\"}\nc:{\"metadata\":\"$12:metadata\",\"error\":null,\"digest\":\"$undefined\"}\n"])self.__next_f.push([1,"13:I[58132,[\"867\",\"static/chunks/867-24cb2174dbfc1c26.js\",\"7582\",\"static/chunks/7582-0da0a63f7ca1b2dd.js\",\"907\",\"static/chunks/907-5b0a12ad81ff99a0.js\",\"4856\",\"static/chunks/4856-81284dbb4abc4d90.js\",\"4255\",\"static/chunks/app/sites/dynamic/%5Bmode%5D/%5BsiteURL%5D/%5BsiteData%5D/~gitbook/pdf/page-a99c65f012149754.js\"],\"Icon\"]\n14:I[13424,[\"867\",\"static/chunks/867-24cb2174dbfc1c26.js\",\"7582\",\"static/chunks/7582-0da0a63f7ca1b2dd.js\",\"907\",\"static/chunks/907-5b0a12ad81ff99a0.js\",\"4856\",\"static/chunks/4856-81284dbb4abc4d90.js\",\"4255\",\"static/chunks/app/sites/dynamic/%5Bmode%5D/%5BsiteURL%5D/%5BsiteData%5D/~gitbook/pdf/page-a99c65f012149754.js\"],\"PrintButton\"]\n15:I[91365,[\"867\",\"static/chunks/867-24cb2174dbfc1c26.js\",\"7582\",\"static/chunks/7582-0da0a63f7ca1b2dd.js\",\"907\",\"static/chunks/907-5b0a12ad81ff99a0.js\",\"4856\",\"static/chunks/4856-81284dbb4abc4d90.js\",\"4255\",\"static/chunks/app/sites/dynamic/%5Bmode%5D/%5BsiteURL%5D/%5BsiteData%5D/~gitbook/pdf/page-a99c65f012149754.js\"],\"PageControlButtons\"]\n16:I[9443,[\"867\",\"static/chunks/867-24cb2174dbfc1c26.js\",\"7582\",\"static/chunks/7582-0da0a63f7ca1b2dd.js\",\"907\",\"static/chunks/907-5b0a12ad81ff99a0.js\",\"4856\",\"static/chunks/4856-81284dbb4abc4d90.js\",\"4255\",\"static/chunks/app/sites/dynamic/%5Bmode%5D/%5BsiteURL%5D/%5BsiteData%5D/~gitbook/pdf/page-a99c65f012149754.js\"],\"Link\"]\n"])self.__next_f.push([1,"5:[\"$\",\"div\",null,{\"className\":\"print-mode\",\"children\":[[\"$\",\"div\",null,{\"className\":\"fixed left-12 top-12 print:hidden z-50\",\"children\":[\"$\",\"a\",null,{\"title\":\"Go back to content\",\"href\":\"https://docs.uma.xyz\",\"className\":\"flex flex-row items-center justify-center text-sm text-tint hover:text-primary p-4 rounded-full bg-white shadow-sm hover:shadow-md border-slate-300 border\",\"children\":[\"$\",\"$L13\",null,{\"icon\":\"arrow-left\",\"className\":\"size-6\"}]}]}],[\"$\",\"div\",null,{\"className\":\"fixed right-12 top-12 print:hidden z-50\",\"children\":[\"$\",\"$L14\",null,{\"title\":\"Print or Save as PDF\",\"className\":\"flex flex-row items-center justify-center text-sm text-tint hover:text-primary p-4 rounded-full bg-white shadow-sm hover:shadow-md border-slate-300 border\",\"children\":[\"$\",\"$L13\",null,{\"icon\":\"print\",\"className\":\"size-6\"}]}]}],[\"$\",\"$L15\",null,{\"params\":{\"limit\":100,\"page\":\"oW8GipCzIDos7DMqwhiu\",\"only\":true},\"pageIds\":[[\"oW8GipCzIDos7DMqwhiu\",\"pdf-page-oW8GipCzIDos7DMqwhiu\"]],\"total\":1,\"trademark\":[\"$\",\"$L16\",null,{\"target\":\"_blank\",\"href\":\"https://www.gitbook.com/?utm_source=content\u0026utm_medium=trademark\u0026utm_campaign=KdaoNjf9AzgWFNHyPo5b\",\"className\":\"text-sm font-semibold text-tint flex flex-row items-center px-5 py-4 sidebar-filled:px-3 sidebar-filled:page-no-toc:lg:px-5 rounded-lg straight-corners:rounded-none circular-corners:rounded-2xl hover:bg-tint hover:text-tint-strong ring-2 lg:ring-1 ring-inset ring-tint-subtle transition-colors pointer-events-auto\",\"insights\":{\"type\":\"trademark_click\",\"placement\":\"pdf\"},\"children\":[[\"$\",\"$L13\",null,{\"icon\":\"gitbook\",\"className\":\"size-5 shrink-0\"}],[\"$\",\"span\",null,{\"className\":\"ml-3\",\"children\":\"Powered by GitBook\"}]]}]}],null,[[\"$\",\"$10\",\"oW8GipCzIDos7DMqwhiu\",{\"fallback\":[\"$\",\"div\",null,{\"id\":\"pdf-page-oW8GipCzIDos7DMqwhiu\",\"className\":\"my-11 print:my-0 mx-auto max-w-4xl w-full p-12 print:p-0 shadow-xl print:shadow-none rounded-sm bg-white min-h-[29.7cm] print:min-h-0 break-before-page break-anywhere\",\"children\":[\"$\",\"p\",null,{\"children\":\"Loading...\"}]}],\"children\":\"$L17\"}]]]}]\n"])self.__next_f.push([1,"19:I[18003,[\"867\",\"static/chunks/867-24cb2174dbfc1c26.js\",\"7582\",\"static/chunks/7582-0da0a63f7ca1b2dd.js\",\"907\",\"static/chunks/907-5b0a12ad81ff99a0.js\",\"4856\",\"static/chunks/4856-81284dbb4abc4d90.js\",\"4255\",\"static/chunks/app/sites/dynamic/%5Bmode%5D/%5BsiteURL%5D/%5BsiteData%5D/~gitbook/pdf/page-a99c65f012149754.js\"],\"IconsProvider\"]\n1a:I[20310,[\"867\",\"static/chunks/867-24cb2174dbfc1c26.js\",\"7582\",\"static/chunks/7582-0da0a63f7ca1b2dd.js\",\"907\",\"static/chunks/907-5b0a12ad81ff99a0.js\",\"4856\",\"static/chunks/4856-81284dbb4abc4d90.js\",\"4255\",\"static/chunks/app/sites/dynamic/%5Bmode%5D/%5BsiteURL%5D/%5BsiteData%5D/~gitbook/pdf/page-a99c65f012149754.js\"],\"ClientContexts\"]\n18:T2bca,"])self.__next_f.push([1,"\n                    :root {\n                        --primary-1: 255 255 255; --contrast-primary-1: 29 29 29;\n--primary-2: 255 247 246; --contrast-primary-2: 29 29 29;\n--primary-3: 255 242 240; --contrast-primary-3: 29 29 29;\n--primary-4: 255 235 232; --contrast-primary-4: 29 29 29;\n--primary-5: 255 227 223; --contrast-primary-5: 29 29 29;\n--primary-6: 255 217 212; --contrast-primary-6: 29 29 29;\n--primary-7: 255 202 196; --contrast-primary-7: 29 29 29;\n--primary-8: 250 186 180; --contrast-primary-8: 29 29 29;\n--primary-9: 251 76 76; --contrast-primary-9: 255 255 255;\n--primary-10: 219 40 49; --contrast-primary-10: 255 255 255;\n--primary-11: 153 90 85; --contrast-primary-11: 255 255 255;\n--primary-12: 38 25 24; --contrast-primary-12: 255 255 255;\n--primary-original: 251 76 76; --contrast-primary-original: 255 255 255;\n                        --tint-1: 255 255 255; --contrast-tint-1: 29 29 29;\n--tint-2: 251 249 249; --contrast-tint-2: 29 29 29;\n--tint-3: 250 246 246; --contrast-tint-3: 29 29 29;\n--tint-4: 247 241 240; --contrast-tint-4: 29 29 29;\n--tint-5: 243 235 234; --contrast-tint-5: 29 29 29;\n--tint-6: 237 227 226; --contrast-tint-6: 29 29 29;\n--tint-7: 225 214 213; --contrast-tint-7: 29 29 29;\n--tint-8: 214 201 200; --contrast-tint-8: 29 29 29;\n--tint-9: 157 123 120; --contrast-tint-9: 255 255 255;\n--tint-10: 145 112 109; --contrast-tint-10: 255 255 255;\n--tint-11: 120 107 105; --contrast-tint-11: 255 255 255;\n--tint-12: 31 28 28; --contrast-tint-12: 255 255 255;\n--tint-original: 120 120 120; --contrast-tint-original: 255 255 255;\n                        --neutral-1: 255 255 255; --contrast-neutral-1: 29 29 29;\n--neutral-2: 250 250 250; --contrast-neutral-2: 29 29 29;\n--neutral-3: 247 247 247; --contrast-neutral-3: 29 29 29;\n--neutral-4: 242 242 242; --contrast-neutral-4: 29 29 29;\n--neutral-5: 237 237 237; --contrast-neutral-5: 29 29 29;\n--neutral-6: 229 229 229; --contrast-neutral-6: 29 29 29;\n--neutral-7: 217 217 217; --contrast-neutral-7: 29 29 29;\n--neutral-8: 204 204 204; --contrast-neutral-8: 29 29 29;\n--neutr

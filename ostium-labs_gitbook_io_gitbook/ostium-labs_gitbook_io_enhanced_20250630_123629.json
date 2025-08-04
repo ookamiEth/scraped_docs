@@ -1,0 +1,571 @@
+{
+  "metadata": {
+    "platform": "gitbook",
+    "confidence": 1.0,
+    "extraction_method": "playwright",
+    "component_types": [],
+    "completeness_score": 0.97,
+    "scraping_duration": 112.25,
+    "timestamp": "2025-06-30 12:36:29",
+    "source_url": "https://ostium-labs.gitbook.io",
+    "total_pages": 31,
+    "successful_pages": 30,
+    "failed_pages": 1
+  },
+  "navigation": {
+    "structure": [
+      {
+        "title": "👋Welcome to Ostium",
+        "url": "https://ostium-labs.gitbook.io",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "💲Fee Breakdown",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/fee-breakdown",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "💾Glossary",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/getting-started/glossary",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "🎯Introduction: Our Thesis",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/getting-started/introduction-our-thesis",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "👁️Overview",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/getting-started/overview",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Disclaimer",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/legal/disclaimer",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Terms of Use",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/legal/terms-of-use",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "📘Closing Trades",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/closing-trades",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "🥅Holding Trades",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/holding-trades",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Funding Rate",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/holding-trades/funding-rate",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Rollover Fee",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/holding-trades/rollover-fee",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "📖Opening Trades",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/opening-trades",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "📁Order Types",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/order-types",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "🏍️Overview",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/overview",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "📹Step-By-Step Tutorial",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Closing a Trade",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/closing-a-trade",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Connecting to Ostium",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/connecting-to-ostium",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Editing a Trade",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/editing-a-trade",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Fund Wallet/Account",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/fund-wallet-account",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Opening a Trade",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/opening-a-trade",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "💰Economic Audit",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/security/economic-audit",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "🔐Smart Contract Audits",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/security/smart-contract-audits",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "💦Liquidity Buffer",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/liquidity-buffer",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "📊Market Making Vault",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Deposit",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault/deposit",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "OLP token",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault/olp-token",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Withdraw",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault/withdraw",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "🏦Overview",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/overview",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "⁉️Risks",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/risks",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "📈Stocks: Day Trading",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/stocks-day-trading",
+        "level": 0,
+        "children": []
+      }
+    ],
+    "total_pages": 30,
+    "discovery_method": "multi_strategy"
+  },
+  "content": {
+    "pages": [
+      {
+        "title": "👋Welcome to Ostium",
+        "url": "https://ostium-labs.gitbook.io",
+        "level": 0,
+        "components": [],
+        "raw_content": "[Image: Page cover image]\n# 👋Welcome to Ostium\n$\n## What is Ostium?\nThe Ostium Protocol is an open-sourced, decentralised exchange on Ethereum Layer 2 Arbitrum, enabling transparent and non-custodial perpetuals exposure to Real World Assets. More specifically, Ostium is building decentralized trading infrastructure to allow you to trade any asset like a perp – all fully onchain.\n\nUsers of the Ostium Protocol can:\n\n• Trade perpetuals on Forex, Commodities, Indices, and blue-chip Crypto assets\n• Deposit stablecoins to provide liquidity to the protocol\n• Contribute to our community and provide product feedback through our open forums\n\n## Protocol, Interface, Labs​\nAs others have done, we'll begin by clarifying the distinctions between the different areas of \"Ostium.\"\n\n• Ostium Labs: The company developing the Ostium protocol.\n• The Ostium Protocol: A suite of smart contracts that together enable synthetic on-chain price exposure to off-chain assets via oracle price feeds, facilitate peer-to-peer market making.\n• The Ostium Interface: A web interface that allows for easy interaction with the Ostium protocol. The interface is only one of many ways one may interact with the Ostium protocol.\n• Ostium Governance: While Ostium has yet to formally launch governance, community participation is paramount to the protocol's success and efforts are underway to enable a gradual transition towards increasingly community-led governance. This governance will play a critical role in the long-term development and success of the Ostium protocol.\n\n## A Guide to Our Documentation\nWe invite existing and prospective users to read our documentation here to gain an intuitive understanding of the protocol's mission, features, and underlying architecture. This hub will continue to evolve as further technical detail is shared in the coming months, containing a more detailed guide to our mechanism design, the assumptions underlying that design, and our smart contract architecture.\n\n/$[NextOverview](/ostium-docs/getting-started/overview)Last updated 8 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "👁️Overview",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/getting-started/overview",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Getting Started\n\n# 👁️Overview\nDecentralized trading infrastructure to allow you to trade anything like a perp.\n\n$\n### At a high level, the Ostium protocol features:\nVirtual Exposure. The Ostium Protocol enables onchain price exposure to a suite of Real World Assets, beginning with forex, commodities, indices, and blue-chip crypto assets. Ostium is not a tokenization protocol minting off-chain backed equivalents of non-crypto assets (e.g., ERC-20 tokens representing treasury bonds) but rather an application enabling virtual price exposure, entirely onchain, to these assets. This system is facilitated by the exchange of stablecoins between traders and liquidity providers and the use of high-speed oracles for asset pricing.\n\nShared Liquidity Layer & Dual Vault Structure. A Liquidity Buffer settles trades, accruing value when net trader PnL is negative and depleting in value with net trader PnL is positive. Market Making Vault Liquidity Providers (\"LPs\") act as counterparties during periods of imbalance in Long and Short trader Open Interest (\"OI\") and/or depletion in the value of the Liquidity Buffer. In contrast to standard Automated Market Makers, in which LPs take on Impermanent Loss risk, LPs in Ostium's liquidity layer provide capital that, under certain circumstances, takes on temporary trader PnL risk. Protocol fee structure, however, in particular a non-linear Funding Fee that increases convexly as utilized OI nears its limits (see here), is designed to minimize both the duration and magnitude of LP risk exposure resulting from OI imbalance. LPs are rewarded for this risk through a portion of trading fees accrued from trading activity. Together, these two capital pools (Liquidity Buffer + Market Making Vault) compose a Shared Liquidity Layer (\"SLL\").\n\nOracle Pricing at Position Open. Pricing at trader position opening is determined via Ostium's RWA oracle infrastructure (operated by Stork Network) or Chainlink low-latency oracle feeds, depending on the asset (RWA vs. crypto). Both feed networks update on a roughly sub-second basis, reporting prices pulled via a combination of sources from the traditional markets for off-chain assets.\n\nAutomations: Liquidations, Stop and Limit Orders. Asset price tracking required to determine when Liquidations, Stop and Limit orders should be executed, as well as the execution of these transactions themselves, are performed by either Chainlink Automations and Gelato Functions, depending on the asset. In contrast to protocol-run automations, these services allow for more decentralized and reliable execution, as well as more predictable pricing for users.\n\nRisk-Adjusted Fee Structure. To capture and minimize the risk an open position poses to the Shared Liquidity Layer (SLL) via directional exposure, traders are subject to variable fees that compound per block.\n\n• Funding Fees vary as a function of the skew or imbalance in OI for a particular asset, which exposes the SLL to counterparty risk. This fee increases non-linearly with imbalance to encourage arbitrageurs to take the more \"unpopular\" side of a trade.\n• Volatility Fees vary as a function of the time-weighted recent volatility of the underlying asset, and are charged on a trader's entire position size to reflect the leverage levels of a trader's position. This fee captures the greater risk of future increases in OI imbalance, which scales with asset volatility.\n• Conditional Opening Fees. To further incentivize closing of Open Interest imbalances, traders are subject to differential opening fees depending on their categorization as virtual makers or takers. Low leverage (1-20x) “counter-trades” that decrease OI imbalance are subject to reduced maker fees; all other trade types (high leverage and/or increasing OI imbalance) are subject to higher taker fees.\n\n/$[PreviousWelcome to Ostium](/ostium-docs)[NextIntroduction: Our Thesis](/ostium-docs/getting-started/introduction-our-thesis)Last updated 8 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "🎯Introduction: Our Thesis",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/getting-started/introduction-our-thesis",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Getting Started\n\n# 🎯Introduction: Our Thesis\nWhy Ostium? In this section, we take a step back and outline key trends in the perpetuals and onchain trading space before diving into how – and why – Ostium fits in.\n\n$\n### A Changing Macro Paradigm\n\n• The pandemic and resulting massive liquidity injection, inflation shock, and aggressive Central Bank interest rate reaction ruptured the market trends of the prior 15 years. Supply chain disruptions, geopolitical uncertainty, and dramatic commodity price shocks further cemented that change. The infinite-money, zero interest rate, large tech stock market hyper-dominance days are over (for now).\n• This change has had several important impacts on non-institutional trading activity:\n\n1. Increased awareness and trading of macro events like interest rate policy, CPI prints, and geopolitical events, rather than near-exclusive focus on internal asset class or asset-specific dynamics.\n2. Demand for diversification. From multi-year highs in micro commodity contract volumes to fractionalized fine wines and Private Equity exposure, younger generations in particular are moving away from vanilla 60/40 stock/bond portfolio construction and driving demand for newer alternative asset classes.\n3. More retail trading. The first wave of market democratization, enabled by no-fee trades and fractional equity ownership on platforms like Robinhood, facilitated a rapid rise in individual stock ownership and trading, turbocharged by liquidity injections pumping asset prices.\n\n• We expect points 2) and 3) to act complementarily going forward, with the next wave of market participation driven on the demand side by appetite for alternative assets and on the supply side by technological advances enabling cheaper, faster, and more fractionalized access to these very assets.\n• These trends also appear fractal, mirrored in many ways within the onchain ecosystem. CPI print days consistently see outsized BTC & ETH volumes. There has been a rapid rise in infrastructural support for and onchain TVL into alternative, non-crypto native assets like tokenized Treasurys and gold.\n\n### On-Chain Finance: Recent Trends & a Return to Fundamentals\n\n• CEX vs. DEX. If there's been one major takeaway and positive spillover effect from the 2023 turmoil in the centralized exchange space, it's the return to fundamentals. Our conviction has never been higher in the mandate for the decentralized, programmatic, and permissionless trading that DEXes enable. Spot. Price discovery is increasingly happening on DEXes. Swaps volume on Uniswap overtook Coinbase in daily volume in Q1 of 2023.Perpetuals. The past year has seen the first signs of this trend echoed in the perpetuals space. Leading perp DEXes have seen continued growth in volumes, with chains like Arbitrum emerging as a laboratory for DeFi innovation with a proliferation of new perpetuals protocols.\n• Innovations in Perp DEX Architecture. The growth in onchain perps has been turbocharged by innovations in both protocol architecture and in the infrastructure these exchanges are powered by (e.g. oracles, chains with improved throughput & transaction costs). While hybrid models are increasingly popular (e.g., Drift), perpetuals DEX models can be grouped into three main categories:AMM/vAMMs. At a high level, AMMs use a liquidity pool of two assets valued relative to one another, with the price varying along a pricing curve (e.g., x*y=k) as assets are traded in the pool. While initially designed for swaps, the model has been adapted to leveraged trading of perpetuals by protocols like Perp Protocol. However, pure AMM models face liquidity constraints for leveraged products that have historically created a natural cap on leverage that can be offered and are best suited to the exchange of ERC-20 tokens representing the underlying assets. Overall, this makes the design less than ideal for Real World Assets that both currently have no tokenized onchain equivalent and are less volatile than most crypto assets and thus typically traded at high leverage levels.Order Books. Most traditional markets operate using an order book to match buyers and sellers of an asset. However, few chains currently support the throughput required to conduct large-scale order matching entirely onchain. Due to these infrastructural constraints, the majority of order book-based DEXes conduct order-matching off-chain (e.g. dYdX). Running core components of DEX architecture off-chain both i) creates centralization risk and ii) creates excess reliance on a small number of market makers for good pricing and execution for users. Pool-based perpetuals. Much of the recent growth in onchain perpetuals has been driven by innovation in and adoption of this model.  Pool-based perps aggregate liquidity, typically into a single pool, in which LPs act as counterparties to trader PnL during periods of imbalance in Open Interest. Pricing at position open is determined via oracles, which feed in spot reference price data, effectively outsourcing price discovery at open to markets with greater liquidity. Compounding fees accrued during the lifetime of a position minimize the risk traders pose to LPs. While this model faces drawbacks – LPs run the risk of directional exposure and oracle pricing under conditions of low reference market liquidity can create the opportunity for negative EV arbitrage – it has many advantages. In particular, pool-based perps i) minimize liquidity fragmentation and ii) have the potential to enable price exposure to off-chain assets with no tokenized onchain equivalent, given pricing is determined entirely via oracles. To read more about our definition of this model, consult section 1.1 of our research article on pool-based perpetuals DEXes here.\n\n### The Search For Onchain Diversification\n\n• With the worst depths of the bear market behind us and a rise in institutional acceptance – and adoption – of crypto with recent spot ETF approvals, it's worth reflecting both on 1) what aspects of the stack showed resilience through the bear and 2) what crypto's increasing intertwinement with traditional markets means for the path ahead for DeFi. Stablecoins showed remarkable resilience throughout the bear market, with both increased adoption in emerging economies and a stable market cap during a tumultuous time.While recent focus has been on crypto integration into TradFi (e.g. Bitcoin ETF on Fidelity), we expect integration to grow dramatically in both directions through increased TradFi integration into crypto rails (e.g. stablecoins, tokenized equities). Fulfilling crypto’s promise as a technology will mean using blockchains as a financial settlement layer for all sorts of assets – not just crypto-native assets.In general, this means capital has and will increasingly remain onchain through market cycles, even when token holders de-risk into less volatile assets, propelled by stablecoin adoption, improved crypto UX, and onchain diversification opportunities into un- or less-correlated Real World Assets.\n• While the direction the space is going is clear, opportunities to diversify onchain into a broader set of assets not native to the blockchain still remain few and far between today. Tokenization has made inroads, particularly in the Treasury space as demand for stable yields has risen through the bear market. Aside from Treasurys, however, asset tokenization remains in its early days as legal and technical tokenization standards remain in flux.Further, a majority of tokenized assets – in particular yield-bearing government bonds – naturally cater to a user base of long-term holders, rather than traders. This is despite the popularity and generally greater prevalence of short-and mid-term trading behavior in crypto through e.g. leveraged perps than in most traditional asset classes. In other words: while crypto trading infrastructure disproportionately serves traders rather than long-term holders, the RWAs currently being onboarded into our ecosystem via tokenization disproportionately serve holders rather than traders.\n• Thus: the space for a trader-focused Real World Asset platform is wide open.\n\n### Enter Ostium\n\n• The Ostium Protocol is a set of smart contracts enabling onchain price exposure to off-chain Real World Assets via synthetic perps.\n• We contend the best way to serve demand today among onchain traders for leveraged, short- and mid-term price exposure to RWAs is via oracle-based perpetuals.\n• These can be onboarded onchain directly with fewer upfront logistical hurdles and more nimble technical infrastructure than tokenized assets. RWA perpetuals require a high-fidelity, low-latency oracle price feed for the asset and a liquid exchange venue designed to safely and programmatically support the unique features of most RWAs (e.g., market closures, contract rollovers).\n• While at genesis the protocol will only support stablecoin deposits and trading collateral, our vision is to ultimately act as a nexus, uniting the \"holder\" and \"trader\" RWA user base by supporting collateral and vault deposits of the tokenized equivalents of listed perpetuals. For instance, the XAU/USD (gold) perpetuals market would support PAXG (Paxos Gold), XAUT (Tether Gold) or equivalent collateral deposits; the XAG/USD (silver) perpetuals market tokenized silver, etc.\n\n/$[PreviousOverview](/ostium-docs/getting-started/overview)[NextGlossary](/ostium-docs/getting-started/glossary)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "💾Glossary",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/getting-started/glossary",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Getting Started\n\n# 💾Glossary\nDefinition of terms used in documentation.\n\n$\n• Liquidity Providers (\"LPs\"). Users providing liquidity to the protocol as peer-to-pool market makers and acting as counterparties to traders' net PnL.\n• Open Interest (\"OI\"). The total cumulative position size across traders allowed for a particular side (long/short) on a particular asset.\n• Open Interest Imbalance (\"OI Imbalance\"). The difference between long and short OI.\n• Open Interest Skew (\"OI Skew\"). OI skew can either be long (OI long>OI short) or short (OI long<OI short).\n• Ostium Liquidity Provider token (\"OLP token\"). An LP's share in the LP Market Making Vault, which accrues rewards directly into the token value.\n• Perpetuals (\"Perps\"). An onchain primitive enabling price exposure to an asset without underlying ownership thereof. Stated otherwise, a non-expiring future who's cost of holding is governed by a funding rate.\n• Position Size. The total notional exposure of a trader's position: Collateral x Leverage.\n• Profit and Loss (\"PnL\"). Total gains and losses incurred by the position over a specific period. A positive or negative PnL yield a profit or a loss, respectively.\n• Real World Assets (\"RWAs\"). A catch-all term used by crypto natives to refer to the universe of tradable assets not native to the blockchain.\n• Shared Liquidity Layer (\"SLL\"). The combined liquidity across both vault structures (buffer and vault) that serves to settle trader PnL and accrues trading fee rewards.\n\n/$[PreviousIntroduction: Our Thesis](/ostium-docs/getting-started/introduction-our-thesis)[NextOverview](/ostium-docs/ostium-trading-engine/overview)Last updated 12 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "🏍️Overview",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/overview",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n\n# 🏍️Overview\nOstium provides exposure to crypto and Real World Assets through synthetic perpetuals, which require the coordination of complex protocol interactions and optimized fee structuring.\n\n$Ostium enables traders to take on long or short, leveraged, virtual price exposure to a variety of underlying assets. The protocol enables this by coordinating interaction between Traders, Liquidity Providers, and Protocol Services:\n\n• Traders, who are exposed to price variation and PnL changes as a function of their positions;\n• Liquidity Providers, who supply capital to the Market Making Vault, ensuring the ability to settle any positive PnL trades if the liquidity buffer is depleted;\n• Protocol Services, including pull oracle and automation services operated by partner networks to fetch asset prices and trigger automated orders (e.g., liquidations, limit orders).\n\nThe following diagram provides a high-level understanding of how these interactions occur:\n\n## Fees\nThe protocol charges one-time and compounding fees, on opening and holding a trades, respectively. At closing, no fee is charged, except in cases of liquidation. Variable fees seek to mitigate risks, and can change based on position size, OI Imbalance, volatility, and more.\n\nWe break down fees by action as follows:\n\n• Opening Trades\n• Holding Trades\n• Closing Trades\n\nFees nudge the protocol towards equilibrium and reward counterparties for the risks they take on.\n\n/$[PreviousGlossary](/ostium-docs/getting-started/glossary)[NextOpening Trades](/ostium-docs/ostium-trading-engine/opening-trades)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "📖Opening Trades",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/opening-trades",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n\n# 📖Opening Trades\nTraders can start trading a wide variety of assets and leverage levels.\n\n$\n## User Flow\n\n• Traders have the option to select collateral, exposure, leverage, as well as stop losses and take profits. The protocol supports market, limit, and stop orders at open.\n• Prices are called on-demand, either via Chainlink low-latency oracles or Ostium's custom oracle solution, depending on the asset. Chainlink Automations or Gelato Functions respectively monitor emitted price request events and trigger price retrieval when requests are initiated.\n• At position open, a trader's collateral is deposited into Ostium's trading contract, which stores the collateral of outstanding open trades until further action is taken (liquidation, closure).\n\n## Trade Settings\n\n• Side: traders first select the side of their trade – long or short.\n• Order Type: the protocol supports three open order types at genesis – market, limit, and stop orders. Traders set limit and stop prices for the latter two trade types. Cancelling a limit or stop order incurs a 0.50 USDC fee, deducted from your collateral.\n• Collateral: the minimum amount is as low as 7 USDC on some assets.\n• Leverage: traders can select between 1x-200x leverage, depending on the asset. More volatile or lower liquidity assets (e.g., Copper) have lower leverage limits than less volatile and/or highly liquid assets (e.g. GBP/USD).\n• Position Size: traders can also determine total exposure by first adjusting position size, denominated in the notional asset, and inferring desired leverage or collateral amount.\n• Take Profit & Stop Loss: traders can optionally set and/or adjust TP and SL orders at open. TP orders at 10x (900%) profit are automatically set to reduce tail event risk for LPs. (Please note: maximum and mandatory TPs of 10x is enforced; over time the protocol may increase this threshold or eliminate it entirely should risk management analysis determine this protection no longer be necessary).\n\n## Protocol Opening Fee\nWhen opening a position on Ostium, a one-time opening fee is charged. This fee reflects the cost of initiating a trade. No fees are applied when closing a position, allowing traders to exit positions without additional cost. For example, a 4bps open fee is equivalent to 2 bps open and 2 bps close on other exchanges (which all charge at both open and close).\n\nThis structure is designed to encourage active participation while keeping the cost of managing trades predictable and transparent.\n\nOnly crypto assets have distinct maker and taker fees. For all other asset classes—such as forex, commodities, and indices—fees remain constant, offering a simpler and more predictable fee structure.\n\n### Crypto pairs\nCrypto opening fee charges change according to trade characteristics:\n\n• Maker charge: a trader is charged a “maker” fee if the amount of leverage is equal to or below 20x and OI skew reduces with this trade;\n• Taker charge: a trader is charged a “taker” fee if the amount of leverage is above 20x or if OI skew increases with this trade;\n\n*For mixed trades (e.g. closing a long OI imbalance, but overshooting and generating a short OI imbalance), maker fees are charged on the portion of the position that is balancing and taker fees on the portion that generates a new directional imbalance.\n\nThus, we define the Protocol Opening Fee as:\n\nfeeprotocolOpen=makerCharge+takerChargefee_{protocolOpen}= makerCharge+takerChargefeeprotocolOpen​=makerCharge+takerCharge\n### Non-crypto pairs\nFor non-crypto pairs, maker and taker fees are identical. These fees remain constant regardless of open interest imbalances or the leverage used. This ensures a simple and predictable fee structure for trading traditional assets on Ostium.\n\n## Open Price & Price Impact\nOstium executes trades using the underlying market's native bid and ask prices, ensuring execution reflects real-world conditions without any artificial spread adjustments or scaling. This provides greater transparency and a more accurate representation of true trading costs for users.\n\nFor a detailed breakdown of how different order types behave under this model, see: Order Types.\n\n• Bid/Ask Price: instead of using the mid-price to open or close positions, we incorporate real market dynamics where a long position open price is the ask price and closing price is the bid price. See table below:\n\nBuy (Long)\n\nSell (Short)\n\nOpen Trade\n\nAsk price\n\nBid Price\n\nClose Trade\n\nBid price\n\nAsk Price\n\nWe dramatically minimize exploit opportunities resulting from underlying market liquidity or increased spreads during market events by using the underlying market dynamics and incorporating resulting liquidity information into the price at which a trader can enter a position.\n\n/$[PreviousOverview](/ostium-docs/ostium-trading-engine/overview)[NextHolding Trades](/ostium-docs/ostium-trading-engine/holding-trades)Last updated 26 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "🥅Holding Trades",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/holding-trades",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n\n# 🥅Holding Trades\nTraders can add collateral and update TP/SL while their trade is open. Compounding fees charged vary as a function of current asset volatility and Open Interest Imbalance.\n\n$\n## Dynamic User interactions\nUsers can update certain aspects of their open trades:\n\n• Update Take Profit: Traders can update the value of or add a Take Profit order.\n• Update Stop Loss: Traders can update the value of or add a Stop Loss order.\n• Add Collateral: Traders can top up collateral on their position to reduce leverage and minimize liquidation risk.\n• Remove Collateral: Traders can withdraw collateral on their position; however, the liquidation risk increases. A 0.50 USDC fee is deducted from collateral when this action is performed.\n\nIn all cases, no additional fee is charged by the protocol because no price is requested.\n\n## Monitoring of Trade State\n\n• Ostium uses Gelato Functions to continuously track price changes and determine the need for automated order execution (liquidations, stop losses, take profit orders).\n• Trade state simulation runs frequenlty, radically minimizing the risk of would-be liquidations or other automated orders from being executed outside of an acceptable time frame or of bad debt accruing for the liquidity buffer.\n\n## Compounding Fees\nOstium applies compounding fees to open positions to reflect the evolving market dynamics and the cost of holding positions over time. These fees accrue continuously and are factored into the trader’s unrealized PnL. There are two distinct types, depending on the asset class:\n\n• Funding Fee (Crypto Pairs):\nApplied to positions on cryptocurrency pairs, this fee captures the open interest (OI) imbalance between long and short positions — similar to traditional perpetual exchanges. It serves to:Incentivize traders to rebalance OI skewMinimize delta exposure for the Liquidity BufferCreate a zero-sum transfer between the \"popular\" and \"unpopular\" side of the market\n• Rollover Fee (Non-Crypto Pairs):\nApplied to positions on non-crypto pairs such as forex, commodities, and indices, the rollover fee is determined by the asset’s short-term volatility. Unlike funding rates, this fee is charged to both sides of the market and is not zero-sum.\n\nBoth fees are synthetically applied to the entire position size, compounding per block, and are realized upon closing a position.\n\n/$[PreviousOpening Trades](/ostium-docs/ostium-trading-engine/opening-trades)[NextFunding Rate](/ostium-docs/ostium-trading-engine/holding-trades/funding-rate)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Funding Rate",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/holding-trades/funding-rate",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n2. 🥅Holding Trades\n\n# Funding Rate\n$The funding rate is a mechanism exclusive to crypto perpetual pairs that periodically transfers payments between longs and shorts—longs pay shorts when the rate is positive, and shorts pay longs when it’s negative. It’s a zero-sum fee settled directly among traders, designed to incentivize traders to neutralize their delta exposure.\n\nIt’s determined by three components:\n\n1. Open-Interest Imbalance (a bigger imbalance leads to bigger funding rates)\n2. Theoretical Funding Rate (based on open-interest imbalance)\n3. Convergence Regime (how quickly the current rate moves toward the theoretical rate)\n\n#### 1. Open-Interest Imbalance\nWe normalize long/short open interest into a single variable xxx:\n\nx=OIlong−OIshortOIcaps,x∈[−1,1]x = \\frac{\\mathrm{OI}_{\\mathrm{long}} - \\mathrm{OI}_{\\mathrm{short}}}{\\mathrm{OI}_{\\mathrm{caps}}}\n  \\,,\\qquad\n  x \\in [-1,1]x=OIcaps​OIlong​−OIshort​​,x∈[−1,1]\n#### 2. Theoretical Funding Rate\nThe Hill function maps imbalance xxx to an equilibrium funding rate H(x)H(x)H(x):\n\nH(x)={R1(ax)n(ax)n+b+Cx≥0,−R2(ax)n(ax)n+b+Cx<0.H(x) =\n  \\begin{cases}\n    R_{1}\\,\\displaystyle\\frac{(a\\,x)^{n}}{(a\\,x)^{n} + b}\\;+\\;C\n      & x \\ge 0,\\\\[12pt]\n    -\\,R_{2}\\,\\displaystyle\\frac{(a\\,x)^{n}}{(a\\,x)^{n} + b}\\;+\\;C\n      & x < 0.\n  \\end{cases}H(x)=⎩⎨⎧​R1​(ax)n+b(ax)n​+C−R2​(ax)n+b(ax)n​+C​x≥0,x<0.​\n• R1,R2R_{1}, R_{2}R1​,R2​​: maximum upward/downward rate contributions\n• a,b,na, b, na,b,n: shape parameters controlling steepness and midpoint\n• CCC: base funding offset\n\n#### 3. Convergence Dynamics\nHolding xxx constant ( dxdt=0\\frac{dx}{dt}=0dtdx​=0 ), the actual funding rate y(t)y(t)y(t) relaxes toward H(x)H(x)H(x) at a speed set by A(x)A(x)A(x):\n\ndy(t)dt=−A(x)[y(t)−H(x)].\\frac{dy(t)}{dt}\n  \\;=\\;\n  -\\,A(x)\\,\\bigl[y(t) - H(x)\\bigr].dtdy(t)​=−A(x)[y(t)−H(x)].\n• If y(t)>H(x)y(t)>H(x)y(t)>H(x), the funding rate decays downward; if y(t)<H(x)y(t)<H(x)y(t)<H(x), it rises upward.\n• A(x)A(x) A(x) varies by market regime:RegimeConditionSpeedSlow (Dumping)Imbalance is decreasingSlowestDefault (Pulling)Imbalance is increasingModerateFast (Dumping + Pulling)Imbalance switches signFastest\n\nWith this structure, the funding rate always moves smoothly toward the imbalance-driven equilibrium, adapting speed based on how participants’ positions shift.\n\n/$[PreviousHolding Trades](/ostium-docs/ostium-trading-engine/holding-trades)[NextRollover Fee](/ostium-docs/ostium-trading-engine/holding-trades/rollover-fee)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Rollover Fee",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/holding-trades/rollover-fee",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n2. 🥅Holding Trades\n\n# Rollover Fee\n$Captures the externality of asset volatility. Compounded per block, this fee is applied synthetically to a trader’s entire position size on non-crypto pairs and then deducted from position PnL. A Gelato automation keeps track of the Average True Range Volatility values on a per-asset basis and programmatically updates daily with volatility data inputs from Ostium’s oracle.\n\nThe rollover fee prices the risk of a greater probability of large swings in directional exposure resulting from periods of high volatility or sustained greater volatility on certain pairs.\n\nThis hyperbolic rollover fee formula is as follows:\n\nfvol=Rvol(kvolV(kvol−1)kvolV−v−kvol+1)f_{\\mathrm{vol}}\n\\;=\\;\nR_{\\mathrm{vol}}\n\\Biggl(\n  \\frac{k_{\\mathrm{vol}}\\,V\\,(k_{\\mathrm{vol}} - 1)}\n       {k_{\\mathrm{vol}}\\,V - v}\n  \\;-\\;k_{\\mathrm{vol}}+1\n\\Biggr)fvol​=Rvol​(kvol​V−vkvol​V(kvol​−1)​−kvol​+1)\n• V: The maximum allowable volatility in the protocol. Once this threshold is reached, all trading on the corresponding pair must be halted to ensure market stability.\n• R_vol: The maximum rollover fee, expressed as a percentage per hour, day, or any other time unit. This fee applies to unrealized PnL when volatility is at its maximum level, ensuring that participants pay the highest rollover costs under extreme conditions.\n• k_vol: The slope parameter controls the behavior of the volatility function.\n\n/$[PreviousFunding Rate](/ostium-docs/ostium-trading-engine/holding-trades/funding-rate)[NextClosing Trades](/ostium-docs/ostium-trading-engine/closing-trades)Last updated 13 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "📘Closing Trades",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/closing-trades",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n\n# 📘Closing Trades\nThere is no closing fee for non-liquidated trades. However, when a position is liquidated, the remaining collateral is collected and accrues as a reward for Market Making Vault Liquidity Providers.\n\n$\n## Not Liquidated\nManually closed (100% or partially) or Automations-triggered (Take Profit, Stop Loss) trades can be triggered when positions have a negative or positive trader PnL. A 0.50 USDC fee is applied for each partial close.\n\n• Negative trader PnL: Triggered by either a manual close or a SL (or a TP) reaching the designated value. A trader's collateral + PnL is transferred back to the trader's wallet (i.e. collateral - losses). The absolute value of the trader's negative PnL (remaining collateral) is transferred to the protocol's Liquidity Buffer.\n• Positive trader PnL: Triggered by either a manual close or a TP (or a SL) reaching the designated value. A trader's initial collateral + positive PnL (from Liquidity Buffer) is transferred back to the trader's wallet.\n\n### No Closing Fee\nOstium's trading engine does not have a closing fee.\n\nWhy? Most exchanges display a misleading unrealized PnL value for traders. While a trader may believe themselves to be in profit, dynamic closing fees and hefty spreads often result in positions closing with meaningfully lower gains than a reading of the interface would suggest (the case for a majority of perpetuals protocols today).\n\nInstead, on Ostium, what you see is what you get: the value of a trader's unrealized PnL represents realized PnL if the trader were to close the open position at market price. This increases transparency and removes the poor user experience of unpredictability resulting from the gap between displayed unrealized and actual realized PnL.\n\n## Liquidation\nOstium employs a margin-based liquidation mechanism without margin calls, implementing a backstop liquidation at 25% collateral for all leveraged trades. This means that if a position is opened at maximum leverage, liquidation occurs when the position experiences a 75% loss.\n\nThe liquidation threshold dynamically adjusts according to the leverage used, calculated by:\n\n100%−(LeverageMaxLeveragePair⋅25%)100\\%-(\\dfrac{Leverage}{MaxLeveragePair} \\cdot 25\\%)100%−(MaxLeveragePairLeverage​⋅25%)This formula indicates the percentage loss (negative Pnl%) at which liquidation will trigger for any given leverage.\n\nExample: If you open a long BTC trade with 20x leverage, and BTC's maximum leverage is 100x, your liquidation threshold is calculated as follows:\n\n100%−(20100⋅25%)=95%100\\%-(\\dfrac{20}{100}\\cdot25\\%)=95\\%100%−(10020​⋅25%)=95%This means your PnL would need to decrease by 95% to trigger a liquidation.\n\nLiquidations are automatically executed via keeper bots operated through Gelato Functions, ensuring efficient, timely, and decentralized execution without additional protocol-level incentives for bot operators. The remaining collateral is transferred to the Market Making Vault (liquidation reward).\n\n### Liquidation Reward (fee)\nThe liquidation reward is charged to the trader's remaining collateral in the event of a liquidation and routed to Market Making Vault.\n\nTraders do not receive the remaining collateral if their position is liquidated.\n\n/$[PreviousRollover Fee](/ostium-docs/ostium-trading-engine/holding-trades/rollover-fee)[NextStep-By-Step Tutorial](/ostium-docs/ostium-trading-engine/step-by-step-tutorial)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "📹Step-By-Step Tutorial",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n\n# 📹Step-By-Step Tutorial\n$\n#### Connecting to Ostium - here\nClick “Connect” on the app and choose either a Web3 wallet (for advanced users) or email (for beginners). Web3 gives full control, while email provides a simpler, gasless smart account experience.\n\n#### Fund Wallet/Account - here\nUse Fun.xyz for seamless deposits. You can send USDC on Arbitrum directly or deposit other tokens, which will be automatically converted and bridged.\n\n#### Opening a Trade - here\nChoose a market, fill in trade details (side, order type, amount, leverage), and optionally set Take Profit/Stop Loss. Review the fee breakdown, confirm the trade, and monitor it in real time.\n\n#### Editing an Opened Trade - here\nSelect your trade to share it, adjust collateral (add/remove), or edit Take Profit/Stop Loss settings to manage your position.\n\n#### Closing a Trade - here\nClick “Close” on the trade. You can fully or partially close it (just stay above the minimum size). Once closed, view your trade history in the Portfolio tab.\n\n/$[PreviousClosing Trades](/ostium-docs/ostium-trading-engine/closing-trades)[NextConnecting to Ostium](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/connecting-to-ostium)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Connecting to Ostium",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/connecting-to-ostium",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n2. 📹Step-By-Step Tutorial\n\n# Connecting to Ostium\n$\n## Connecting to Ostium\n\n1. Open Ostium app and click on the \"connect\" button.\n\n1. Choose how you want to connect with Ostium app. You can connect to Ostium in two different ways, depending on your experience and preferences:\n\n• A. Web3 Wallet (Recommended for Web3-Native Users): Connect using your Arbitrum-compatible wallet, such as MetaMask, Rabby, or any other wallet provider you prefer. This option is ideal for users familiar with Web3 concepts and comfortable managing things like gas fees (e.g., using ETH to cover transaction costs). You’ll have full control over your wallet and interactions on-chain.\n• B. Email (Recommended for CEX Users or Web3 Beginners): Log in with your email to create a smart account, managed by you but with a more user-friendly experience. This method is perfect for users coming from centralized exchanges like Binance, Coinbase, or Bybit, who may not be familiar with Web3. No need to worry about gas fees — transactions are abstracted away and handled for you. Email verification is required. This login method is powered by Privy.\n\nFeatureWeb3 WalletEmail (Smart Account)Who it's for\n\nWeb3-native users\n\nCEX users or Web3 beginners\n\nLogin method\n\nArbitrum-compatible wallet (MetaMask, Rabby, etc.)\n\nEmail + confirmation\n\nWallet type\n\nUser’s own wallet\n\nSmart account (managed by user)\n\nGas fees\n\nPaid by user in ETH\n\nCovered by the platform\n\nCustody\n\nFully self-custodial\n\nManaged via Privy, still user-controlled\n\nBest for\n\nFull Web3 control & experience\n\nSimple access without needing to manage keys\n\n### A. Web3 wallet\n1\n### Select Wallet\nClick on \"Continue with a wallet\" if your wallet is not there and select it.\n\n2\n### Connect and confirm\n3\n### Enable 1-click trading (ostium sponsors gas)\nEnable 1-Click Trading > Follow module steps and approve transactions\n\nYou need some ETH to approve the transaction.\n\n4\n### (If you want, you can disable 1-click trading)\nProfile > Disable 1CT\n\n### B. Email\n1\n### Introduce your email\nWrite your email address > Submit\n\n2\n### Go to your inbox\nOpen the no-reply@privy.io and copy code > Go back to ostium.app and paste code\n\n3\n### Smart account sucessfully created\nYou can see the account address under the profile. The smart accounts use USDC to pay for withdrawal transactions' gas fee. We decrease the available USDC in 2 units to ensure users can withdraw their assets anytime.\n\nYou should ONLY send Arbitrum USDC to your smart account address. If you send any other asset, we may be unable to recover it.\n\n/$[PreviousStep-By-Step Tutorial](/ostium-docs/ostium-trading-engine/step-by-step-tutorial)[NextFund Wallet/Account](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/fund-wallet-account)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Fund Wallet/Account",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/fund-wallet-account",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n2. 📹Step-By-Step Tutorial\n\n# Fund Wallet/Account\n$\n## Fund Wallet/Account\nOstium has integrated with Fun.xyz to provide users with a seamless and intuitive deposit experience.\n\n• If you already hold USDC on Arbitrum, simply connect your wallet to start trading. If your funds are in a different wallet, transfer them to the one connected to Ostium.\n• If you’re depositing a different token or from another chain (e.g., Base, Ethereum Mainnet, Solana, etc.), we recommend using one of the available Fund Account options. Fun.xyz will automatically swap your token to USDC and bridge it to Arbitrum for you.\n\nFor more details, refer to the Fun.xyz documentation.\n\nIf you encounter any issues during the deposit process, please reach out directly to the Fun.xyz support team via Intercom. They’ll be best equipped to assist you.\n\n### Transfer Crypto\n\n1. Pick your deposit asset: From the “Select token” dropdown, choose the cryptocurrency you want to convert into Arbitrum-USDC.\n2. Choose your source network: Use the “Select chain” dropdown to select the EVM chain (or Solana) where your token currently resides.\n3. Copy your unique deposit address: Click the “Copy address” icon (do not reuse the example shown here).\n4. Send your tokens: In your wallet, transfer the chosen token on the selected chain to that copied address. Ensure the USD value of your transfer meets or exceeds the minimum deposit threshold. Remember that on-chain gas fees still apply on the source network.\n5. Watch your balance update\nWithin a few minutes, your Arbitrum-USDC balance (top-right of the app) will reflect the dollar value of your deposit, minus any swap fee.\n\n/$[PreviousConnecting to Ostium](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/connecting-to-ostium)[NextOpening a Trade](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/opening-a-trade)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Opening a Trade",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/opening-a-trade",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n2. 📹Step-By-Step Tutorial\n\n# Opening a Trade\n$1\n### Select a Market\nSelect your desired market from the drop-down menu in the trade form\n\n2\n### Fill Trade Information\nSelect Side (long, short), Order Type (market, limit, stop), Collateral Amount, and Leverage (1-200x, depending on the asset). Traders can also input Estimated Size (in units of the asset traded), backing out leverage or collateral\n\n3\n### (Optional) Set Take Profit and Stop Loss\nOptionally set Take Profit or Stop Loss conditions. Take profit orders at 10x (900%) gain are automatically set to reduce tail event risk for LPs. \n(Please note: maximum and mandatory TPs of 10x is enforced; over time the protocol may increase this threshold or eliminate it entirely should risk management analysis determine they no longer be necessary).\n\n4\n### Fee breakdown\nOptionally check fee breakdown by clicking into fee section and hovering over tooltips detailing your precise fee breakdown\n\n5\n### Select Buy/Sell Button\nSelect buy for long (or sell, for shorts):\n\n6\n### Confirm trade\nConfirm trade conditions. Traders can optionally choose to bypass this confirmation step in the future by selecting \"hide order confirmation\"\n\n7\n### (1-click trading disabled) Wallet Confirmation\nConfirm order in the wallet extension. Users can bypass this step and proceed directly to order execution through 1-click trading or a smart account\n\n8\n### Monitor your trades\nThat's it! Monitor your trades in real-time in the \"Trades\" tab beneath the asset chart.\n\n/$[PreviousFund Wallet/Account](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/fund-wallet-account)[NextEditing a Trade](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/editing-a-trade)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Editing a Trade",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/editing-a-trade",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n2. 📹Step-By-Step Tutorial\n\n# Editing a Trade\n$Select the open trade to:\n\n• Share Trade (PnL Card)\n• Add/Remove Collateral\n• Edit Take Profit/Stop Loss\n\n## Share Trade\nThe Share Trade feature lets you share an image of your PnL card and a link to track your trade performance in real-time. You can easily share your trade on social media to showcase your performance.\n\nEdit Trade form on Details TabPnl card\n## Edit Trade Collateral\nYou can add or remove collateral (margin) from a position, similar to how an isolated-margin account works. These actions don’t affect your position size, incur no fees, and will adjust your liquidation price.\n\n### Add Collateral\nAdding collateral to your position lowers your leverage, adjusts your liquidation price.\n\nAdd Collateral, Decrease Leverage\n### Remove Collateral\nRemoving collateral from your position increases your leverage, adjusts your liquidation price.\n\nRemove Collateral, Increase Leverage\n### Edit Take Profit\nWhile your trade is open, you can update the take-profit (TP) as many times as you like without any extra costs. Here are the TP ranges for long and short positions:\n\n• Long: Market Price < TP < max TP\n• Short: max TP < TP < Market Price\n\n### Edit Stop Loss\nJust like with TP, you can update your stop-loss (SL) as often as you like. Below are the SL ranges for long and short positions:\n\n• Long: Liquidation Price < SL < Market Price\n• Short: Market Price < SL < Liquidation Price\n\n/$[PreviousOpening a Trade](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/opening-a-trade)[NextClosing a Trade](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/closing-a-trade)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Closing a Trade",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/step-by-step-tutorial/closing-a-trade",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n2. 📹Step-By-Step Tutorial\n\n# Closing a Trade\n$1\n### Identify Closing Trade\nIdentify the trade you'd like to close and click on \"Close\" button\n\n2\n### (Optional) Partial Close\nOn Ostium, you can partly close your trade. Define Size to Close or Percentage > \"Close\" Button\n\nThe remaining size must be equal to or above the minimum trade size.\n\n3\n### Fully Close Position\nSet 100% in closing percentage > \"Close\" button\n\n4\n### Portfolio Stats\nThat's it! See a summary of your remaining open positions as well as your historical (closed) positions under the Portfolio page:\n\nPortfolio OverviewPosition History/$[PreviousEditing a Trade](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/editing-a-trade)[NextOrder Types](/ostium-docs/ostium-trading-engine/order-types)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "📁Order Types",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/ostium-trading-engine/order-types",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Ostium Trading Engine\n\n# 📁Order Types\nA comprehensive guide to Ostium's seven order types, their triggering mechanisms, and execution behaviors.\n\n$\n### Overview\nOstium supports seven distinct order types designed to provide traders with execution experiences similar to traditional markets. These order types are categorized into two fundamental execution mechanisms:\n\n1. Market Orders — Triggered by the mid-price and executed at the bid or ask price\n2. Limit Orders — Triggered and executed at the bid or ask price selected by the user\n\n### Open Trade Orders\nOstium supports three types of orders for opening positions:\n\n#### Open Market\n\n• Trigger: Most recent mid-price (immediate execution)\n• Execution: At bid/ask price\n• Classification: Market order\n• Behavior: Order is triggered immediately after the request is received onchain\n• Rationale: This is a textbook market order, providing immediate execution at the current market conditions\n\n#### Open Limit\n\n• Trigger: Execution price (bid/ask) crossing user's limit price\n• Execution: At the execution price that crossed the limit\n• Classification: Limit order\n• Behavior: Ensures execution only occurs when the trade can be filled at the limit price chosen by user or better\n• Rationale: The mid-price crossing the limit is insufficient; execution only occurs when the actual trade price (bid/ask) reaches the limit, ensuring the user gets their desired price or better\n\n#### Open Stop\n\n• Trigger: Mid-price crossing user's stop price\n• Execution: At bid/ask price\n• Classification: Market order\n• Behavior: Functions as a market order once triggered\n• Rationale: Follows market conventions where traders expect stop orders to be triggered as market orders. Traders can use limit orders instead if they want to ensure execution at specific prices\n\n### Close Trade Orders\nOstium supports four types of orders for closing positions:\n\n#### Close Market\n\n• Trigger: Most recent mid-price (immediate execution)\n• Execution: At bid/ask price\n• Classification: Market order\n• Behavior: Equivalent to Open Market order\n• Rationale: Provides immediate position closure at current market conditions\n\n#### Take-Profit (TP)\n\n• Trigger: Execution price (bid/ask) crossing user's TP price\n• Execution: At the execution price that crossed the TP\n• Classification: Limit order\n• Behavior: Ensures that execution only occurs when the expected gains can be realized\n• Rationale: Limit order architecture is ideal for TP orders as it ensures execution only occurs when the trader's expected profit can be guaranteed, aligning with market conventions\n\n#### Stop-Loss (SL)\n\n• Trigger: Mid-price crossing user's SL price\n• Execution: At bid/ask price\n• Classification: Market order\n• Behavior: Optimized for filling during rapid price movements, may result in greater losses than anticipated\n• Rationale: Market orders are used because stop losses need to fill reliably during volatile price movements when spreads widen. Using limit orders could cause premature triggering during price wicks since bid-ask volatility typically exceeds mid-price volatility\n\n#### Liquidation\n\n• Trigger: Mid-price crossing the calculated liquidation price\n• Execution: At bid/ask price\n• Classification: Market order\n• Behavior: Calculated internally based on margin requirements\n• Rationale: Similar to SL orders, using market orders for liquidations prevents premature liquidations during price volatility. Margin requirements in Ostium's liquidation backstop mechanisms already account for the risk of this approach\n\n### Summary\nOrder TypeClassificationTriggerExecutionOpen Market\n\nMarket Order\n\nMid-price (immediate)\n\nBid/Ask\n\nOpen Limit\n\nLimit Order\n\nExecution price crossing limit\n\nExecution price\n\nOpen Stop\n\nMarket Order\n\nMid-price crossing stop\n\nBid/Ask\n\nClose Market\n\nMarket Order\n\nMid-price (immediate)\n\nBid/Ask\n\nTake-Profit\n\nLimit Order\n\nExecution price crossing TP\n\nExecution price\n\nStop-Loss\n\nMarket Order\n\nMid-price crossing SL\n\nBid/Ask\n\nLiquidation\n\nMarket Order\n\nMid-price crossing liquidation price\n\nBid/Ask\n\n/$[PreviousClosing a Trade](/ostium-docs/ostium-trading-engine/step-by-step-tutorial/closing-a-trade)[NextStocks: Day Trading](/ostium-docs/stocks-day-trading)Last updated 3 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "📈Stocks: Day Trading",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/stocks-day-trading",
+        "level": 0,
+        "components": [],
+        "raw_content": "# 📈Stocks: Day Trading\n$Ostium introduces high-leverage day trading capabilities specifically tailored for MAG7 stocks. This feature allows traders to utilize up to 100x leverage within specific intraday time constraints, ensuring risk management and compliance with margin requirements.\n\n### Trading Conditions\n\n#### Leverage and Margin Requirements\n\n• Day Trades: Stocks are eligible for leverage up to 100x.\n• Overnight Trades: Trades held overnight can not exceed 10x leverage.\n\n#### Trade Timing\n\n• Day Trading Leverage (>10x leverage):Opening: Enabled from 9:31 AM Eastern Time.Closing: Trades with leverage above 10 at 3:45 PM Eastern Time are automatically closed.\n\nExample of a day trade position\n• Overnight Trades (<= 10x leverage):Opening: Can be opened or adjusted any time during regular market hours (9:30 AM - 4:00 PM ET).Leverage Cap: Trades intended to be held overnight must either:Have a leverage below or equal to 10x.Have collateral adjusted to meet overnight margin requirements.\n\nAll day trades using leverage greater than 10x will be forcefully closed 15 minutes before market close (3:45 PM ET) to mitigate overnight risk and comply with leverage policies.\n\n/$[PreviousOrder Types](/ostium-docs/ostium-trading-engine/order-types)[NextFee Breakdown](/ostium-docs/fee-breakdown)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "💲Fee Breakdown",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/fee-breakdown",
+        "level": 0,
+        "components": [],
+        "raw_content": "# 💲Fee Breakdown\n$\n### Opening Fee\nA one-time opening fee is charged when a position is opened, designed to cover the cost of initiating trades without charging again on close. This fee is a flat rate for traditional (non-crypto) assets—e.g., a 4 bps fee, equivalent to 2 bps open + 2 bps close on other platforms—kept simple and predictable. More details here.\n\nThere is no closing fee for manually closed or automation-triggered (TP/SL) exits of non-liquidated positions.\n\nCrypto Pairs\n\nFees vary based on leverage and open interest (OI) skew:\n\n• \"Maker\" fee applies if leverage <= 20× and the trade reduces the OI imbalance.\n• \"Taker\" fee applies if leverage > 20× or the trade increases the OI imbalance.\n• For mixed trades (partially balancing, partially new imbalance), maker fees apply to the balancing portion and taker fees to the imbalance-creating portion.\n\nThe total opening fee equals the sum of maker + taker charges.\n\nNon-Crypto Pairs\n\nStatic Taker fee, offering a straightforward fee model without any OI or leverage adjustments.\n\n#### Fees per Asset Class\nAsset ClassOpeningClosingCrypto\n\nmaker: 3 bps\ntaker: 10 bps\n\n0\n\nIndices\n\ntaker: 5 bps\n\n0\n\nForex\n\ntaker: 3 bps\n\n0\n\nStocks\n\ntaker: 10 bps\n\n0\n\n#### Commodities:\nPair NameOpeningClosingXAU/USD\n\ntaker: 3 bps\n\n0\n\nCL/USD\n\ntaker: 10 bps\n\n0\n\nHG/USD\n\ntaker: 15 bps\n\n0\n\nXAG/USD\n\ntaker: 15 bps\n\n0\n\n### Liquidation Fee\nIf a position is liquidated, the trader’s remaining collateral is seized and paid out as a reward to Market Making Vault liquidity providers. This “liquidation reward” serves as the effective liquidation fee. More details here.\n\n### Spread\nAll executions use top-of-book pricing from the underlying market, with no artificial spread adjustments. More details here.\n\n### Funding Rate (Crypto Pairs)\nApplied only to crypto pairs, the funding fee compensates for OI imbalances between long and short sides. It:\n\n• Incentivizes OI rebalancing\n• Minimizes delta exposure for the liquidity buffer\n• Operates as a zero-sum transfer between traders\n\nFunding fees accrue continuously (compounding per block) and are realized upon position close. More details here.\n\nThe funding rate is displayed on the Net Rate (L/S) label. Hover over it to display a tooltip explaining the long/short funding rates.\n\n### Rollover Fee (Non-Crypto Pairs)\nThe rollover fee reflects short-term volatility when applied to non-crypto assets (forex, commodities, indices). It:\n\n• Charges both sides of the market equally\n• Is non-zero-sum (paid into the protocol)\n• Compounds per block are realized when the position is closed\n\nThis fee covers the cost of carrying positions over time. More details here.\n\nThe rollover fee is displayed on the Net Rate (L/S) label. Hover over it to display a tooltip explaining the long/short rollover fees.\n\n/$[PreviousStocks: Day Trading](/ostium-docs/stocks-day-trading)[NextOverview](/ostium-docs/shared-liquidity-layer/overview)Last updated 7 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "🏦Overview",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/overview",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Shared Liquidity Layer\n\n# 🏦Overview\nThe Shared Liquidity Layer (SLL) is composed of a Liquidity Buffer and an LP Market Making Vault. This minimizes the set of circumstances under which LPs extend direct liquidity to traders.\n\n$The Shared Liquidity Layer (SLL) is the protocol structure responsible for aggregating liquidity and settling trades, and contains two distinct components:\n\n• Liquidity Buffer: settlement layer for trader PnL, accumulating value during periods of net trader losses and shrinking during periods of sustained trader gains. Accumulates rollover fee and cannot be deposited directly or withdrawn from by LPs;\n• Market Making Vault: settlement in the event the Liquidity Buffer is depleted. LPs deposit capital into the Market Making Vault and are rewarded for the risk they take on of potentially needing to act as counterparties with liquidation rewards and a portion of trading fees.\n\nOstium is designed not as central limit orderbook, which relies on order matching and requires an immediate seller for every buyer, but rather as a virtual pool-based DEX able to sustain imbalances in Open Interest, the net delta risk of which is taken on by the Shared Liquidity Layer. The fee design seeks to mitigate both the magnitude and frequency of these imbalances to minimize exposure risk for the vault. Market Making Vault depositors take on the potential risk of delta exposure, including loss resulting from sustained trader gains, when depositing on Ostium.\n\nThe Liquidity Buffer is primarily funded by negative PnL trades and serves as the first line of settlement for positive PnL trades, while the LP Market Making Vault acts as a backup.\n\n## Liquidity Buffer and LP Market Making Vault\nGiven our design, you may be asking yourself: Why does Ostium's SLL have two different sub-structures instead of just one?\n\nTo begin, let's consider the standard way pool-based perpetuals protocols structure LP rewards and trader counterparty risk. Generally, LPs benefit from and bet directly on trader losses. This leads to an adversarial relationship between traders and LPs, who stand to benefit most from traders losing money.\n\nHowever, by dividing the vault into two isolated structures (Liquidity Buffer and LP Market Making Vault, or \"MMV\") and strategically defining fee flows, Ostium is able to shift fund distribution such that LPs – who can only deposit and withdraw funds into the MMV – benefit primarily from volume and Open Interest growth, rather than trader losses. The Liquidity Buffer is designed to be able to absorb trader PnL in the majority of cases, minimizing APY volatility for MMV LPs in the event of sustained trader gains. This reduces the adversarial nature of the relationship between LPs and traders and aligns interests towards overall protocol growth.\n\nLPs are thus not always traders' immediate counterparties but rather extend maker liquidity if and when the buffer is unable to. LPs in return are rewarded with liquidation rewards and trading fees.\n\nTo summarize, Ostium's dual vault structure is designed to:\n\n• Shift the adversarial relationship between traders and LPs to a positive-sum one, whereby LPs benefit primarily from protocol volume growth, not trader losses;\n• Reduce APY variability, with the Liquidity Buffer acting as the first and primary settlement layer;\n• Remain simple and user-friendly, abstracting complexity with only one pool – the LP Market Making Vault – to deposit into.\n\n## Vault interactions and fee distribution\nSo how does this work, practically?\n\nAt a high level, the Liquidity Buffer accrues trader PnL, whether positive or negative, and rollover fee, while the LP Market Making Vault accrues fees and acts as settlement for trader PnL if and only if (IFF) the Liquidity Buffer is depleted. Over time, assuming small net trader losses, the Liquidity Buffer grows in value, enabling more rapid expansion of Open Interest caps due to Buffer capital's stickiness and reducing APY variability for LPs, whose risk of needing to act as a trader counterparty goes down.\n\nThe following diagram provides an overview of capital flows:\n\nLet's break down the capital flows for each trade lifecycle step:\n\n1. Opening trades: a % of the initial collateral is reserved for the protocol opening fee and distributed to the Shared Liquidity Layer (SLL);\n2. Holding trades: rollover fee is accrued from period to period on the open positions and goes directly to the Liquidity Buffer;\n3. Closing trades:Profit (positive PnL):Liquidity Buffer > 0: Liquidity Buffer settles trades;Liquidity Buffer = 0: LP MM Vault settles trades, if and only if the Liquidity Buffer is depleted (further details here);Loss (negative PnL): Not Liquidated: Liquidity Buffer receives traders losses;Liquidation: Liquidity Buffer receives traders losses and the LP MM Vault receives the remaining amount (liquidation reward). More details here.\n\n/$[PreviousFee Breakdown](/ostium-docs/fee-breakdown)[NextLiquidity Buffer](/ostium-docs/shared-liquidity-layer/liquidity-buffer)Last updated 13 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "💦Liquidity Buffer",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/liquidity-buffer",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Shared Liquidity Layer\n\n# 💦Liquidity Buffer\nThe Liquidity Buffer is the primary settlement layer for trader PnL. It enables traders to execute trades without an immediate trading counterparty, resulting in OI imbalance & buffer delta exposure.\n\n$LPs can not deposit or withdraw from the Buffer.\n\nIf the Ostium trading engine is designed to mitigate risk, why does the protocol need a Liquidity Buffer? For two reasons:\n\n• Settle trades: when a trade is closed, the Liquidity Buffer provides capital to profitable trades and accumulates value from trade losses;\n• Support traders' directional exposure risk: when the OI Imbalance differs from 0, the Liquidity Buffer buffers this risk (no pun intended), minimizing variability in LP rewards.\n\n## Scaling Assets & Facilitating Delta Exposure\nWhile Ostium's fee structure is designed to push the protocol towards equilibrium, the function of the pool is to enable traders to take on directional exposure on an asset, even in the absence of a direct trading counterparty. This is particularly important for scaling to long-tail or low-liquidity assets, which may see periods of few or no traders in a particular direction. To facilitate listing such assets – listing diversity and novelty being core to the protocol's value proposition – Ostium features a shared liquidity model. This pooled liquidity enables the accrual of directional exposure, or Open Interest imbalance, while preserving a buffer of capital to ensure trade settlement.\n\nIf the Liquidity Buffer is depleted, the LP Market Making Vault settles trades, acting as a Market Maker to extend liquidity to traders.\n\nThere are three possible states of Delta Exposure in the protocol. Considering only one asset, the following protocol agents are active in each state:\n\n1. Only traders: long and short OI is perfectly balanced\n2. Traders and Liquidity Buffer: OI imbalance differs from 0\n3. Only Liquidity Buffer: either long or short OI is 0\n\nIdeally 1) all trades are perfectly balanced, however, the most common scenario is 2), with some OI Imbalance, where the counterparties to the \"skewed\" side are those traders on the opposite side (short to a skewed long, and the inverse) and the Liquidity Buffer.\n\n## Usage of LP MM Vault\nIf and only if the Liquidity Buffer gets depleted, the LP MM Vault is used to settle trades. If, for instance, large, highly profitable trades are closed consecutively, there is potential for the Liquidity Buffer to be drained. This event activates temporary utilization of the LP MM Vault to cover potential trader gains.\n\n/$[PreviousOverview](/ostium-docs/shared-liquidity-layer/overview)[NextMarket Making Vault](/ostium-docs/shared-liquidity-layer/market-making-vault)Last updated 11 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "📊Market Making Vault",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Shared Liquidity Layer\n\n# 📊Market Making Vault\nExtends liquidity to traders. The Vault is designed to cover positive PnL trades if the Liquidity Buffer is depleted and in return receives a share of protocol fees.\n\n$Ostium's trading engine is designed to minimize net trader directional exposure and the Liquidity Buffer to absorb such exposure if and when it occurs. However, in the early stages of the protocol (before any incidence of sustained trader losses has the chance to accrue to the Buffer) and in the event of positive trader PnL, the LP Market Making Vault extends this liquidity debts.\n\nLPs deposit their capital in the LP MM Vault to mint OLP tokens, representing their share in the Vault. Moreover, they receive rewards from trading fees for incurring the risk of potential delta exposure.\n\nLPs deposit capital in the LP MM Vault, extending protocol liquidity. In return, they are rewarded with a share of trading and liquidation fees.\n\n## Trading Fee Rewards\nMarket Making Vault depositors are rewarded with a share of trading fees:\n\n• Opening Fee: 30% of opening fees collected\n• Liquidation Rewards: 100% of liquidation rewards\n• Rollover Fees: 100% of rollover fees if and only if the collateralization ratio is below 100%\n\nLP fee returns scale with the implied risks they face. Should the opening fee and funding fee work effectively to incentivize balanced trades and optimal OI utilization, total opening fees collected would decline relative to another revenue source like liquidation rewards, which do not vary as a function of imbalance. The inverse is also true (greater risk leads to higher fees leads to higher LP rewards).\n\n## OLP (Ostium Liquidity Provider) Token\nLPs participate in the LP MM Vault by depositing USDC and receiving fungible OLP tokens. These tokens represent their share in the pool, acting as proof of ownership and the right to a portion of the vault's assets and earnings. Trading fee rewards are accrued directly into the value of the OLP token, which increases over time should rewards exceed any losses from MM settlement.\n\nDeposits can also be locked for a period of up to 365 days. Locked deposits receive a Lock Boost, receiving a greater share of OLP tokens for the same number of USDC tokens deposited, and thus a greater proportion of trading fees. Lock boosts depend on vault collateralization (more details here) and scale with locking period relative to 365 days: e.g., if the 1-year lock boost is 5%, a 6-month lock will yield a 2.5% boost.\n\n## LPs and Counterparty Risk\nA crucial aspect of the LP MM Vault is that LPs are not the immediate counterparties to traders, meaning they aren't exposed by default to individual trade outcomes (which is the role of Liquidity Buffer). Instead, they act as counterparties if and only if the Liquidity Buffer's funds are insufficient to cover trader gains.\n\n## Collateralization Ratio\nThe collateralization ratio identifies whether the buffer is depleted or not. The vault has two states:\n\n• overcollateralized: ratio >= 100% -> buffer settles traders' gains, LPs collect 30% of opening fees and 100% of liquidation rewards\n• undercollateralized: ratio < 100% -> LPs settle traders' gains & losses and collect 30% of opening fees, 100% of liquidation rewards, and 100% of rollover fees\n\nOstium's collateral ratio is defined differently from the traditional loan collateral ratio commonly used in TradFi. Instead of evaluating your LP profitability, this ratio determines whether a buffer exists. To assess profitability, LPs must consider the OLP price variation.\n\n/$[PreviousLiquidity Buffer](/ostium-docs/shared-liquidity-layer/liquidity-buffer)[NextDeposit](/ostium-docs/shared-liquidity-layer/market-making-vault/deposit)Last updated 13 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Deposit",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault/deposit",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Shared Liquidity Layer\n2. 📊Market Making Vault\n\n# Deposit\nLiquidity Providers deposit USDC into the protocol Market Making Vault and receive OLP tokens in return, representing their deposit share of the vault.\n\n$\n## Depositing\nLPs can deposit USDC at any time into the LP Market Making Vault and receive the equivalent value in OLP tokens, representing a claim on the pool's assets and rewards. OLP tokens can be freely transferred or traded on prospective secondary markets. Liquidity pool tokens accrue rewards directly into the token value, rather than requiring a separate claiming module for rewards.\n\nProspective users may deposit through direct interaction with the protocol's smart contracts or through an existing user interface. The existing UI displays:\n\n• The current conversion ratio between USDC and OLP\n• The option to select an amount of USDC to deposit\n• The option to select a locking period\n• You will receive: The number of OLP tokens a user's given USDC deposit will convert to at the time of deposit\n• Lock boost: The boost in USDC <> OLP conversion on a user's deposits, given the user's locking length and vault collateralization. Non-locked deposits have a lock boost of 0.\n\n## Locking\nLPs can optionally choose to lock their deposits from 7 days up to 365 days, boosting their rewards in the process through a discount on OLP price at mint. Locked deposits are represented through an NFT in the user's wallet and can be redeemed upon unlock for the corresponding number of OLP tokens (deposit + bonus).\n\nThe boost is influenced by both the locking period and the vault's collateralization. If the vault is undercollateralized (<100%) and the locking period is 365 days, the boost provides an additional 6% OLP. When the collateralization is between 100 and 120, the boost scales linearly. No boost is applied if collateralization is 120 or higher.\n\nFor instance, imagine this scenario where the maximum annualized boost is 6% and the Market Making's collateralization is 110%:\n\n• Alice deposits 1,000 USDC when the OLP token value is 1 USDC, locking for 365 days\n• She receives an NFT representing her allocation of 1,030 OLP (3% boost)\n• Bob deposits 1,000 USDC with no lock to maintain flexibility to withdraw at anytime, but maintains his funds in the protocol for 365 days\n• He receives 1,000 OLP tokens (no boost)\n• After a year, baseline APY from trading + liquidation fees is 10%, which accrues directly to the OLP token\n• Alice unlocks and withdraws her OLP and receives 1,030 * 1.1 = 1,133 USDC\n• Bob withdraws his OLP and receives 1,000 * 1.1 = 1,100 USDC\n• This means Alice’s net APY is 13.3%, while Bob’s is 10%. Alice’s yield was 33% higher than that of Bob’s.\n\nUsers visiting the existing user interface will see the value \"Lock Boost\" vary as a function of the locking period selected. This value scales linearly to a year (365 days) according to the amount of time a user selects to lock their deposits.\n\n/$[PreviousMarket Making Vault](/ostium-docs/shared-liquidity-layer/market-making-vault)[NextWithdraw](/ostium-docs/shared-liquidity-layer/market-making-vault/withdraw)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Withdraw",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault/withdraw",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Shared Liquidity Layer\n2. 📊Market Making Vault\n\n# Withdraw\nWithdrawing USDC requires LPs to submit a request, wait a variable number of epochs, and complete the withdrawal during the designated window\n\n$Before withdrawing their USDC (deposited assets + rewards), LPs must submit a request to withdraw (approvals are programmatic). This initiates a \"cooling off\" period to prevent potential front-running of withdrawal immediately before the realization of large outstanding trader gains that could negatively impact the value of the LP MM Vault under certain conditions.\n\nWhile the LP request is pending, OLP tokens are locked inside the user's wallet, and that length depends on the collateralization ratio of the vault. Users must wait a variable number of epochs (between one and three) to withdraw their capital. The more undercollateralized the vault, the more epochs users must wait, up to a maximum of three 3-day epochs.\n\n## Withdraw Request\nUnlocked deposits can request a withdrawal at any time, subject to a variable cooling-off period of between one and three 3-day epochs:\n\n• if collateralization > 120: 1 epoch (3 days)\n• if 110 < collateralization <= 120: 2 epochs (6 days)\n• if collateralization <= 110: 3 epochs (9 days)\n\nWithdraw requests must be made within the first 48H of any epoch, and can be withdrawn at the start of the corresponding epoch. The length of the cooling-off period varies entirely programmatically, depending on the collateralization ratio of the Market Making Vault.\n\nIf interfacing directly with the user interface rather than smart contracts directly, depositors will see:\n\nWithdraw Request InterfaceWithdraw Request & Withdraw window\n• Requested window: \"Open” for the first 48 hours of each epoch and “Closed” thereafter. Users can see these periods highlighted in the Withdraw Requests window (right-hand image).\n• Available: Displays the number of OLP tokens available for withdrawal.\n• You Will Receive: The number of USDC for which your selected OLP withdraw amount is redeemable for.\n• Withdrawal Window: The exact date and time at which a user's OLP will be able to redeem for USDC, based on the current request and cooling-off period length.\n\nYou can view your withdrawal requests here:\n\n## Withdrawing\nAfter a withdrawal request has been made, a user will see that pending request appear under the \"Withdraw Requests\" tab. A user will see both the epoch number at which the request was created as well as the epoch number at which the amount is redeemable. The button on the bottom part of the \"Withdraw Requests\" tab will become clickable when the required cooling-off period has elapsed. Clicking will initiate a request in a user's wallet to sign a transaction to redeem OLP for USDC.\n\nOnce the waiting period has passed, LPs can withdraw during the first 48h out of the 72h of the following epoch. If this window is missed, the withdrawal request is automatically canceled, and a new request must be submitted.\n\nUsers who wish to withdraw a specific amount of OLP—instead of their entire request—can do so using this modal:\n\n#### Withdraw Example\nIn this scenario, the collateralization ratio stays above 120%. The liquidity provider 1 deposits collateral without locking any shares, then submits withdrawal requests during the first two days of epoch X. After waiting through to epoch X+1, LP1 redeems their shares within the first two days of that next epoch.\n\nWithdraw window diagram\n## Unlocking\nUsers who lock their OLP tokens receive an NFT representing their locked OLP allocation (deposit + bonus). The OLP tokens are stored into the vault until unlocked by the depositor. He may do so, once the locking period has elapsed, by burning his NFT to receive his OLP including the bonus. Locked deposits must first be unlocked before they can be withdrawn.\n\nDepositors can do so through interactions with the smart contracts directly or via the existing user interface by navigating to the \"Withdraw>Unlock\" tab within the vault page. If the locked deposit is ready to be unlocked, an \"unlock\" button can be clicked, which triggers an approval request in a user's wallet. Once initiated, funds are immediately unlocked.\n\nUnlock modal when deposits are not available to unlockLocked deposits history/$[PreviousDeposit](/ostium-docs/shared-liquidity-layer/market-making-vault/deposit)[NextOLP token](/ostium-docs/shared-liquidity-layer/market-making-vault/olp-token)Last updated 1 month ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "OLP token",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/market-making-vault/olp-token",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Shared Liquidity Layer\n2. 📊Market Making Vault\n\n# OLP token\nOLP or Ostium Liquidity Provider token represents the LP share in the LP Market Making Vault.\n\n$\n## Minting\nLPs deposit USDC into the LP MM Vault. The protocol mints the equivalent number of OLP tokens, at the deposit entry time price, and sends tokens to the same wallet used to deposit. However, if the user deposits with a lockup period, they receive an NFT representing the OLP tokens, which are held in the vault until the lockup period ends and the user unlocks the tokens.\n\n## Burning\nOnce the withdrawal process is completed, the protocol burns OLP tokens and sends the equivalent USDC amount to the LP.\n\n## Rewards\nThe MM Vault accumulates these fees from trading activity (diagram here):\n\n• 30% of protocol opening fee\n• 100% of liquidation reward\n• 100% of rollover fee if the collateralization ratio is below 100%\n\nBy depositing capital into the MM Vault, LPs earn rewards, with fees generated from trading activity. Depositors can estimate their potential earnings through the projected APY displayed on the User Interface or manually derivation through observed protocol flows.\n\n## Pricing & Example\nFee flows are compounded directly into the vault, and as a result, any OLP token holdings. Sample flow:\n\n• Alice deposits 100 USDC into the MM Vault at time t, at which time 1 OLP = 1 USDC. She now has 100 OLP in her wallet.\n• At time t+1, the value of the MM Vault has grown programmatically as a result of compounding trading and liquidation fees. Now, 1 OLP = 1.10 USDC.\n• Alice requests to withdraw from the vault at time t+1, which in practice means burning her 100 OLP and redeeming them for their USDC value.\n• Alice receives 110 USDC, effectively posting a gain of 10%. Alice does not lock in her conversion price when she requests a withdrawal; she receives 110 USDC based on the conversion rate at the actual time of withdrawal itself.\n\n## APR Calculation\nTo standardize yield reporting and align with best practices used by leading DEXes, we calculate the Annual Percentage Rate (APR) based on the price change of the OLP over the past 30 days.\n\nAPR(%)=12⋅R30d⋅100APR (\\%) = 12 \\cdot R_{30d} \\cdot 100APR(%)=12⋅R30d​⋅100We apply a non-negative floor to ensure the APR only reflects positive performance. This approach is consistent with vault designs that avoid extrapolating or compounding negative returns.\n\nR_30d is the last 30 days' OLP price return:\n\nR30d=Pt−Pt−30Pt−30R_{30d} = \\dfrac{ P_t - P_{t-30} }{ P_{t-30} }R30d​=Pt−30​Pt​−Pt−30​​\n• P_t: OLP price today\n• P_t-30: OLP price 30 days ago\n\nThis APR represents a forward-looking extrapolation of recent performance, helping users evaluate yield potential based on actual OLP price behavior.\n\n/$[PreviousWithdraw](/ostium-docs/shared-liquidity-layer/market-making-vault/withdraw)[NextRisks](/ostium-docs/shared-liquidity-layer/risks)Last updated 13 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "⁉️Risks",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/shared-liquidity-layer/risks",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Shared Liquidity Layer\n\n# ⁉️Risks\nLiquidity Buffer and trading fees minimize the directional exposure risk for LPs.\n\n$As discussed in the Ostium Trading Engine section, fees attempt to minimize OI Imbalance, in order to maintain delta neutrality. However, if a high OI Imbalance and volatility periods happen simultaneously, this can result in directional exposure for LPs*.\n\n## Directional Exposure Risk\nDirectional exposure risk occurs when LPs are exposed to price changes in the underlying market. Our understanding of this risk is that 1) OI Imbalance creates the possibility of 2) price movements (volatility) driving uncertainty to LP returns*.\n\nThe following Volatility-OI Imbalance matrix illustrates how directional exposure risk changes accordingly:\n\n[Directional Exposure]\n\nLow Volatility\n\nHigh Volatility\n\nLow OI Imbalance\n\nlow\n\nmedium\n\nHigh OI Imbalance\n\nmedium\n\nhigh\n\nThe Imbalance Score is a metric developed by Ostium to measure the current overall directional exposure risk experienced by the protocol.\n\n*assuming the Liquidity Buffer is empty\n\n### Mitigation\nMitigating the directional exposure risk is fundamental to increasing the protocol's robustness. Ostium minimizes LP exposure through:\n\n• Liquidity Buffer: first settlement layer for profitable trade and supports the directional exposure risk, unless the Buffer is depleted;\n• Trading Fees: which have two purposes: 1) reward LPs for putting their funds at risk in service of protocol liquidity, with the possibility of being exposed to directional risk, and 2) drive the protocol towards equilibrium (closing the OI Imbalance or charging more in periods of high volatility).\n\nMinimizing risks for LPs and traders is at the core of Ostium's protocol design.\n\n### Monitoring & Improvements\nChaos Labs will actively monitor metrics assessing the protocol's variable directional exposure risk (e.g. Imbalance Score), and make parameter recommendations as needed to optimize risk mitigation. Their team works carefully in concert with the Ostium protocol to ensure this information leads to improvements in both user experience and risk reduction, pushing the protocol towards greater safety and robustness.\n\n/$[PreviousOLP token](/ostium-docs/shared-liquidity-layer/market-making-vault/olp-token)[NextOverview](/ostium-docs/supporting-infrastructure/overview)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "🔐Smart Contract Audits",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/security/smart-contract-audits",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Security\n\n# 🔐Smart Contract Audits\nSmart contract security is critical.\n\n$The integrity of our code is paramount. We've conducted comprehensive audits to identify potential vulnerabilities, carried out by industry experts.\n\n### Mainnet: Smart Contracts Addresses\nNameContract AddressproxyAdminAddress\n\n0x083F97BabF33D4abC03151B5DEc98170761f4025\n\nregistryAddress\n\n0x799a139aE56e11F0476aCE2f6118CfcAed9608d2\n\nvaultAddress\n\n0x20D419a8e12C45f88fDA7c5760bb6923Cee27F98\n\nlockedDepositNftAddress\n\n0xb4f1123BE58f5d69E1cf565ED8756C7fcf31c8D3\n\ntradingStorageAddress\n\n0xccd5891083a8acd2074690f65d3024e7d13d66e7\n\npairInfosAddress\n\n0x3890243a8fc091c626ed26c087a028b46bc9d66c\n\npairsStorageAddress\n\n0x260E349F643f12797fDc6f8c9d3df211D5577823\n\ntradingAddress\n\n0x6D0bA1f9996DBD8885827e1b2e8f6593e7702411\n\ntradingCallbacksAddress\n\n0x7720fC8c8680bF4a1Af99d44c6c265a74e9742a9\n\nopenPnlFeedAddress\n\n0xE607aC9FF58697c5978AfA1Fc1C5C437a6D1858c\n\ntradesUpKeepAddress\n\n0x959Da1452238F71F17f7DA5dbA2e9c04FEf57324\n\npriceRouterAddress\n\n0x4B0C3c77D398912491f192d265b237C8d4441AD7\n\npriceUpKeepAddress\n\n0x52B2a78E12b09B66C6c8ce291D653D40bAb77f0c\n\nprivatePriceUpKeepAddress\n\n0xB71ec9eBD8145daCaCF6724363143cb5667A3d36\n\nverifierAddress\n\n0xcCF233920e8cc9415ecF503b992881d69b6c47Ad\n\n### Testnet: Smart contract addresses\nRegistry0xf86cff7679BA3E99d21255d774088E25FE0ec34aProxyAdmin\n\n0xaB5583ebf187b926e48DeB9e9bb13418255c665C\n\nTimeLockOwner\n\n0xbc7B65D3Aa1C38B39AC63f131D5245C51b83acbc\n\nLockedDepositNft\n\n0xfFAd1f402030000C93152D38E384C202DD233445\n\nVault\n\n0x2fbf52c8769c5da05afee7853b12775461cD04d2\n\nTrading\n\n0x2A9B9c988393f46a2537B0ff11E98c2C15a95afe\n\nTradingStorage\n\n0x0b9F5243B29938668c9Cfbd7557A389EC7Ef88b8\n\nPairInfos\n\n0xEF5D3fC8A4651B32D2DAB967E1D91a67eCfa953E\n\nPairsStorage\n\n0x81e252CCF6BB99202220FDc0c5788bBd9e2473D0\n\nTradingCallbacks\n\n0x83DC7c5dDeAD58f47230b70e6EF6bc44064BD814\n\nOpenPnlFeed\n\n0x27db8B73eC5cbaa17B4e7D3D3F07EBDb2eE3e154\n\nPriceRouter\n\n0x30DA14a620c9724C1Bb5d1f04049a29e2413d3aA\n\nPriceUpKeep\n\n0x297775475E875025F58789dD46A9E2dcFCB0a1e1\n\nPrivatePriceUpKeep\n\n0x5d3Af2Ab23a5F38c548151F507F6dded9979B328\n\nVerifier\n\n0x52C8c22BF47657C172e5D7a7FB2C1156916BAc46\n\nTradesUpKeep\n\n0x9404A01D0546907e0bDCD0545146cB9781416E4c\n\nMockUsdc\n\n0xe73B11Fb1e3eeEe8AF2a23079A4410Fe1B370548\n\nGelato forwarder / PairInfosManager\n\n0xad42c5da19b8d3f8c20847cb5a1a2deb502b5d46\n\n### Zellic\nWe conducted a first audit with Zellic. Report below.\n\n[1MBOstium - Zellic Audit Report (1).pdfpdf](https://1263702948-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FCEDPLHGTrrpP1i2dbe3d%2Fuploads%2FaMgw1k5iR4SvbYWRcs7q%2FOstium%20-%20Zellic%20Audit%20Report%20(1).pdf?alt=media&token=771b25d4-be83-4a49-b1b5-8a9184d2b3f6)\n### ThreeSigma\nWe conducted a second audit with ThreeSigma. Report below.\n\n[7MBOstiumAudit.pdfpdf](https://1263702948-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FCEDPLHGTrrpP1i2dbe3d%2Fuploads%2FMpYIMzIusmebDMScUlYB%2FOstiumAudit.pdf?alt=media&token=7043d99e-ba05-4ad1-8505-d3cf9e2a6415)\n### Pashov\n[2MBOstium-security-review_2025-01-21.pdfpdf](https://1263702948-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FCEDPLHGTrrpP1i2dbe3d%2Fuploads%2FG0Of6YAPlrOIPs51aj16%2FOstium-security-review_2025-01-21.pdf?alt=media&token=162c18f6-54fe-4dfe-be56-826ad040fff0)[689KBOstium-security-review_2025-04-06.pdfpdf](https://1263702948-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FCEDPLHGTrrpP1i2dbe3d%2Fuploads%2F7b08UITTgMLh1ej19d7I%2FOstium-security-review_2025-04-06.pdf?alt=media&token=a61ab4ef-2245-4ec6-b865-e8069d40a332)/$[PreviousAPI & SDK](/ostium-docs/supporting-infrastructure/api-and-sdk)[NextEconomic Audit](/ostium-docs/security/economic-audit)Last updated 10 days ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "💰Economic Audit",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/security/economic-audit",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Security\n\n# 💰Economic Audit\nEconomic security is critical.\n\n$In addition to Smart Contract audits, we conducted extensive mechanism design research, parameter testing, and a full economic audit with DeFi risk management firm Chaos Labs.\n\n#### Risk Research\nOur research on the Imbalance Score with Chaos Labs helped build a framework for measuring cumulative pool delta risk for use in risk monitoring and parameter adjustment (e.g., OI caps).\n\n#### Economic Audit: Chaos Labs\nWe are in the process of conducting an economic audit with Chaos, which will be shared in the weeks leading up to trading launch.\n\n/$[PreviousSmart Contract Audits](/ostium-docs/security/smart-contract-audits)[NextTerms of Use](/ostium-docs/legal/terms-of-use)Last updated 12 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Terms of Use",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/legal/terms-of-use",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. LEGAL\n\n# Terms of Use\nComing soon.\n\n[PreviousEconomic Audit](/ostium-docs/security/economic-audit)[NextDisclaimer](/ostium-docs/legal/disclaimer)",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Disclaimer",
+        "url": "https://ostium-labs.gitbook.io/ostium-docs/legal/disclaimer",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. LEGAL\n\n# Disclaimer\nComing soon.\n\n[PreviousTerms of Use](/ostium-docs/legal/terms-of-use)",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      }
+    ]
+  },
+  "failed_pages": [
+    {
+      "url": "https://ostium-labs.gitbook.io/ostium-docs",
+      "error": "Duplicate content"
+    }
+  ]
+}

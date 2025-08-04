@@ -1,0 +1,5704 @@
+# Gitbook Documentation Export
+Source: https://docs.stork.network
+Platform: Gitbook (confidence: 0.8)
+Exported: 2025-08-04 14:59:07
+Total Pages: 35
+Failed Pages: 3
+
+================================================================================
+
+## Table of Contents
+
+1. [Welcome to Stork](https://docs.stork.network)
+2. [Core Concepts](https://docs.stork.network/introduction/core-concepts)
+3. [How It Works](https://docs.stork.network/introduction/how-it-works)
+4. [Products](https://docs.stork.network/introduction/products)
+5. [Becoming a Publisher](https://docs.stork.network/getting-started/becoming-a-publisher)
+6. [Becoming a Subscriber](https://docs.stork.network/getting-started/becoming-a-subscriber)
+7. [Putting Data On-Chain](https://docs.stork.network/getting-started/putting-data-on-chain)
+8. [Accessing Data On-Chain](https://docs.stork.network/getting-started/accessing-data-on-chain)
+9. [Websocket API](https://docs.stork.network/api-reference/websocket-api)
+10. [Publisher](https://docs.stork.network/api-reference/websocket-api/publisher)
+11. [Subscriber](https://docs.stork.network/api-reference/websocket-api/subscriber)
+12. [REST API](https://docs.stork.network/api-reference/rest-api)
+13. [Contract APIs](https://docs.stork.network/api-reference/contract-apis)
+14. [EVM](https://docs.stork.network/api-reference/contract-apis/evm)
+15. [Solana / SVM](https://docs.stork.network/api-reference/contract-apis/solana)
+16. [Sui](https://docs.stork.network/api-reference/contract-apis/sui)
+17. [Aptos](https://docs.stork.network/api-reference/contract-apis/aptos)
+18. [CosmWasm](https://docs.stork.network/api-reference/contract-apis/cosmwasm)
+19. [Chain Pusher Configs](https://docs.stork.network/api-reference/chain-pusher-configs)
+20. [Asset Config YAML](https://docs.stork.network/api-reference/chain-pusher-configs/asset-config-yaml)
+21. [Publisher Agent Configs](https://docs.stork.network/api-reference/publisher-agent-configs)
+22. [Config JSON](https://docs.stork.network/api-reference/publisher-agent-configs/config-json)
+23. [Keys JSON](https://docs.stork.network/api-reference/publisher-agent-configs/keys-json)
+24. [Asset ID Registry](https://docs.stork.network/resources/asset-id-registry)
+25. [Stork Pushed Assets](https://docs.stork.network/resources/stork-pushed-assets)
+26. [Contract Addresses](https://docs.stork.network/resources/contract-addresses)
+27. [EVM](https://docs.stork.network/resources/contract-addresses/evm)
+28. [Solana / SVM](https://docs.stork.network/resources/contract-addresses/solana)
+29. [Sui](https://docs.stork.network/resources/contract-addresses/sui)
+30. [Aptos](https://docs.stork.network/resources/contract-addresses/aptos)
+31. [CosmWasm](https://docs.stork.network/resources/contract-addresses/cosmwasm)
+32. [Fuel](https://docs.stork.network/resources/contract-addresses/fuel)
+33. [Adapters](https://docs.stork.network/resources/adapters)
+34. [Public Keys](https://docs.stork.network/resources/public-keys)
+35. [FAQ](https://docs.stork.network/resources/faq)
+
+================================================================================
+
+# Welcome to Stork
+
+Source: https://docs.stork.network
+Extraction Method: playwright
+
+Copy
+1. INTRODUCTION
+
+# Welcome to Stork
+$Stork is an oracle protocol that enables ultra low latency connections between data providers and both on and off-chain applications. The most common use-case for Stork is pulling and consuming market data in the form of real time price feeds for DeFi.
+
+The core technical principles of Stork are:
+
+• Modularity
+• Low latency / high throughput
+• Cost efficiency
+• Arbitrary data support
+• Transparency, verifiability, and security
+
+Stork is implemented as a pull oracle. Stork continuously aggregates, verifies, and audits data from trusted publishers, and makes that aggregated data available at sub-second latency and frequency. This data can then be pulled into any on or off-chain application as often as needed.
+
+Stork was created with the principle of trustlessness in mind. As such, all data inputs and outputs to Stork are cryptographically verifiable. This includes the underlying publisher data as well as Stork’s aggregated results. Stork currently supports 370+ assets on 60+ chains, including EVM chains, Solana, Sui, Aptos, and more, and is easily deployed on any other chain not yet supported.
+
+Chain deployments and asset additions are available upon request. For a full list of supported chains, see the Contract Addresses page. For a full list of supported assets, see the Asset ID Registry page.
+
+To learn more about how Stork works, visit Core Concepts and How It Works.
+
+Interested? Contact Stork Labs to determine appropriate feeds that meet your requirements. sales@stork.network or X (formerly Twitter) DMs open.
+
+/$[NextCore Concepts](/introduction/core-concepts)Last updated 1 month ago
+
+================================================================================
+
+# Core Concepts
+
+Source: https://docs.stork.network/introduction/core-concepts
+Extraction Method: playwright
+
+Copy
+1. INTRODUCTION
+
+# Core Concepts
+Understanding oracle models, Stork-specific data primitives, and Stork's advantages.
+
+$
+## Push vs Pull Oracles
+Oracles are essential for providing on-chain applications access to off-chain data. Push and pull are the two primary oracle models in use across blockchains. From price and derivatives feeds for DeFi, to weather data for insurance, or outcomes of real-world events for prediction markets, data from oracles is critical to the existence of many of the most popular decentralized apps.
+
+Stork's implementation of the pull oracle is exemplified by the following attributes:
+
+• Update Frequency — Pull oracles allow for updates as often as needed.
+• Latency — Because the update can happen whenever needed, the price age or latency is reduced from minutes to milliseconds.
+• Efficiency — Without the need to continuously push unused data, pull oracles achieve much better gas (cost) efficiency.
+• Ease of use — Whereas push oracles introduce reliance on the oracle provider to get data on-chain, pull oracles allow anyone to put data on chain without having to rely on the provider.
+
+### Push Oracles
+The older of the two oracle models, push oracles operate by periodically pushing data onto the blockchain in regular intervals, often called 'heartbeats'. This data is submitted to the oracle contract on-chain where it is then stored for use in other smart contracts. This method ensures that a continuous and predictable flow of data is present on-chain, however offers little in the way of flexibility. Furthermore, they are considered inefficient due to the inevitable periods of time where data is being pushed on-chain but going unused between updates. The heartbeat of data in a traditional push oracle also does not allow for scaling the frequency of updates to the demand of many real time applications, resulting in data that can become too stale to be useful. Due to the gas fees associated with putting data on-chain, push oracles often operate on very slow heartbeats (ex: 1-2 updates per hour) to conserve gas fees and remain economically viable.
+
+### Pull Oracles
+Originally called a hybrid oracle, Stork created the pull oracle model as an answer to the issues with push oracles. Pull oracles operate by only putting data on-chain exactly when it’s needed. In contrast to the heartbeat of data being pushed on-chain by the oracle operator in push oracles, Stork’s pull oracle operates by allowing subscribers to listen to signed data updates in an off-chain application, and post those updates to the official Stork contract whenever they need to. Anyone is able to post updates to the Stork contract because Stork data updates are verified for both signatures and recency before being stored. Gas costs are also minimized on a per application basis, as the onus of placing data on-chain can be shared. Upon updating the Stork contract, the relevant application logic can then be called. This logic flow can be achieved within a single transaction, meaning the on-chain data is updated in the same transaction as it's consumed in your smart-contract.
+
+## Temporal Numeric Values
+The prominent use-case for oracles on blockchains is for price feeds. Oracles facilitate the ability to get the price of a cryptocurrency, real-world asset, or any other asset or derivative for use in DeFi applications on chain. In some instances, there have been application-specific custom built oracles for more niche purposes, like putting outcomes of real-world events on-chain for prediction markets, or getting verifiable randomness on-chain. Stork takes these common use cases and merges them with the generic "Temporal Numeric Value" primitive. This primitive contains:
+
+• A UNIX timestamp with nanosecond precision
+• A signed integer, multiplied by 10^18 for 18 decimal places of precision
+
+Out of the box, Stork supports continuous real-time, ephemeral, or one time use data on-chain, so long as it can be represented as a timestamped number.
+
+Stork supports price feeds for all your favorite assets, but can also be used for unique cases, ex: putting your fitness data on-chain, or virality metrics from a social media platform. The data you can put on-chain with Stork is only limited by what you can think of.
+
+## Sub-Second Latency
+One of Stork’s key differentiators in the oracle landscape is its ultra-low latency. This latency is sub-second, and depending on the specific application often closer to just several 10ths of a second. This means when an update lands on-chain in the Stork contract for applications to consume, it’s close to as fresh as it could possibly be without eliminating chain-latency. Not only are Stork price updates exceptionally fresh on-chain, but Stork’s aggregators also have fresh data at minimum every 500ms. This allows applications using Stork data to ensure they always have the most recent data.
+
+## Signatures
+Signatures are one of the core cryptographic primitives used in computing, from the traditional internet to crypto. Using asymmetric cryptography, signatures allow one party to "sign" a message by applying a mathematical (encryption) function to it using a secret key as an input. The message can then be sent to anyone, who can verify the sender by checking the signature against the supposed sender's public key (a number that the sender lets everyone know). The mathematical relationship between the public and private keys is such that if and only if a message was signed with the matching private key, you can verify it with the public key.
+
+Stork utilizes signatures to make assurances in a number of places. When sending data to the aggregators, publishers sign their messages first. After receiving and aggregating the publisher signed data, the Stork aggregator then signs the aggregated price to be consumed by subscribers. These signatures are then verified in Stork contracts on-chain to make the following assurances:
+
+1. The original publisher data is coming from the correct publishers.
+2. The Stork aggregated data is coming from a Stork aggregator.
+3. The Stork aggregator is using the aggregation method asserted.
+
+Stork utilizes ECDSA with secp256k1 keypairs for signing, which is the same elliptic curve cryptography used by Ethereum. More information on Stork’s use of signatures can be found in How It Works.
+
+## Data Aggregation
+Data aggregation is the process of collecting multiple discrete data streams representing the same asset and combining them deterministically to output a consolidated distinct output. Stork's data aggregation is resilient to failures of a single source.
+
+Using just one data source leaves the consumer of that data vulnerable to:
+
+• Interruptions in data flow due to unforeseen (or planned) issues in the publisher
+• Inconsistencies and inaccuracies due to the publishers specific data collection methods
+• Malicious manipulation of critical data, whether by the publisher themselves or a hostile actor who's gained access to the publishers systems
+
+By using a network of independent decentralized data publishers and aggregating their feeds - much like using a network of independent nodes in a blockchain - the consumer of the data is protected against the pitfalls associated with a single source of truth and single point of failure.
+
+## Asset IDs
+Asset IDs are names for specific feeds of data. They are used throughout Stork to identify data, and are often seen in both plain-text and encoded form. An encoded asset ID is just the keccak256 hash of the plaintext asset ID, and is commonly used to identify an asset on-chain. For example, the BTC/USD price pair would be identified as:
+
+• Asset ID: BTCUSD
+• Encoded Asset ID: keccak256("BTCUSD") => 0x7404e3d104ea7841c3d9e6fd20adfe99b4ad586bc08d8f3bd3afef894cf184de
+
+For a full list of asset IDs and corresponding encodings, please see the Asset ID Registry.
+
+## Prices
+
+### Spot Prices
+The spot price of an asset is the current price in the marketplace.
+
+An example of this calculation (used in Storks in-house publisher) is:
+
+1. Take the order book midpoint price of the asset from all of the highest volume exchanges
+2. Calculate the median of those prices
+
+### Perpetual Future Mark Price
+The perpetual future mark price of an asset is the underlying mark price of the perp contract. This, like the spot price of an asset, is an aggregate of from the publisher calculated prices.
+
+An example of this calculation (used in Storks in-house publisher) is:
+
+MarkPricet=median(PerpPrice0t,PerpPrice1t,...,PerpPricent)USDT/USDtMark Price_{t} = \frac{median(Perp Price_{0t},Perp Price_{1t},...,Perp Price_{nt})}{USDT/USD_{t}}MarkPricet​=USDT/USDt​median(PerpPrice0t​,PerpPrice1t​,...,PerpPricent​)​where:
+
+• PerpPrice(it): Price of asset on exchange i at time t
+
+and:
+
+USDT/USDt=median(SpotPrice0t,SpotPrice1t,...,SpotPricent)USDT/USD_{t} = median(SpotPrice_{0t},SpotPrice_{1t},...,SpotPrice_{nt})USDT/USDt​=median(SpotPrice0t​,SpotPrice1t​,...,SpotPricent​)where:
+
+• SpotPrice(it): Price of USDT-USD exchange i at time t
+
+### EMA Garman-Klass Volatility
+Garman-Klass is a common estimator of price volatility based on OHLC prices, improving on the basic volatility by considering extreme prices within a period instead of just the start and end of a period.
+
+Traditionally Garman-Klass volatility is computed over a fixed period and gives every period an equal weight. Since Stork deals with real time data we'd prefer to weigh recent volatility more heavily. We use the Garman-Klass formula's computation for each OHLC period, but rather than taking an average over a fixed number of periods, we apply an exponential moving average so that we can quickly report sudden increases in volatility.
+
+We compute the EMA volatility for period n+1 given the EMA volatility for period n, the open, high, low and close prices for period n, and a fixed decay parameter lambda using the formula:
+
+(σ^n+1GK)2=λ[12log⁡(HnLn)2−(log⁡(4)−1)log⁡(CnOn)2]+(1−λ)(σ^nGK)2\left(\hat\sigma^{GK}_{n+1}\right)^2 = \lambda \left[\frac{1}{2}\log\left(\frac{H_n}{L_n}\right)^2-(\log(4)-1) \log \left( \frac{C_n}{O_n}\right)^2\right] + (1-\lambda)\left(\hat\sigma^{GK}_{n}\right)^2(σ^n+1GK​)2=λ[21​log(Ln​Hn​​)2−(log(4)−1)log(On​Cn​​)2]+(1−λ)(σ^nGK​)2EMA Garman-Klass Volatility feed names are suffixed with _VGK.
+
+/$[PreviousWelcome to Stork](/)[NextHow It Works](/introduction/how-it-works)Last updated 5 months ago
+
+================================================================================
+
+# How It Works
+
+Source: https://docs.stork.network/introduction/how-it-works
+Extraction Method: playwright
+
+Copy
+1. INTRODUCTION
+
+# How It Works
+Understanding the layers of Stork's core architecture and how they work together.
+
+$
+## Architecture
+Stork can be cleanly divided into 4 core layers:
+
+• Publishers
+• Subscribers
+• Aggregators
+• On-Chain Contracts
+
+Stork Architecture DiagramThese layers all work together to make up the core architecture of Stork. At a high level, the interaction between these layers is as follows:
+
+• Publishers provide signed streams of data via websocket to Aggregators.
+• Aggregators listen to streams of Publisher data via websocket, aggregate and sign those streams, then push the aggregated data streams to Subscribers.
+• Subscribers consume streams of data via websocket (or REST requests) from Aggregators based on their needs.
+• Subscribers can then do whatever they want with the aggregated data, but most commonly use this data in smart-contracts by sending it to the Stork oracle contract on their chain of choice whenever necessary, or leverage it off-chain in a decentralized exchange.
+• Signatures are verified in the Aggregator, in the on-chain contracts, and optionally by the subscribers.
+
+Continue reading for more specifics on how these components work.
+
+### Publishers
+Where the data starts its journey, Publishers are decentralized independent firms and organizations that contribute data to Stork. Most often, Publishers are organizations that already have data that would be useful on-chain, and choose to contribute that data to Stork as a secondary outlet. Some examples of publishers are:
+
+• High Frequency Trading firms
+• Decentralized and Centralized Exchanges
+• Predictions markets
+
+Publishers make their data available to Aggregators, and by extension Subscribers, by running the Stork Publisher Agent, an open-source application that can easily be deployed via a pre-built docker container. The publisher agent also handles signing and sending the data to Aggregators.
+
+Have data you want to contribute? Check out Becoming a Publisher for more information.
+
+### Aggregators
+If Stork was a sandwich, Aggregators would be the meat. This is where the heavy lifting happens, and data is consolidated into its final form to be sent along its way. Aggregators simply listen to data from relevant Publishers, aggregate this data using an aggregation function, sign the data (proving not only the source, but also the aggregation method), and then push data containing the aggregate, its signature, as well as all of the original publisher data and their signatures, to subscribers via websocket. They also make this data available via a REST endpoint.
+
+For interacting with Aggregator APIs, see the websocket API and REST API docs
+
+Stork Aggregators can use one of several aggregation functions. The available functions are:
+
+• Median - The median of the constituent Publisher data.
+• Average - The average of the constituent Publisher data.
+• Weighted Average - A custom weighted average of the constituent Publisher data.
+
+The most commonly used aggregation method is median, which provides a good balance of simplicity, speed, and protections against subsets of errant Publishers.
+
+Aggregators are run by Stork Labs in redundant sets. They are highly configurable to the specific needs of individual applications. Though configurable, Aggregators typically provide fresh data every 500ms, or whenever the aggregate data moves by 0.1%, whichever happens first. This achieves a blazingly fast sub-second update frequency.
+
+### Subscribers
+Subscribers are the consumers in the system. After selecting a suitable Aggregator with a specific method and Publishers of the necessary data feeds, the Subscriber listens to the Aggregator's websocket to continuously receive the latest data as soon as it's available. The latest data can also be retrieved in one-off calls to the Aggregator's REST API.
+
+What the Subscriber does with this data is up to the Subscriber, however the common use-cases can be broadly categorized into two major categories: on-chain and off-chain.
+
+#### Off-Chain
+While oracles are typically thought of as being used for putting data on-chain, there is no rule that the data feeds must ultimately end up on a blockchain. Off-chain applications can benefit from low-latency, high-frequency, and high-accuracy data feeds as much as any smart-contract. Some examples of off-chain uses are:
+
+• Decentralized exchanges
+• Price analytics
+• High frequency trading execution platforms
+• Generation of derivatives to be repackaged in the form of a new Publisher on Stork
+
+#### On-Chain
+A common use of Stork data by a Subscriber is to put the data on-chain for use in smart contracts. Commonly, these are lending protocols, DEXes, or prediction markets.
+
+To use data on-chain, there are two strategies.
+
+• Running the open-source Chain Pusher
+• Updating per-interaction in your dApp client
+
+For more information on using these strategies to put data on-chain, please see Putting Data On-Chain.
+
+Interested in becoming a subscriber? Check out Becoming a Subscriber for more info.
+
+### On-Chain Contracts
+The official Stork contracts are the on-chain components of Stork. These contracts are responsible for the following:
+
+• Maintaining a registry of temporal numeric value (TNV) feeds that associate an encoded asset ID with the most recent data for that asset.
+• Accepting and verifying TNV updates for recency and signature validity.
+• Updating relevant feeds upon submission and verification of a posted update.
+• Providing public interface functions to easily read the latest value for a feed from another smart contract.
+
+For more information on Stork’s smart-contracts, see the API Reference, the stork-external github repo, or the Contract Addresses page.
+
+## Verifiability
+Stork is built with the principles of trustlessness and decentralization enshrined, and as such, makes thorough use of cryptographic primitives throughout the system.
+
+Stork follows the lead of Ethereum and Bitcoin in using secp256k1 keypairs with ECDSA asymmetric signatures. Stork and its publishers sign messages using an implementation of the EIP-712 signing spec, and use official EVM keypairs for this purpose. This offers several advantages, including leveraging the extensive real world testing this method has gone through, as well as the near universal support by blockchain VMs, even in cases where it is not the primary curve or signature method on that chain.
+
+Signatures in Stork are included in the following places:
+
+1. Publishers sign their data updates using their private key
+2. Aggregators sign their data updates using their private key
+
+It's important to remember that Aggregator signatures are signatures for the entire update, including the:
+
+• Temporal Numeric Value (Data point in the form of timestamp + number)
+• Aggregation Function
+• Constituent Publisher data and their signatures
+
+These signatures allow cryptographic verification in the following instances:
+
+1. Aggregators verify the signatures of their constituent Publishers data to determine which updates to verify, maintaining trustlessness while optimizing for throughput
+2. The on-chain contracts verify the Aggregators signatures to ensure only valid updates can ever be posted on-chain
+3. Subscribers can optionally verify both the Aggregators and Publishers signatures before utilizing the data.
+
+This series of signatures and verifications enables end-to-end trustlessness in Stork intrinsically.
+
+## Scalability
+Stork has been designed to scale virtually infinitely. Due to Stork’s architecture, and the ability to segregate aggregation responsibility between multiple Aggregators, Stork’s latency does not meaningfully change depending on the number of assets. Scaling of your application is not and will never be limited by Stork.
+
+## Extensibility
+As touched upon in the TNV section of Core Concepts, one of Stork’s unique traits is its Temporal Numeric Value primitive. This is primitive that includes a (unix) timestamp and a number. Commonly, this would be an asset price and timestamp of aggregation. It can also represent any sort of timestamped data, allowing for much greater extensibility than other oracles.
+
+The specific data you want your app to use on-chain is not prescribed by Stork. Everything from real world prediction market data, personal data like fitness metrics, or social media metrics, and other first party data can and should go on-chain with Stork.
+
+/$[PreviousCore Concepts](/introduction/core-concepts)[NextProducts](/introduction/products)Last updated 2 months ago
+
+================================================================================
+
+# Products
+
+Source: https://docs.stork.network/introduction/products
+Extraction Method: playwright
+
+Copy
+1. INTRODUCTION
+
+# Products
+Stork for Real Time, Options, StarkEx, and the Composite Oracle Service.
+
+$
+### Stork for Real Time
+Stork for Real Time is an ultra low-latency, decentralized off and on-chain price feed designed for any chain. Stork for Real Time is powered by a decentralized network of data publishers, and signed with a cross-chain compatible signature. Stork for Real Time prioritizes performance, using ultra-fast websockets to ensure data is available at the millisecond level, similar to the data used for trading in TradFi.
+
+Using an off-chain, decentralized feed gives protocols the ability to perform initial processing off-chain, and elect to only push on-chain the price updates that are relevant to their product. Since prices are signed in a chain-compatible way, protocols can use Stork’s Contract, or their own smart contract, to verify the feed on-chain, proving that the data is legitimate.
+
+### Stork for StarkEx
+Stork maintains a first class partnership with StarkEx. This enables Stork to provide oracle services that are accepted natively by StarkEx. The key difference between Stork for Real Time and Stork for StarkEx is that the signatures used are compatible with StarkEx, and present only in the publisher messages. Also, publishers use StarkEX's native signatures when providing data for StarkEX users.
+
+### Composite Oracle Service
+A Composite Oracle Service (COS) allows for modular and configurable custom Aggregators enabled by Storks core architecture. A COS is a tuned oracle that provides aggregated data leveraging Stork's decentralized publisher network, while creating a composite of the specific assets and aggregation methods required by a Subscriber.
+
+For more information about how Stork’s core architecture enables COS, see How It Works.
+
+Interested? Contact Stork Labs to determine appropriate feeds that meet your requirements. sales@stork.network or Twitter DMs open.
+
+/$[PreviousHow It Works](/introduction/how-it-works)[NextBecoming a Publisher](/getting-started/becoming-a-publisher)Last updated 1 month ago
+
+================================================================================
+
+# Becoming a Publisher
+
+Source: https://docs.stork.network/getting-started/becoming-a-publisher
+Extraction Method: playwright
+
+Copy
+1. Getting Started
+
+# Becoming a Publisher
+Contributing data to Stork.
+
+$Publishers on Stork are a decentralized network of data providers that are the origin of all data on Stork. For more information on publishers, see How It Works.
+
+### Who Can Become a Publisher?
+Anyone with high-frequency, high-accuracy, or first-party data can become a publisher on Stork. If you have data streams you feel would be useful on-chain or off-chain, don't hesitate to reach out about becoming a publisher.
+
+### Setting up the Publisher Agent
+The publisher agent is an open-source application that takes in your data and handles signing and communication with Stork Aggregators. It can be found in the stork-external github repo, along with instructions for setting it up on your hardware via Docker.
+
+Interested in becoming a Publisher? Contact Stork Labs! Email: publishers@stork.network Twitter: @StorkOracle
+
+/$[PreviousProducts](/introduction/products)[NextBecoming a Subscriber](/getting-started/becoming-a-subscriber)Last updated 5 months ago
+
+================================================================================
+
+# Becoming a Subscriber
+
+Source: https://docs.stork.network/getting-started/becoming-a-subscriber
+Extraction Method: playwright
+Components: code_block(1)
+
+Copy
+1. Getting Started
+
+# Becoming a Subscriber
+Consuming data from Stork.
+
+$Subscribers on Stork are the consumers of Stork aggregated data.
+
+### Who Can Become a Subscriber?
+Anyone who has a need for high-frequency, high-accuracy, low-latency data can become a Subscriber. Storks data feeds are measurably faster, more efficient and more stable than contemporary oracles.
+
+### Using Data Off-Chain
+Using data off-chain is as simple as listening to the Aggregator websocket or hitting its REST API, and then using the update data in your application. Both APIs respond with JSON messages that have a top level field called data with the following structure:
+
+Copy
+```
+{
+    "data": [
+        "<plain-text asset id>": {
+            "timestamp": <unix timestamp>,
+            "asset_id": "<plain-text asset id>,
+            "signature_type": "<signature type - evm | stark>",
+            "trigger": "<trigger>",
+            "price": "<price multiplied by 10^18>",
+            "stork_signed_price": {
+                "public_key": "<stork aggregator public key>",
+                "encoded_asset_id": "<keccak256 encoded asset id>",
+                "price": "<price multiplied by 10^18>",
+                "timestamped_signature": {
+                    "signature": {
+                        "r": "<r component of ECDSA secp256k1 signature>",
+                        "s": "<r component of ECDSA secp256k1 signature>",
+                        "v": "<s component of ECDSA secp256k1 signature"
+                    },
+                    "timestamp": <unix timestamp>,
+                    "msg_hash": "keccak256 message hash"
+                },
+                "publisher_merkle_root": "<publisher merkle root",
+                "calculation_alg": {
+                    "type": "<aggregation function name>",
+                    "version": "<aggregation function version",
+                    "checksum": "<checksum for aggregation function>"
+                }
+            },
+            "signed_prices": [
+                {
+                    "publisher_key": "<publishers public key>",
+                    "external_asset_id": "<plain-text asset id",
+                    "signature_type": "<signature type - evm | stark>",
+                    "price": "price multiplied by 10^18",
+                    "timestamped_signature": {
+                        "signature": {
+                            "r": "<r component of ECDSA secp256k1 signature>",
+                            "s": "<r component of ECDSA secp256k1 signature>",
+                            "v": "<s component of ECDSA secp256k1 signature"
+                        },
+                        "timestamp": <unix timestamp>,
+                        "msg_hash": "<keccak256 message hash>"
+                    }
+                },
+                ...
+            ]
+        }
+    }
+}
+```
+
+## Using Data On-Chain
+For information on putting data on-chain and accessing it from your smart-contract, see the following sections:
+
+[Putting Data On-Chain](/getting-started/putting-data-on-chain)[Accessing Data On-Chain](/getting-started/accessing-data-on-chain)Interested in becoming a Subscriber? Contact Stork Labs! Email: sales@stork.network Twitter: @StorkOracle
+
+/$[PreviousBecoming a Publisher](/getting-started/becoming-a-publisher)[NextPutting Data On-Chain](/getting-started/putting-data-on-chain)Last updated 3 months ago
+
+================================================================================
+
+# Putting Data On-Chain
+
+Source: https://docs.stork.network/getting-started/putting-data-on-chain
+Extraction Method: playwright
+
+Copy
+1. Getting Started
+
+# Putting Data On-Chain
+Various methods for putting off-chain Stork signed data on-chain.
+
+$In order for Stork signed data feeds to be usable in on-chain smart contracts, the data must be written to the Stork contract on the relevant blockchain. There are two primary methods to achieve this:
+
+• Running the open-source Chain Pusher
+• Updating per-interaction in your dApp client
+
+### Running the Chain Pusher
+The Chain Pusher is an application that handles the communication with an Aggregator and the on-chain stork contract automatically. Using a simple asset config that defines which assets to write, and the triggers for writing them (time intervals, price change %s), the Chain Pusher allows a continuous stream of updates to be put on-chain with a single command. The Chain Pusher, and instructions for getting it running, can be found in the stork-external github repo.
+
+It's important to note that when using the Chain Pusher, the Subscriber is responsible for the gas fees associated with putting Stork data on-chain. These gas fees are split between all Subscribers running the Chain Pusher for the same asset based on percentage of update volume. Depending on the popularity of the asset(s), gas fees may vary.
+
+### Updating on a Per-Interaction Basis
+The second method of using Stork data on-chain is baking the data feed update call into your smart contracts client interface. This is the most efficient usage of a pull oracle, and follows this pattern:
+
+1. User Interacts with your dApp front-end (client) that will call a smart-contract method that consumes Stork data.
+2. The client hits the Stork REST API for the latest update for the relevant data, or uses most recent data from the websocket.
+3. The client crafts a transaction that first includes an instruction to update the value on the Stork contract, then an instruction to interact with your smart-contracts method that will consume the price update. (for information on writing data to the Stork contract, see the Contract APIs)
+
+Because of atomic and ordered transaction processing, which is the standard for most blockchain architectures, the price the dApp's smart-contract uses is empirically as fresh as it possibly could be. If something is wrong with the price update (an invalid signature or contents), the Stork contract will catch this and refuse to update the price and the transaction will fail. If for some reason a newer update already exists on-chain (ex: a user tries to maliciously inject an old but validly signed price), the Stork contract will reject the update and the transaction will proceed with the most recent price.
+
+In this model, the user interacting with your dApp is responsible for paying the gas fees associated with putting Stork data on-chain.
+
+/$[PreviousBecoming a Subscriber](/getting-started/becoming-a-subscriber)[NextAccessing Data On-Chain](/getting-started/accessing-data-on-chain)Last updated 3 months ago
+
+================================================================================
+
+# Accessing Data On-Chain
+
+Source: https://docs.stork.network/getting-started/accessing-data-on-chain
+Extraction Method: playwright
+
+Copy
+1. Getting Started
+
+# Accessing Data On-Chain
+Using Stork data in your smart-contract.
+
+$Stork's on-chain contracts are what ultimately allow leveraging Stork's low-latency trustless data on-chain. This involves calling the chain-specific contracts version of a get_temporal_numeric_value function with the appropriate information about the relevant Asset ID.
+
+To see which chains Stork currently supports, see the Contract Addresses section:
+
+[Contract Addresses](/resources/contract-addresses)For specific documentation and interacting with the on-chain contracts interface, see the Contract APIs section:
+
+[Contract APIs](/api-reference/contract-apis)/$[PreviousPutting Data On-Chain](/getting-started/putting-data-on-chain)[NextWebsocket API](/api-reference/websocket-api)Last updated 3 months ago
+
+================================================================================
+
+# Websocket API
+
+Source: https://docs.stork.network/api-reference/websocket-api
+Extraction Method: playwright
+
+Copy
+1. API Reference
+
+# Websocket API
+$Stork Aggregators expose websocket endpoints for both Publishers and Subscribers. Publishers use this to continuously push their signed data to the Aggregators, while Subscribers can use this to listen to the ultra low-latency stream of signed aggregated data from Stork.
+
+These docs use wscat, a common CLI tool for interacting with websockets, for examples. This is just for legibility and the websockets can be interacted with using any tool or library that supports the standard websocket spec.
+
+[Publisher](/api-reference/websocket-api/publisher)[Subscriber](/api-reference/websocket-api/subscriber)/$Last updated 5 months ago
+
+================================================================================
+
+# Publisher
+
+Source: https://docs.stork.network/api-reference/websocket-api/publisher
+Extraction Method: playwright
+Components: code_block(7)
+
+Copy
+1. API Reference
+2. Websocket API
+
+# Publisher
+Publishing data to a Stork Aggregator via WebSocket.
+
+$
+## Base Endpoint
+The standard endpoint for interacting with Stork via websocket is:
+
+Copy
+```
+wss://api.jp.stork-oracle.network
+```
+
+## Authentication
+All websocket connection requests must include an Authorization header with the value set as Basic <token> . For example:
+
+Copy
+```
+wscat -c 'wss://api.jp.stork-oracle.network/evm/publish' -H "Authorization: Basic fakeToken123"
+```
+
+## Endpoints
+
+### /evm/publish
+Publish signed data updates using EVM-compatible signatures.
+
+#### Example:
+Copy
+```
+wscat -c 'wss://api.jp.stork-oracle.network/evm/publish' -H "Authorization: Basic fakeToken123"
+```
+
+### /stark/publish
+Publish signed data updates using Stark-compatible signatures
+
+#### Example:
+Copy
+```
+wscat -c 'wss://api.jp.stork-oracle.network/stark/publish' -H "Authorization: Basic fakeToken123"
+```
+
+## Messages
+
+### Publish Message
+Copy
+```
+{
+  "type": "signed_prices",
+  "trace_id": string,
+  "data": {
+    string: {
+      "oracle_id": string,
+      "asset_id": string,
+      "trigger": string,
+      "signed_price": {
+        "publisher_key": string,
+        "external_asset_id": string,
+        "signature_type": string,
+        "price": string,
+        "timestamped_signature": {
+          "signature": {
+            "r": string,
+            "s": string,
+            "v": string
+          },
+          "timestamp": string,
+          "msg_hash": string
+        },
+        "metadata": object // optional
+      }
+    }
+  }
+}
+```
+
+#### Description:
+Publish signed price updates for one or more assets.
+
+#### Fields:
+
+• "type": Type of the message. Always "signed_prices".
+• "trace_id": A unique identifier for debugging purposes.
+• "data": An object containing updates for each asset. Each key represents an asset ID, and the value is the signed price update:"oracle_id": ID of the oracle."asset_id": The asset being updated."trigger": The event triggering this update."signed_price":"publisher_key": The public key of the publisher."external_asset_id": The external representation of the asset ID."signature_type": Signature type (e.g., evm or stark)."price": The updated price."timestamped_signature":"signature": The cryptographic signature of the update."r": R-component of the signature."s": S-component of the signature."v": V-component of the signature (only for EVM signatures)."timestamp": Timestamp of the signed update."msg_hash": The hash of the message being signed."metadata": Any additional information related to the update. Optional.
+
+#### Example:
+EVM messageCopy
+```
+{
+  "type": "signed_prices",
+  "trace_id": "a607510a-dd9e-4f3a-991e-79622da7705a",
+  "data": {
+    "BTCUSD": {
+      "oracle_id": "anorith",
+      "asset_id": "BTCUSD",
+      "trigger": "delta",
+      "signed_price": {
+        "publisher_key": "0x99e295e85cb07c16b7bb62a44df532a7f2620237",
+        "external_asset_id": "BTCUSD",
+        "signature_type": "evm",
+        "price": "65162563534000004000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0xce902399d68a0a28daace3ee18f91484331b18f420243f3421d34ba9f28f8e8a",
+            "s": "0x7396001963580285b4d1d9dc58880ee447b89e118c89736d079dc56f52455353",
+            "v": "0x1b"
+          },
+          "timestamp": 1711048112688000000,
+          "msg_hash": "0x94d25a6173f3914ae4a9d728669460de5f2866a525d6718587929e6c669c033b"
+        },
+        "metadata": {}
+      }
+    }
+  }
+}
+```
+
+Stark messageCopy
+```
+{
+  "type": "signed_prices",
+  "trace_id": "c8a91317-e9fb-450b-89b2-311f0f7ae6b4",
+  "data": {
+    "BTCUSD": {
+      "oracle_id": "anorith",
+      "asset_id": "BTCUSD",
+      "trigger": "delta",
+      "signed_price": {
+        "publisher_key": "0x7884106fe3eb409b15060046ff09c8b12795c1e7b1dd5dce4356c73d460d0d3",
+        "external_asset_id": "0x42544355534400000000000000000000616e6f72697468",
+        "signature_type": "stark",
+        "price": "65223032635000000000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0x42d558a94fa02c23cc2d7919db7da0f9e892f023f51b31f20cdf0be171ddbb4",
+            "s": "0x79f718337da68f6157f008fc22d7678180c45f0ac158451e35571760b922c30"
+          },
+          "timestamp": 1711048368688000000,
+          "msg_hash": "0x879028c00132d8e5ad03796bf684b918c61a6c625d76164c56fc910600762c"
+        },
+        "metadata": {}
+      }
+    }
+  }
+}
+```
+
+/$Last updated 7 months ago
+
+================================================================================
+
+# Subscriber
+
+Source: https://docs.stork.network/api-reference/websocket-api/subscriber
+Extraction Method: playwright
+Components: code_block(13)
+
+Copy
+1. API Reference
+2. Websocket API
+
+# Subscriber
+Listening to data from a Stork Aggregator via WebSocket.
+
+$
+## Base Endpoint
+The standard endpoint for interacting with Stork via websocket is:
+
+Copy
+```
+wss://api.jp.stork-oracle.network
+```
+
+## Authentication
+All websocket connection requests must include an Authorization header with the value set as Basic <token> . For example if your token is gmork123:
+
+Copy
+```
+wscat -c 'wss://api.jp.stork-oracle.network/evm/subscribe' -H "Authorization: Basic gmork123"
+```
+
+## Endpoints
+
+### /evm/subscribe
+Subscribe to listen to EVM signed data. This is data is signed using the Stork EVM private key, and is compatible with any chain stork supports other than StarkEx.
+
+#### Example:
+Copy
+```
+wscat -c 'wss://api.jp.stork-oracle.network/evm/subscribe' -H "Authorization: Basic fakeToken123"
+```
+
+### /stark/subscribe
+Subscribe to listen to Stark signed data. This is data is signed to be natively compatible with StarkEx.
+
+#### Example:
+Copy
+```
+wscat -c 'wss://api.jp.stork-oracle.network/stark/subscribe' -H "Authorization: Basic fakeToken123"
+```
+
+## Messages
+
+### Subscribe Message
+Copy
+```
+{
+   "type": "subscribe"
+   "trace_id": string
+   "data": string[]
+}
+```
+
+#### Description:
+Subscribe to receive the stream of signed updates for assets.
+
+#### Fields:
+
+• "type": Type of the message. In this case "subscribe"
+• "data": An array of plain-text assets ids.
+
+#### Example:
+Copy
+```
+{
+  "type": "subscribe", 
+  "data": [
+    "BTCUSD", 
+    "ETHUSD", 
+    "BTCUSDMARK"
+  ]
+}
+```
+
+### Subscribe Response
+Copy
+```
+{
+    "type": "oracle_prices"
+    "trace_id": string
+    "data": stork_signed_data[]
+}
+```
+
+#### Description:
+A response containing the data for subscribed assets.
+
+#### Fields:
+
+• "type" : Type of the message. In this case "subscribe"
+• "trace_id": Trace id for debugging
+• "data": An array of stork_signed_data updates, its structure can be found in Becoming a Subscriber.
+
+#### Example:
+EVM ResponseCopy
+```
+{
+  "type": "oracle_prices",
+  "trace_id": "b83cd210-d954-4851-9df8-c3561a8e764a",
+  "data": {
+    "BTCUSD": {
+      "timestamp": 1734390439136872400,
+      "asset_id": "BTCUSD",
+      "signature_type": "evm",
+      "trigger": "unspecified",
+      "price": "105753153499499996000000",
+      "stork_signed_price": {
+        "public_key": "0x0a803F9b1CCe32e2773e0d2e98b37E0775cA5d44",
+        "encoded_asset_id": "0x7404e3d104ea7841c3d9e6fd20adfe99b4ad586bc08d8f3bd3afef894cf184de",
+        "price": "105753153499499996000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0x4b2fa6f575cb90e523af9638aae42ee1b6d62d61d8ca7bc4e8466c9c1e8543e6",
+            "s": "0x584901b829ebe8210441d563e9bb2201c49963769702a03e4f72f72e380d3162",
+            "v": "0x1c"
+          },
+          "timestamp": 1734390439161122000,
+          "msg_hash": "0x207a6868e12c2cf210edd7cac9da34bd6e29a05cb2758abfc67dc8819998400c"
+        },
+        "publisher_merkle_root": "0x88b53be6a9df81c281153c157279be049ac7c26659cd44bc1222c13581be9656",
+        "calculation_alg": {
+          "type": "median",
+          "version": "v1",
+          "checksum": "9be7e9f9ed459417d96112a7467bd0b27575a2c7847195c68f805b70ce1795ba"
+        }
+      },
+      "signed_prices": [
+        {
+          "publisher_key": "0xb91C675E0c0Ecfd4c16f97B110376C3C224061d8",
+          "external_asset_id": "BTCUSD",
+          "signature_type": "evm",
+          "price": "105753153499499996000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0xa03f90bc38411d9d217058a3527b6178a9c777e741bc152eef98cd7d0584ccc4",
+              "s": "0x5df3ba35f2cfdb7f0428c0efdfae6ea9977bf681908fe1021c3a8d4b8655e117",
+              "v": "0x1b"
+            },
+            "timestamp": 1734390439136872400,
+            "msg_hash": "0x76dd6821034b711949c88b1b780da7892df065aee26b40c04789666a89e1abfa"
+          }
+        },
+        {
+          "publisher_key": "0x51aa9e9C781F85a2C0636A835EB80114c4553098",
+          "external_asset_id": "BTCUSD",
+          "signature_type": "evm",
+          "price": "105753153499499996000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0xb2c80fa3ef5319c33ff79ee889e0225905c17bb84e96f0813d04969ef7a08a25",
+              "s": "0x2009c828ffd6785a7598bb0eac5c10b29bdbacfc240f3160e4411ee5133ef5bd",
+              "v": "0x1c"
+            },
+            "timestamp": 1734390439091587000,
+            "msg_hash": "0xd45c7ed8cd2aaaa588eb7b91e70ac41fd61e343523243c524f4769c7403e6b78"
+          }
+        },
+        {
+          "publisher_key": "0xa3C28D4e939cE2927D3B29b7bF53d3AeaAb09350",
+          "external_asset_id": "BTCUSD",
+          "signature_type": "evm",
+          "price": "105748830591000005000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x67bd1a65b7eed016fba5ef0444eb9b29047018b3f875ba5a9cdbeaa43e1172ed",
+              "s": "0x6708dd50d07e3a9ed9eda1b1ac274640c00bb1a55baf197d79770a42ecac736e",
+              "v": "0x1b"
+            },
+            "timestamp": 1734390438743000000,
+            "msg_hash": "0x05777a133448c88f745988e0e300c6f199260e8f60e16eba5f42f5366ae54d80"
+          }
+        },
+        {
+          "publisher_key": "0xF024A9AA110798e5CD0d698FBA6523113Eaa7FB2",
+          "external_asset_id": "BTCUSD",
+          "signature_type": "evm",
+          "price": "105753153499499996000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0xf6977f9b912daaf9f675160a870000e1a905c90aac93950082f13a1618788ee4",
+              "s": "0x59ac0878fc8316ed598a84b5425d1eb40aa5df7fb6384ce5c2dc179e63423bff",
+              "v": "0x1b"
+            },
+            "timestamp": 1734390439091587000,
+            "msg_hash": "0x0d9024136a7339801cb27c13e30e1ad0e4712446012846510eef4cea4b082aba"
+          }
+        }
+      ]
+    },
+    "BTCUSDMARK": {
+      "timestamp": 1734390439136874500,
+      "asset_id": "BTCUSDMARK",
+      "signature_type": "evm",
+      "trigger": "unspecified",
+      "price": "105742801326000015000000",
+      "stork_signed_price": {
+        "public_key": "0x0a803F9b1CCe32e2773e0d2e98b37E0775cA5d44",
+        "encoded_asset_id": "0x6b5b1c26f98c489ea35e449ccba14d6153182646efc9d09e56b4302e41be548d",
+        "price": "105742801326000015000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0x14821ceaf8188964687facf142b13a2ed1ada0067176746e6199236500ff4f44",
+            "s": "0x57387011781b447be1818cf52f74b5f1fc55e3c014a0870b349c104e52b5e010",
+            "v": "0x1c"
+          },
+          "timestamp": 1734390439164351700,
+          "msg_hash": "0xe09a41f3cd8bfed6507a2c0cfe9aa542a450ecb297cd712392d3bb7c23a11571"
+        },
+        "publisher_merkle_root": "0x611104c9af0444461f49fd3b58f1a1e9ef3ca6c1c47abfa87cf4a8bd2cccb39d",
+        "calculation_alg": {
+          "type": "median",
+          "version": "v1",
+          "checksum": "9be7e9f9ed459417d96112a7467bd0b27575a2c7847195c68f805b70ce1795ba"
+        }
+      },
+      "signed_prices": [
+        {
+          "publisher_key": "0xa3C28D4e939cE2927D3B29b7bF53d3AeaAb09350",
+          "external_asset_id": "BTCUSDMARK",
+          "signature_type": "evm",
+          "price": "105722787702999994000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x9c999394eb2801985922eacdc3f22d74335f393d67936d426825758ab0312b7e",
+              "s": "0x7f119dec7ca2c663b0d98d0c3ed43e4d9f11906eb557a196120c8b7122a0bd6c",
+              "v": "0x1b"
+            },
+            "timestamp": 1734390438743000000,
+            "msg_hash": "0xa0d2a518341beed15147340c6b46549c50cb93030d652392e61447466c0c84e4"
+          }
+        },
+        {
+          "publisher_key": "0x51aa9e9C781F85a2C0636A835EB80114c4553098",
+          "external_asset_id": "BTCUSDMARK",
+          "signature_type": "evm",
+          "price": "105742801326000015000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x50415eab9570f915d926c84688f45412ba9f4b7031043f6f4cdac05dc849e914",
+              "s": "0x036192d0ad8932836f8d7208d5d0688772a552bf53710c33b70ed50f5e3fbe57",
+              "v": "0x1b"
+            },
+            "timestamp": 1734390439091594000,
+            "msg_hash": "0x2e255da7afbe7aba7e3d9e0a2c3db1e0cec7ed95589a6d52c2da310659d8969f"
+          }
+        },
+        {
+          "publisher_key": "0xF024A9AA110798e5CD0d698FBA6523113Eaa7FB2",
+          "external_asset_id": "BTCUSDMARK",
+          "signature_type": "evm",
+          "price": "105742801326000015000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0xa321f1a692df0ac77c60e77af7e5329f4d9121e94cd072d6cd280470c9159890",
+              "s": "0x585ebb19dcdd87fb8ae7fd6c2be2f32e7e0da8a7d0d36be72fde8e626eaa5f95",
+              "v": "0x1b"
+            },
+            "timestamp": 1734390439091594000,
+            "msg_hash": "0xae28b7ae7a5724506e7ed5e27803300521be10154b9719b0a4e23f8e4a4486ca"
+          }
+        },
+        {
+          "publisher_key": "0xb91C675E0c0Ecfd4c16f97B110376C3C224061d8",
+          "external_asset_id": "BTCUSDMARK",
+          "signature_type": "evm",
+          "price": "105742801326000015000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x5f5cf14ba3018204c94e061f1edaee83320e0d898a8e195d1ce470d863b3f937",
+              "s": "0x5699b723cd9358375217085cc502da15371c500fdbe3389d91007837635fa35c",
+              "v": "0x1c"
+            },
+            "timestamp": 1734390439136874500,
+            "msg_hash": "0x4a80d94527189740799419b3846ac33dd560ee3804ad8b973de1f6b4440ffa73"
+          }
+        }
+      ]
+    },
+    "ETHUSD": {
+      "timestamp": 1734390439136875800,
+      "asset_id": "ETHUSD",
+      "signature_type": "evm",
+      "trigger": "unspecified",
+      "price": "4027870675250000000000",
+      "stork_signed_price": {
+        "public_key": "0x0a803F9b1CCe32e2773e0d2e98b37E0775cA5d44",
+        "encoded_asset_id": "0x59102b37de83bdda9f38ac8254e596f0d9ac61d2035c07936675e87342817160",
+        "price": "4027870675250000000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0xc5bc5f6b374e5941e07d90b0813229a9b1466c5a59d7703c0d7f2fcb8d4d798e",
+            "s": "0x29f4fb3477062e6ab7d8997b0a0304160e887a4e21948fde49a27a4a696886eb",
+            "v": "0x1b"
+          },
+          "timestamp": 1734390439163362600,
+          "msg_hash": "0x9a34f99fc7d5739a3d0be92accafece840c82ca804ab875a684d8f54c112f14d"
+        },
+        "publisher_merkle_root": "0xa2f5ad766250f3375766b6c2a684a83d13c1cab6ebe7be16eb4808523551cae3",
+        "calculation_alg": {
+          "type": "median",
+          "version": "v1",
+          "checksum": "9be7e9f9ed459417d96112a7467bd0b27575a2c7847195c68f805b70ce1795ba"
+        }
+      },
+      "signed_prices": [
+        {
+          "publisher_key": "0xF024A9AA110798e5CD0d698FBA6523113Eaa7FB2",
+          "external_asset_id": "ETHUSD",
+          "signature_type": "evm",
+          "price": "4027870675250000000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x3bf00ef505251fe89615b8040c7771727569821eebca81f86a1d7a8bd100a58f",
+              "s": "0x1abbf372f55e24b3375b5e55f0503cd2fd17e8e7bc05594fc4d94507884698ac",
+              "v": "0x1b"
+            },
+            "timestamp": 1734390439091595500,
+            "msg_hash": "0xa55e533e8ccdd548fad8f6033a3319b355a64bcdbf482680a89f3bb1da8f866b"
+          }
+        },
+        {
+          "publisher_key": "0xa3C28D4e939cE2927D3B29b7bF53d3AeaAb09350",
+          "external_asset_id": "ETHUSD",
+          "signature_type": "evm",
+          "price": "4027554896999999000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0xfb7b8a57eb8ca0b65eb890e5a85b40c7d079a11b066196b0d7423f1107b4d6d4",
+              "s": "0x33f16c274a77f6e795b23bc5183e0901010b8986bfaccb21e36d98d2df5343f2",
+              "v": "0x1c"
+            },
+            "timestamp": 1734390438743000000,
+            "msg_hash": "0xf9b21284cf80d7f031f1da35a4baafc20ba9a6d11be9563cb8ffb009b2fb591c"
+          }
+        },
+        {
+          "publisher_key": "0xb91C675E0c0Ecfd4c16f97B110376C3C224061d8",
+          "external_asset_id": "ETHUSD",
+          "signature_type": "evm",
+          "price": "4027870675250000000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x77097de985dd2f45f7345589c3895e8d63bb6b75161d80d1b1c82eb618219cbf",
+              "s": "0x5d1ea4313d1a43ced440724c3e1da707373db2b16c630c5834090fe53e85f5a5",
+              "v": "0x1c"
+            },
+            "timestamp": 1734390439136875800,
+            "msg_hash": "0x68e56181d07099b8e8e8d2ae09f3a4a1eb7b6b18d4507819080c2d7e5c7290bd"
+          }
+        },
+        {
+          "publisher_key": "0x51aa9e9C781F85a2C0636A835EB80114c4553098",
+          "external_asset_id": "ETHUSD",
+          "signature_type": "evm",
+          "price": "4027870675250000000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0xef4f2fb85046c395d68b01d59e42df37c77825a4796844ad3b2787c55ca1b5ed",
+              "s": "0x4d48ad4d80ec8d9c597039f43449039095372dd836c823690861c2337a5ae6a3",
+              "v": "0x1c"
+            },
+            "timestamp": 1734390439091595500,
+            "msg_hash": "0xe27a3e15a5d081df8a2e9697f7f6c3483f559dd7610c625fc3e5b0efc336c60e"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+Stark ResponseCopy
+```
+{
+  "type": "oracle_prices",
+  "trace_id": "1b90ac7f-da98-4c74-ab71-7c7a4aac5ea2",
+  "data": {
+    "BTCUSDMARK": {
+      "timestamp": 1734390877237000000,
+      "asset_id": "BTCUSDMARK",
+      "signature_type": "stark",
+      "trigger": "unspecified",
+      "price": "105897536209874990000000",
+      "signed_prices": [
+        {
+          "publisher_key": "0x1f191d23b8825dcc3dba839b6a7155ea07ad0b42af76394097786aca0d9975c",
+          "external_asset_id": "0x4254435553444d41524b00000000000053746b6169",
+          "signature_type": "stark",
+          "price": "105897536209874990000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x227165075a3b85b346c210244c90166a291574639071a0338a261dd2db87d9b",
+              "s": "0x387a3fa3612c55b342a05dc9e7aebfe3c630ac641ae44143c61253beba927bf"
+            },
+            "timestamp": 1734390877091601200,
+            "msg_hash": "0x1ac738e06b388b97f7422134da036eab8c7768439146fc5151da46ffa995d28"
+          }
+        },
+        {
+          "publisher_key": "0xcc85afe4ca87f9628370c432c447e569a01dc96d160015c8039959db8521c4",
+          "external_asset_id": "0x4254435553444d41524b00000000000053746f726b",
+          "signature_type": "stark",
+          "price": "105897536209874990000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x1cd69bad5dacf4686560a75db6344d74577509c0c8e15262a37b40787f48f24",
+              "s": "0x228ae7421c03c3562140a7f51c0253ef4dbbc52c9f54da8d0ad59e921033367"
+            },
+            "timestamp": 1734390877091601200,
+            "msg_hash": "0x48f4bc9eaeafeb2d781de784ee8ef3aa25ec797b168d235c24f996b5ee77277"
+          }
+        },
+        {
+          "publisher_key": "0x41dbe627aeab66504b837b3abd88ae2f58ba6d98ee7bbd7f226c4684d9e6225",
+          "external_asset_id": "0x4254435553444d41524b0000000000005374437277",
+          "signature_type": "stark",
+          "price": "105897536209874990000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x75d144fe6cab2f7a43c7a225640ef25586038ce7d353f6b5410176af37495de",
+              "s": "0x48754c536eac05423abe09bd080e063bd6508ad8daf7eecc220a55236bb2f49"
+            },
+            "timestamp": 1734390877136659200,
+            "msg_hash": "0x5589d94799b72858c12f96c7f41b4f9668fa76c6718b5b67e83d2524546edd6"
+          }
+        },
+        {
+          "publisher_key": "0x6ee80350406f9e753797c3f0e1303a63ea2ae1f1adb86340e52722f41b31b64",
+          "external_asset_id": "0x4254435553444d41524b0000000000006465787472",
+          "signature_type": "stark",
+          "price": "105876059122000006000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x3f09d5f01c78821eac28b229bd17db4d16950e10ebe55bb8927cc5dd201f19f",
+              "s": "0x49e1e593afe189f5852bdaa8c26e9feaae060632508c8083e858c4acff0b7c1"
+            },
+            "timestamp": 1734390877237000000,
+            "msg_hash": "0x6b7df61e6ee244a0c8451890f4953189a630b87c6520e7866f1e4b97e7d6475"
+          }
+        }
+      ]
+    },
+    "ETHUSD": {
+      "timestamp": 1734390877237000000,
+      "asset_id": "ETHUSD",
+      "signature_type": "stark",
+      "trigger": "unspecified",
+      "price": "4021139601187499000000",
+      "signed_prices": [
+        {
+          "publisher_key": "0x41dbe627aeab66504b837b3abd88ae2f58ba6d98ee7bbd7f226c4684d9e6225",
+          "external_asset_id": "0x455448555344000000000000000000005374437277",
+          "signature_type": "stark",
+          "price": "4021139601187499000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x6095485232570b1542511003cb0317c2eca891f913c079ccf1ad6823adc428e",
+              "s": "0x406610914a813b101665f681c7a8207e22f7850b9ede5d504ae8927271154b3"
+            },
+            "timestamp": 1734390877136660700,
+            "msg_hash": "0x692591526a6e8fe75042edcfee91b5b618bc50df6d7b62fb393bac8529a9bf0"
+          }
+        },
+        {
+          "publisher_key": "0x1f191d23b8825dcc3dba839b6a7155ea07ad0b42af76394097786aca0d9975c",
+          "external_asset_id": "0x4554485553440000000000000000000053746b6169",
+          "signature_type": "stark",
+          "price": "4021139601187499000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x7ce01b6ef048f23b27a135c30e482feeab9506ab7adc2ead921c037680f1496",
+              "s": "0x7a57496c674d8b23c39a2945c464406709cf0cb046c77e803118be171c89800"
+            },
+            "timestamp": 1734390877091606000,
+            "msg_hash": "0x36b03ac79ef4b92a75cd53340b5efe8353a6ba57617e82af75cd14b13f4ec78"
+          }
+        },
+        {
+          "publisher_key": "0x6ee80350406f9e753797c3f0e1303a63ea2ae1f1adb86340e52722f41b31b64",
+          "external_asset_id": "0x455448555344000000000000000000006465787472",
+          "signature_type": "stark",
+          "price": "4020807834000000000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x2f499d90a3975b400f489b4be35e74619b3ad9a454041417fe3781c6d31aa32",
+              "s": "0x77cdb441ed66ece311490b710c2491255255a83abb05ed2e17b39a3da35cc32"
+            },
+            "timestamp": 1734390877237000000,
+            "msg_hash": "0x62e7cb530499b2bfea2991f627bd400c73c84ff832587c0b1877f34973d7f7"
+          }
+        },
+        {
+          "publisher_key": "0xcc85afe4ca87f9628370c432c447e569a01dc96d160015c8039959db8521c4",
+          "external_asset_id": "0x4554485553440000000000000000000053746f726b",
+          "signature_type": "stark",
+          "price": "4021139601187499000000",
+          "timestamped_signature": {
+            "signature": {
+              "r": "0x75108318337aa45f5be5751efae4c73a02bebdb72e1369eef8b60d088d0b20e",
+              "s": "0x2abe50ca49f5b17f8cacde3e22201b0b0c344592af4c7501ea8108dcec699ff"
+            },
+            "timestamp": 1734390877091606000,
+            "msg_hash": "0xb23b72178cfad0ac3d44a2069492928afc44f0441ec3292a52c54897d70b1f"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+### Unsubscribe Message
+Copy
+```
+{
+  "type": "unsubscribe", 
+  "data": string[]
+  ]
+}
+```
+
+#### Description:
+Unsubscribe from updates for a subset of subscribed assets.
+
+#### Fields:
+
+• "type": Type of the message. In this case "unsubscribe".
+• "data": An array of plain-text asset ids.
+
+#### Example:
+Copy
+```
+{
+  "type": "unsubscribe", 
+  "data": [
+    "BTCUSD", 
+    "ETHUSD"
+  ]
+}
+```
+
+### Unsubscribe Response
+Copy
+```
+{
+  "type": "unsubscribe",
+  "data": {
+    "subscriptions": string[]
+  }
+}
+```
+
+#### Description:
+Response containing the resulting list of subscriptions.
+
+#### Fields:
+
+• "type": Type of message. In this case "unsubscribe".
+• "data": "subscriptions": Updated list of plain-text asset ids you are subscribed to.
+
+#### Example:
+Copy
+```
+{
+  "type": "unsubscribe",
+  "data": {
+    "subscriptions": [
+      "BTCUSDMARK"
+    ]
+  }
+}
+```
+
+/$Last updated 5 months ago
+
+================================================================================
+
+# REST API
+
+Source: https://docs.stork.network/api-reference/rest-api
+Extraction Method: playwright
+Components: code_block(13)
+
+Copy
+1. API Reference
+
+# REST API
+$Real-Time and historical Data API for Stork signed data.
+
+## Authentication
+All REST requests must include an Authorization header with the value set as Basic <token> . For example if your token is gmork123:
+
+Copy
+```
+curl -X GET 'https://rest.jp.stork-oracle.network/v1/prices/assets' -H "Authorization: Basic gmork123"
+```
+
+## Rate Limits
+There is currently a universal rate limit of 5 requests/sec.
+
+Need a higher rate limit? Reach out to Stork. sales@stork.network or Twitter DMs open.
+
+## Note
+This tool is meant to illustrate the structure of REST api responses, but unfortunately due to third party limitations, some loss of precision on large numbers may be experienced in the browser. If you wish to test the verifiability of Stork prices from the REST api, we recommend using CURL to view the raw response.
+
+### List Available Assets
+gethttps://rest.jp.stork-oracle.network/v1/prices/assetsGet the list of available asset IDs.
+
+Responses200OKapplication/jsonResponseobjectShow properties404Not Foundget/v1/prices/assetsHTTPHTTPcURLJavaScriptPythonCopy
+```
+GET /v1/prices/assets HTTP/1.1
+Host: rest.jp.stork-oracle.network
+Accept: */*
+```
+
+Test it200OK
+
+Copy
+```
+{
+  "data": [
+    "BTCUSD"
+  ]
+}
+```
+
+### Get Latest Prices
+gethttps://rest.jp.stork-oracle.network/v1/prices/latestGet latest real-time prices for specified assets.
+
+AuthorizationsQuery parametersassetsstringRequiredComma-separated list of asset symbols (e.g. BTCUSD,ETHUSD)
+
+Responses200OKapplication/jsonResponseobjectShow properties400Bad Requestapplication/jsonget/v1/prices/latestHTTPHTTPcURLJavaScriptPythonCopy
+```
+GET /v1/prices/latest HTTP/1.1
+Host: rest.jp.stork-oracle.network
+Authorization: YOUR_API_KEY
+Accept: */*
+```
+
+Test it200OK
+
+Copy
+```
+{
+  "BTCUSD": {
+    "timestamp": 1745436557621941000,
+    "asset_id": "BTCUSD",
+    "signature_type": "evm",
+    "trigger": "unspecified",
+    "price": "93034248063749982000000",
+    "stork_signed_price": {
+      "public_key": "0x3db9E960ECfCcb11969509FAB000c0c96DC51830",
+      "encoded_asset_id": "0x7404e3d104ea7841c3d9e6fd20adfe99b4ad586bc08d8f3bd3afef894cf184de",
+      "price": "93034248063749982000000",
+      "timestamped_signature": {
+        "signature": {
+          "r": "0xb8e46bc91712ee9a1d5f163c4a25d6cbbf6660dc8e2dcdfafb19d89cdc87f3b3",
+          "s": "0x69b91a8412e19f90f4cd34e800e34b3702cd93169994bf9d75b20029458bce93",
+          "v": "0x1c"
+        },
+        "timestamp": 1745436557678933200,
+        "msg_hash": "0xa71936d99252e6b430fbb0b82a86a90ee03ab21ab6cdb9b7ce7762f3b19082c1"
+      },
+      "publisher_merkle_root": "0xb85ded8bf6d17f5040fba3f92e4ea0cd4dd94ff96f88389ac997f2f869cfc7de",
+      "calculation_alg": {
+        "type": "median",
+        "version": "v1",
+        "checksum": "9be7e9f9ed459417d96112a7467bd0b27575a2c7847195c68f805b70ce1795ba"
+      }
+    },
+    "signed_prices": [
+      {
+        "publisher_key": "0x60684C26449D2987F21Cf2E4D66716AE2B09Ea30",
+        "external_asset_id": "BTCUSD",
+        "signature_type": "evm",
+        "price": "93034248063749982000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0xe5001b90d6dbba8a50cb0b842e2a4fbbc9ba778c5dd6eaf7e55656149adc2e94",
+            "s": "0x2032f85009051f061fddfef527f316a4b29c4ff754016e083936a8ae87fecc36",
+            "v": "0x1c"
+          },
+          "timestamp": 1745436557621941000,
+          "msg_hash": "0xa749104b6864c0518ab4f4c6e3e09759f0620ae3895f9fea30fc618d1801f706"
+        }
+      },
+      {
+        "publisher_key": "0xdE54a40A841d0764966B89bBE5d71c5189122AA3",
+        "external_asset_id": "BTCUSD",
+        "signature_type": "evm",
+        "price": "93034248063749982000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0xe33549245979112871b699f30199d7f6ffce0472e47561610ac91abbdd32d504",
+            "s": "0x375d91724aa3741d34e305e135d695f39d33285669c1484978cd27e64f84b363",
+            "v": "0x1b"
+          },
+          "timestamp": 1745436557621941000,
+          "msg_hash": "0xfaac8ea9c656d7e8f997bedb8dfe9822946c18fba4bd1b74fb23b9c537f5bcf2"
+        }
+      }
+    ]
+  }
+}
+```
+
+### Get Recent Prices
+gethttps://rest.jp.stork-oracle.network/v1/prices/recentGet signed prices for specified assets at a specific timestamp within the last 10 minutes.
+
+AuthorizationsQuery parameterstimestampinteger · int64RequiredUnix timestamp in seconds
+
+assetsstringRequiredComma-separated list of asset symbols (e.g. BTCUSD,ETHUSD)
+
+Responses200OKapplication/jsonResponseobjectShow properties400Bad Requestapplication/json404Not Foundapplication/json500Internal Server Errorapplication/jsonget/v1/prices/recentHTTPHTTPcURLJavaScriptPythonCopy
+```
+GET /v1/prices/recent HTTP/1.1
+Host: rest.jp.stork-oracle.network
+Authorization: YOUR_API_KEY
+Accept: */*
+```
+
+Test it200OK
+
+Copy
+```
+{
+  "BTCUSD": {
+    "timestamp": 1745436557621941000,
+    "asset_id": "BTCUSD",
+    "signature_type": "evm",
+    "trigger": "unspecified",
+    "price": "93034248063749982000000",
+    "stork_signed_price": {
+      "public_key": "0x3db9E960ECfCcb11969509FAB000c0c96DC51830",
+      "encoded_asset_id": "0x7404e3d104ea7841c3d9e6fd20adfe99b4ad586bc08d8f3bd3afef894cf184de",
+      "price": "93034248063749982000000",
+      "timestamped_signature": {
+        "signature": {
+          "r": "0xb8e46bc91712ee9a1d5f163c4a25d6cbbf6660dc8e2dcdfafb19d89cdc87f3b3",
+          "s": "0x69b91a8412e19f90f4cd34e800e34b3702cd93169994bf9d75b20029458bce93",
+          "v": "0x1c"
+        },
+        "timestamp": 1745436557678933200,
+        "msg_hash": "0xa71936d99252e6b430fbb0b82a86a90ee03ab21ab6cdb9b7ce7762f3b19082c1"
+      },
+      "publisher_merkle_root": "0xb85ded8bf6d17f5040fba3f92e4ea0cd4dd94ff96f88389ac997f2f869cfc7de",
+      "calculation_alg": {
+        "type": "median",
+        "version": "v1",
+        "checksum": "9be7e9f9ed459417d96112a7467bd0b27575a2c7847195c68f805b70ce1795ba"
+      }
+    },
+    "signed_prices": [
+      {
+        "publisher_key": "0x60684C26449D2987F21Cf2E4D66716AE2B09Ea30",
+        "external_asset_id": "BTCUSD",
+        "signature_type": "evm",
+        "price": "93034248063749982000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0xe5001b90d6dbba8a50cb0b842e2a4fbbc9ba778c5dd6eaf7e55656149adc2e94",
+            "s": "0x2032f85009051f061fddfef527f316a4b29c4ff754016e083936a8ae87fecc36",
+            "v": "0x1c"
+          },
+          "timestamp": 1745436557621941000,
+          "msg_hash": "0xa749104b6864c0518ab4f4c6e3e09759f0620ae3895f9fea30fc618d1801f706"
+        }
+      },
+      {
+        "publisher_key": "0xdE54a40A841d0764966B89bBE5d71c5189122AA3",
+        "external_asset_id": "BTCUSD",
+        "signature_type": "evm",
+        "price": "93034248063749982000000",
+        "timestamped_signature": {
+          "signature": {
+            "r": "0xe33549245979112871b699f30199d7f6ffce0472e47561610ac91abbdd32d504",
+            "s": "0x375d91724aa3741d34e305e135d695f39d33285669c1484978cd27e64f84b363",
+            "v": "0x1b"
+          },
+          "timestamp": 1745436557621941000,
+          "msg_hash": "0xfaac8ea9c656d7e8f997bedb8dfe9822946c18fba4bd1b74fb23b9c537f5bcf2"
+        }
+      }
+    ]
+  }
+}
+```
+
+### Get Historical Price Metrics
+gethttps://rest.jp.stork-oracle.network/v1/tradingview/historyGet OHLC price data for a specific asset within a time range.
+
+AuthorizationsQuery parametersfromintegerRequiredStart timestamp (Unix seconds)
+
+tointegerRequiredStart timestamp (Unix seconds)
+
+resolutionstring · enumRequiredTime resolution in minutes, or 1 day, 1 week, or 1 month.
+
+Possible values:`1``2``5``15``30``60``120``240``360``720``D``1D``W``1W``M``1M`symbolstringRequiredA unique identifier for an asset.
+
+Example:`BTCUSD`Responses200OKapplication/jsonResponseobjectShow propertiesget/v1/tradingview/historyHTTPHTTPcURLJavaScriptPythonCopy
+```
+GET /v1/tradingview/history HTTP/1.1
+Host: rest.jp.stork-oracle.network
+Authorization: YOUR_API_KEY
+Accept: */*
+```
+
+Test it200OK
+
+Copy
+```
+{
+  "data": {
+    "t": [
+      1745440680,
+      1745440740
+    ],
+    "o": [
+      93844.72017265,
+      93823.3268325
+    ],
+    "h": [
+      93844.72017265,
+      93826.57309804998
+    ],
+    "l": [
+      93819.18021595,
+      93777.20385154997
+    ],
+    "c": [
+      93823.3268325,
+      93777.20385154997
+    ]
+  }
+}
+```
+
+### List EVM chain Deployments
+gethttps://rest.jp.stork-oracle.network/v1/deployments/evmGet the list of EVM chain deployments and their details.
+
+Responses200OKapplication/jsonResponseobjectShow propertiesget/v1/deployments/evmHTTPHTTPcURLJavaScriptPythonCopy
+```
+GET /v1/deployments/evm HTTP/1.1
+Host: rest.jp.stork-oracle.network
+Accept: */*
+```
+
+Test it200OK
+
+Copy
+```
+{
+  "data": [
+    {
+      "chain_id": 50401,
+      "network": "Sophon",
+      "environment": "Mainnet",
+      "proxy_address": "0x6a2ab154d7c5Ba9fdea6d8A0C79818A4463a63f9",
+      "block_explorer_url": "https://explorer.sophon.xyz/"
+    }
+  ]
+}
+```
+
+### [Alpha] List assets being pushed on-chain by Stork
+gethttps://rest.jp.stork-oracle.network/v0/deployments/stork_pushed_assets[Alpha] List assets and their configuration details being pushed on-chain by Stork Labs by chain and environment.
+
+Responses200OKapplication/jsonResponseobjectShow propertiesget/v0/deployments/stork_pushed_assetsHTTPHTTPcURLJavaScriptPythonCopy
+```
+GET /v0/deployments/stork_pushed_assets HTTP/1.1
+Host: rest.jp.stork-oracle.network
+Accept: */*
+```
+
+Test it200OK
+
+Copy
+```
+{
+  "Ethereum": {
+    "mainnet": {
+      "BTCUSD": {
+        "delta": 0.1,
+        "staleness": 60
+      }
+    }
+  }
+}
+```
+
+/$[PreviousSubscriber](/api-reference/websocket-api/subscriber)[NextContract APIs](/api-reference/contract-apis)Last updated 1 month ago
+
+================================================================================
+
+# Contract APIs
+
+Source: https://docs.stork.network/api-reference/contract-apis
+Extraction Method: playwright
+
+Copy
+1. API Reference
+
+# Contract APIs
+$This section contains an enumeration of the available smart-contract APIs that can developers can use in their applications on and off-chain. These functions are primarily useful for two functions:
+
+• Writing Stork signed updates for specific assets to the contract - typically from off-chain applications
+• Reading latest values for specific assets from the contract - typically from on-chain applications
+
+The following APIs are available for supported chains:
+
+[EVM](/api-reference/contract-apis/evm)[Solana / SVM](/api-reference/contract-apis/solana)[Sui](/api-reference/contract-apis/sui)[Aptos](/api-reference/contract-apis/aptos)[CosmWasm](/api-reference/contract-apis/cosmwasm)/$Last updated 6 months ago
+
+================================================================================
+
+# EVM
+
+Source: https://docs.stork.network/api-reference/contract-apis/evm
+Extraction Method: playwright
+Components: code_block(7)
+
+Copy
+1. API Reference
+2. Contract APIs
+
+# EVM
+Programming API reference for the Stork EVM contract.
+
+$
+## SDK
+EVM contracts can program against the Stork contract's interface by creating an interface and contract to include aliases for the methods and structs required from the Stork contract.  The Stork contract can also be used via the Pyth and Chainlink adapters. The Stork contract is built using Hardhat.
+
+## Getting Started
+SolidityAfter setting up your Hardhat project, create an interface with aliases to your necessary Stork methods, and a contract to hold any necessary Stork structs. Then create an instance of the interface constructed with the Stork contract address.
+
+Copy
+```
+// YourContract.sol
+contract YourContract {
+    IStork public stork;
+    // ...
+    
+    constructor (address _stork /*, ...*/) {
+        stork = IStork(_stork);
+        // ...
+    }
+    //...
+}
+
+// example: include getTemporalNumericValueUnsafeV1
+interface IStork {
+    function getTemporalNumericValueUnsafeV1(
+        bytes32 id
+    ) external view returns (StorkStructs.TemporalNumericValue memory value);
+}
+
+contract StorkStructs {
+    struct TemporalNumericValue {
+        // slot 1
+        // nanosecond level precision timestamp of latest publisher update in batch
+        uint64 timestampNs; // 8 bytes
+        // should be able to hold all necessary numbers (up to 6277101735386680763835789423207666416102355444464034512895)
+        int192 quantizedValue; // 8 bytes
+    }
+}
+```
+
+You can now interface with the Stork contract.
+
+## Concepts
+
+### Upgradeability
+The Stork contract is designed to be upgradeable using OpenZeppelin's proxy pattern. Ensure the proxy address remains consistent when interacting with the contract to avoid version mismatches.
+
+## Methods
+
+### Update Temporal Numeric Values V1
+Copy
+```
+function updateTemporalNumericValuesV1(
+    StorkStructs.TemporalNumericValueInput[] calldata updateData
+) public payable;
+```
+
+Description
+
+Updates multiple temporal numeric values by verifying signatures and ensuring freshness.
+
+Parameters
+
+• updateData: Array of TemporalNumericValueInput structs containing feed updates.
+
+Behavior
+
+• Verifies the signature of each feed update using the stored EVM public key.
+• Updates the feed value if the signature is valid and the value is fresher than the current state.
+• Requires sufficient fee based on the number of updates.
+
+Errors
+
+• InvalidSignature (0x8baa579f): If any feed update fails signature verification.
+• NoFreshUpdate (0xde2c57fa): If none of the provided updates are fresher than current values.
+• InsufficientFee (0x025dbdd4): If the provided fee is less than the required amount.
+
+### Get Temporal Numeric Value V1
+Copy
+```
+function getTemporalNumericValueV1(
+    bytes32 id
+) public view returns (StorkStructs.TemporalNumericValue memory value);
+```
+
+Description
+
+Retrieves the latest temporal numeric value for the specified feed ID. Checks for the staleness threshold set in the state, which varies between chains but is typically 3600 seconds.
+
+Parameters
+
+• id: The identifier of the feed.
+
+Returns
+
+• value: The latest TemporalNumericValue struct for the feed.
+
+Errors
+
+• NotFound (0xc5723b51): If no value exists for the given feed ID.
+• StaleValue (0x24c4fe43): If the value is older than the valid time period.
+
+### Get Temporal Numeric Value Unsafe V1
+Copy
+```
+function getTemporalNumericValueUnsafeV1(
+    bytes32 id
+) public view returns (StorkStructs.TemporalNumericValue memory value);
+```
+
+Description
+
+Retrieves the latest temporal numeric value for the specified feed ID without checking its freshness.
+
+Parameters
+
+• id: The identifier of the feed.
+
+Returns
+
+• value: The latest TemporalNumericValue struct for the feed.
+
+Errors
+
+• NotFound (0xc5723b51): If no value exists for the given feed ID.
+
+### Get Update Fee V1
+Copy
+```
+function getUpdateFeeV1(
+    StorkStructs.TemporalNumericValueInput[] calldata updateData
+) public view returns (uint feeAmount);
+```
+
+Description
+
+Calculates the total fee required for the given updates.
+
+Parameters
+
+• updateData: Array of TemporalNumericValueInput structs representing updates.
+
+Returns
+
+• feeAmount: The total fee required for the updates.
+
+### Verify Publisher Signatures V1
+Copy
+```
+function verifyPublisherSignaturesV1(
+    StorkStructs.PublisherSignature[] calldata signatures,
+    bytes32 merkleRoot
+) public pure returns (bool);
+```
+
+Description
+
+Verifies multiple publisher signatures against the provided Merkle root.
+
+Parameters
+
+• signatures: Array of PublisherSignature structs.
+• merkleRoot: The Merkle root to validate against.
+
+Returns
+
+• bool: True if all signatures are valid and match the Merkle root.
+
+### Version
+Copy
+```
+function version() public pure returns (string memory);
+```
+
+Description
+
+Retrieves the current version of the contract.
+
+Returns
+
+• string: The version string (e.g., "1.0.2").
+
+## Examples
+Example usage can be found in the contract adapters in the stork-external github repo.
+
+/$Last updated 3 months ago
+
+================================================================================
+
+# Solana / SVM
+
+Source: https://docs.stork.network/api-reference/contract-apis/solana
+Extraction Method: playwright
+Components: code_block(3)
+
+Copy
+1. API Reference
+2. Contract APIs
+
+# Solana / SVM
+Programming API reference for the Stork Solana contract.
+
+$
+## SDK
+Solana contracts can program against Stork's contract using the stork-solana-sdk rust crate available on crates.io.  This SDK provides useful methods and structs for reading from stork price feed account. The Stork contract and SDK are built on top of Anchor.
+
+### Installation
+RustAfter setting up your Anchor project, add the stork-solana-sdk to your project dependencies by adding the following line to the [dependencies] section of the programs Cargo.toml :
+
+Copy
+```
+// Cargo.toml
+[dependencies]
+stork-solana-sdk = ">0.0.5"
+```
+
+or the following command:
+
+Copy
+```
+cargo add stork-solana-sdk
+```
+
+You can now import the stork-sdk's interfaces with:
+
+Copy
+```
+// your_module.rs
+use stork_solana_sdk::{<...>};
+```
+
+### Documentation
+Documentation for the methods, structs, and constants provided by the stork-solana-sdk can be found on doc.rs.
+
+### Examples
+Example usage of the stork-solana-sdk for consuming Stork prices can be found in the stork-external github repo.
+
+## Contract
+Stork's contract depends on the stork-solana-sdk crate and Anchor, and contains useful methods for writing to the Stork Config account, as well as Temporal Numeric Value Feed PDA accounts that represent Stork data feeds. The full source-code can be found in the stork-external github repo. For the official deployments, please see the Solana Contract Addresses.
+
+/$Last updated 6 months ago
+
+================================================================================
+
+# Sui
+
+Source: https://docs.stork.network/api-reference/contract-apis/sui
+Extraction Method: playwright
+Components: code_block(11)
+
+Copy
+1. API Reference
+2. Contract APIs
+
+# Sui
+Programming API reference for the Stork Sui contract.
+
+$
+## SDK
+Sui contracts can integrate with the Stork contract by including it as a project dependency.
+
+## Installation
+MoveAfter setting up your Sui Move project, add the Stork contract to your project dependencies by adding the following line to the [dependencies] section of your projects Move.toml:
+
+Copy
+```
+// Move.toml
+[dependencies]
+stork = { git = "https://github.com/stork-oracle/stork-external.git", subdir = "contracts/sui/contracts", rev = "main" }
+```
+
+You can now import the Stork interfaces with:
+
+Copy
+```
+// your_module.move
+use stork::{<...>}
+```
+
+## Concepts
+
+### Version Gating
+Some functions, especially if they interact with the StorkState object, are considered "version gated". If the number in the version field if the passed StorkState is not the same as the Version constant in the code, the function will fail will EIncorrectVersion. This can occur when the Stork contract address being used is not pointing to the most recent update of the contract, and is a mechanism to protect against issues that may be present in old versions of the contract. Functions that are not directly version gated, but call version gated functions, are considered version gated.
+
+## stork::stork Methods
+
+### Update Single Temporal Numeric Value EVM
+Copy
+```
+public fun update_single_temporal_numeric_value_evm(
+        // stork state object
+        stork_state: &mut StorkState,
+        // the input data
+        update_data: UpdateTemporalNumericValueEvmInput,
+        // fee
+        fee: Coin<SUI>,
+        // context
+        ctx: &mut TxContext,
+    )
+```
+
+Description
+
+Updates the latest value in the relevant feed object based on the provided update data object.
+
+Parameters
+
+• stork_state: &mut StorkState: A mutable reference to the StorkState object.
+• update_data: UpdateTemporalNumericValueEvmInput: Update data object for a single asset.
+• fee: Coin<SUI>: The fee to pay for the update.
+• ctx: &mut TxContext: Transaction context.
+
+Behavior
+
+• Verifies the update data's signature using the Stork EVM public key stored on the state object.
+• Verifies that the update is more recent than the data currently in the feed object.
+• If the signature is invalid, the function errors with EInvalidSignature.
+• If the signature is valid but the update is not fresher, the function does not error but does not update the feed object.
+• If both verifications pass, updates the feed object and emits a TemporalNumericValueFeedUpdateEvent
+
+Errors
+
+• EInvalidSignature: If the signature verification fails.
+• EInsufficientFee: If the fee provided is less than the required amount.
+
+This function is version gated.
+
+### Update Multiple Temporal Numeric Values EVM
+Copy
+```
+public fun update_multiple_temporal_numeric_values_evm(
+        // stork state object
+        stork_state: &mut StorkState,
+        // the input data
+        update_data: UpdateTemporalNumericValueEvmInputVec,
+        // fee
+        fee: Coin<SUI>,
+        // context
+        ctx: &mut TxContext,
+    )
+```
+
+Description
+
+Efficiently updates the latest values in multiple feed objects based on the provided update data object.
+
+Parameters
+
+• stork_state: &mut StorkState: A mutable reference to the StorkState object.
+• update_data: UpdateTemporalNumericValueEvmInputVec: Update data object for multiple assets.
+• fee: Coin<SUI>: The fee to pay for the updates.
+• ctx: &mut TxContext: Transaction context.
+
+Behavior
+
+• Verifies the signature for each update using the Stork EVM public key.
+• Verifies that each update is fresher than the current feed data.
+• If any signature fails verification, the function errors with EInvalidSignature for all updates.
+• If some updates are not fresher, those specific feed objects are skipped without erroring.
+• Successfully verified and fresher updates are applied to their respective feed objects.
+• Emits a TemporalNumericValueFeedUpdateEvent for each successful update.
+
+Errors
+
+• EInvalidSignature: If any update's signature verification fails.
+• EInsufficientFee: If the fee provided is less than the required total amount.
+
+This function is more efficient than multiple calls to Update Single Temporal Numeric Value EVM for updating multiple assets.
+
+This function is version gated
+
+### Get Temporal Numeric Value Unchecked
+Copy
+```
+public fun get_temporal_numeric_value_unchecked(
+    // stork state object
+    stork_state: &StorkState,
+    // encoded asset id
+    feed_id: vector<u8>
+    ): TemporalNumericValue
+```
+
+Description
+
+Retrieves the latest value for a specified feed without additional checks.
+
+Parameters
+
+• stork_state: &StorkState: A reference to the StorkState object.
+• feed_id: vector<u8>: The encoded asset ID of the feed to read.
+
+Returns
+
+• TemporalNumericValue: The latest value for the relevant feed.
+
+Errors
+
+• EFeedNotFound: If the specified feed ID does not exist.
+
+This function is version gated.
+
+## stork::state Methods
+
+### Get Stork EVM Public Key
+Copy
+```
+public fun get_stork_evm_public_key(
+    stork_state: &StorkState
+    ): EvmPubkey
+```
+
+Description
+
+Retrieves the stored EVM public key from the StorkState.
+
+Parameters
+
+• stork_state: &StorkState: A reference to the StorkState object.
+
+Returns
+
+• EvmPubkey: The value of the stork_evm_public_key field of the state.
+
+This function is version gated.
+
+### Get Single Update Fee in Mist
+Copy
+```
+public fun get_single_update_fee_in_mist(
+    stork_state: &StorkState
+    ): u64
+```
+
+Description
+
+Retrieves the fee required to update a single value from the StorkState.
+
+Parameters
+
+• stork_state: &StorkState: A reference to the StorkState object.
+
+Returns
+
+• u64: The value of the single_update_fee_in_mist field of the state.
+
+This function is version gated.
+
+### Get Stork Sui Address
+Copy
+```
+public fun get_stork_sui_address(
+    stork_state: &StorkState
+    ): address
+```
+
+Description
+
+Retrieves the stored Sui address of the Stork program from the StorkState.
+
+Parameters
+
+• stork_state: &StorkState: A reference to the StorkState object.
+
+Returns
+
+• address: The value of the stork_sui_address field of the state.
+
+This function is version gated.
+
+### Get Version
+Copy
+```
+public fun get_version(
+    stork_state: &StorkState
+    ): u64
+```
+
+Retrieves the version of the StorkState.
+
+Parameters
+
+• stork_state: &StorkState: A reference to the StorkState object.
+
+Returns
+
+• u64: The value of the version field of the state.
+
+This function is version gated.
+
+## stork::temporal_numeric_value_evm_vec Methods
+
+### New
+Copy
+```
+public fun new(
+        id: vector<u8>,
+        temporal_numeric_value_timestamp_ns: u64,
+        temporal_numeric_value_magnitude: u128,
+        temporal_numeric_value_negative: bool,
+        publisher_merkle_root: vector<u8>,
+        value_compute_alg_hash: vector<u8>,
+        r: vector<u8>,
+        s: vector<u8>,
+        v: u8,
+    ): UpdateTemporalNumericValueEvmInput
+```
+
+Description
+
+Constructs an object representing an update for a single asset for passing to Update Single Temporal Numeric Value EVM.
+
+Parameters
+
+• id: vector<u8>: The asset ID to update.
+• temporal_numeric_value_timestamp_ns: u64: Timestamp of the temporal numeric value.
+• temporal_numeric_value_magnitude: u128: The magnitude of the numeric value.
+• temporal_numeric_value_negative: bool: Indicates whether the value is negative.
+• publisher_merkle_root: vector<u8>: The publisher's Merkle root.
+• value_compute_alg_hash: vector<u8>: Hash of the compute algorithm.
+• r: vector<u8>: R component of the signature.
+• s: vector<u8>: S component of the signature.
+• v: u8: V component of the signature.
+
+Returns
+
+• UpdateTemporalNumericValueEvmInput: The constructed update object.
+
+## stork::temporal_numeric_value_evm_input Methods
+
+### New
+Copy
+```
+public fun new(
+        ids: vector<vector<u8>>,
+        temporal_numeric_value_timestamp_nss: vector<u64>,
+        temporal_numeric_value_magnitudes: vector<u128>,
+        temporal_numeric_value_negatives: vector<bool>,
+        publisher_merkle_roots: vector<vector<u8>>,
+        value_compute_alg_hashes: vector<vector<u8>>,
+        rs: vector<vector<u8>>,
+        ss: vector<vector<u8>>,
+        vs: vector<u8>,
+    ): UpdateTemporalNumericValueEvmInputVec
+```
+
+Description
+
+Creates a vector of update objects, each representing an update for a specific asset, where the corresponding update data is keyed by index. For example:
+
+• ids[i]
+• temporal_numeric_value_timestamp_nss[i]
+• temporal_numeric_value_magnitudes[i]
+• ...
+
+all belong to the same update.
+
+Parameters
+
+• ids: vector<vector<u8>>: Asset IDs for the updates.
+• temporal_numeric_value_timestamp_nss: vector<u64>: Timestamps for the updates.
+• temporal_numeric_value_magnitudes: vector<u128>: Magnitudes of the numeric values.
+• temporal_numeric_value_negatives: vector<bool>: Indicates whether each value is negative.
+• publisher_merkle_roots: vector<vector<u8>>: Publisher Merkle roots.
+• value_compute_alg_hashes: vector<vector<u8>>: Hashes of the compute algorithms.
+• rs: vector<vector<u8>>: R components of the signatures.
+• ss: vector<vector<u8>>: S components of the signatures.
+• vs: vector<u8>: V components of the signatures.
+
+Behavior
+
+• Constructs an UpdateTemporalNumericValueEvmInput object for each set of inputs and bundles them into one object.
+• Validates that all input vectors have the same length.
+
+Errors
+
+• EInvalidLengths: If input vectors do not have the same length.
+• ENoUpdates: If the input vector is empty.
+
+Returns
+
+• UpdateTemporalNumericValueEvmInputVec: The constructed object containing multiple updates.
+
+## Examples
+Example usage of the Stork Sui contract can be found in the stork-external github repo.
+
+/$[PreviousSolana / SVM](/api-reference/contract-apis/solana)[NextAptos](/api-reference/contract-apis/aptos)Last updated 6 months ago
+
+================================================================================
+
+# Aptos
+
+Source: https://docs.stork.network/api-reference/contract-apis/aptos
+Extraction Method: playwright
+Components: code_block(9)
+
+Copy
+1. API Reference
+2. Contract APIs
+
+# Aptos
+Programming API reference for the Stork Aptos contract.
+
+$
+## SDK
+Aptos contracts can integrate with the Stork contract including it as a project dependency.
+
+## Installation
+MoveAfter setting up your Aptos Move project, add the Stork contract to your project dependencies by adding the following lines to your projects Move.toml :
+
+Copy
+```
+// Move.toml
+[addresses]
+// other addresses ...
+stork = "<stork-address>"
+```
+
+For the official Stork contract addresses, see Aptos Contract Addresses.
+
+You can now import the Stork interfaces with:
+
+Copy
+```
+// your_module.move
+use stork::{<...>}
+```
+
+## stork::stork Methods
+
+### Update Single Temporal Numeric Value EVM
+Copy
+```
+public entry fun update_single_temporal_numeric_value_evm(
+        // signer of the transaction to pay the fee
+        signer: &signer,
+        // asset id
+        asset_id: vector<u8>,
+        // temporal numeric value timestamp ns
+        temporal_numeric_value_timestamp_ns: u64,
+        // temporal numeric value magnitude
+        temporal_numeric_value_magnitude: u128,
+        // temporal numeric value negative
+        temporal_numeric_value_negative: bool,
+        // publisher's merkle root
+        publisher_merkle_root: vector<u8>,
+        // value compute algorithm hash
+        value_compute_alg_hash: vector<u8>,
+        // signature r
+        r: vector<u8>,
+        // signature s
+        s: vector<u8>,
+        // signature v
+        v: u8,
+    )
+```
+
+#### Description
+Updates the latest value in the relevant feed object based on the provided update values.
+
+#### Parameters
+
+• signer: &signer: A reference to the signer of the transaction, automatically provided by the MoveVM.
+• asset_id: vector<u8>: Encoded asset ID as a byte vector for the update .
+• temporal_numeric_value_timestamp_ns: u64: Timestamp of the temporal numeric value.
+• temporal_numeric_value_magnitude: u128: The magnitude of the numeric value.
+• temporal_numeric_value_negative: bool: Indicates whether the value is negative.
+• publisher_merkle_root: vector<u8>: The publisher's Merkle root.
+• value_compute_alg_hash: vector<u8>: Hash of the compute algorithm.
+• r: vector<u8>: R component of the signature.
+• s: vector<u8>: S component of the signature.
+• v: u8: V component of the signature.
+
+#### Behavior
+
+• Verifies the update data's signature using the Stork EVM public key stored in the StorkState resource.
+• Verifies that the update is more recent than the data currently in the feed.
+• If the signature is invalid, the function errors with E_INVALID_SIGNATURE.
+• If the update is not recent, the function does not error but does no update the feed object.
+• If both verification pass, updates the TemporalNumericValue for the asset and emits a TemporalNumericValueUpdateEvent.
+
+#### Errors
+
+• E_INVALID_SIGNATURE: If the signature verification fails.
+
+### Update Multiple Temporal Numeric Values EVM
+Copy
+```
+public entry fun update_multiple_temporal_numeric_values_evm(
+        // signer of the transaction to pay the fee
+        signer: &signer,
+        // asset ids
+        ids: vector<vector<u8>>,
+        // temporal numeric value timestamp ns
+        temporal_numeric_value_timestamp_ns: vector<u64>,
+        // temporal numeric value magnitude
+        temporal_numeric_value_magnitude: vector<u128>,
+        // temporal numeric value negative
+        temporal_numeric_value_negative: vector<bool>,
+        // publisher's merkle roots
+        publisher_merkle_roots: vector<vector<u8>>,
+        // value compute algorithm hashes
+        value_compute_alg_hashes: vector<vector<u8>>,
+        // signatures r
+        rs: vector<vector<u8>>,
+        // signatures s
+        ss: vector<vector<u8>>,
+        // signatures v
+        vs: vector<u8>,
+    )
+```
+
+#### Description
+Efficiently updates the latest values for multiple assets based on the proved update data vectors, where the corresponding update data is keyed by index. For example:
+
+• ids[i]
+• temporal_numeric_value_timestamp_nss[i]
+• temporal_numeric_value_magnitudes[i]
+• ...
+
+all belong to the same update.
+
+#### Parameters
+
+• signer: &signer: A reference to the signer of the transaction, automatically provided by the MoveVM.
+• ids: vector<vector<u8>>: Asset IDs for the updates.
+• temporal_numeric_value_timestamp_nss: vector<u64>: Timestamps for the updates.
+• temporal_numeric_value_magnitudes: vector<u128>: Magnitudes of the numeric values.
+• temporal_numeric_value_negatives: vector<bool>: Indicates whether each value is negative.
+• publisher_merkle_roots: vector<vector<u8>>: Publisher Merkle roots.
+• value_compute_alg_hashes: vector<vector<u8>>: Hashes of the compute algorithms.
+• rs: vector<vector<u8>>: R components of the signatures.
+• ss: vector<vector<u8>>: S components of the signatures.
+• vs: vector<u8>: V components of the signatures.
+
+#### Behavior
+
+• Validates that all input vectors have the same length.
+• Verifies the signature for each update using the Stork EVM public key.
+• Verifies that each update is more recent than the current asset data.
+• If any signature fails verification, the function errors with E_INVALID_SIGNATURE for all updates.
+• If some updates are not recent, those updates are skipped without erroring.
+• Successfully verified and recent updates are applied.
+• Emits a TemporalNumericValueUpdateEvent for each successful update.
+
+#### Errors
+
+• E_INVALID_SIGNATURE: If any update's signature verification fails.
+• E_NO_UPDATES: If the ids vector is empty
+• E_INVALID_LENGTHS: If not all the input vectors are the same length.
+
+### Get Temporal Numeric Value Unchecked
+Copy
+```
+#[view]
+public fun get_temporal_numeric_value_unchecked(
+        // The asset id
+        asset_id: vector<u8>,
+    ): TemporalNumericValue {
+        let encoded_asset_id = encoded_asset_id::from_bytes(asset_id);
+        temporal_numeric_value_feed_registry::get_latest_canonical_temporal_numeric_value_unchecked(encoded_asset_id)
+    }
+```
+
+#### Description
+View function that retrieves the latest value for a specified asset without additional checks.
+
+#### Parameters
+
+• asset_id: vector<u8>: The encoded asset ID of the feed to read.
+
+#### Returns
+
+• TemporalNumericValue: The latest value for the relevant asset.
+
+#### Errors
+
+• E_FEED_NOT_FOUND: If the specified feed does exist.
+
+## stork::state Methods
+
+### Get Owner
+Copy
+```
+#[view]
+public fun get_owner(): address acquires StorkState
+```
+
+#### Description
+View function that retrieves the stored address of the owner of the Stork contract from the the StorkState .
+
+#### Returns
+
+• address: The value of the owner field of the state.
+
+### Get Stork EVM Public Key
+Copy
+```
+#[view]
+public fun get_stork_evm_public_key(): EvmPubKey acquires StorkState
+```
+
+#### Description
+View function that retrieves the stored EVM public key from the StorkState.
+
+#### Returns
+
+• EvmPubkey: The value of the stork_evm_public_key field of the state.
+
+### Get Single Update Fee in Octas
+Copy
+```
+#[view]
+public fun get_single_update_fee_in_octas(): u64 acquires StorkState
+```
+
+#### Description
+View function that retrieves the fee required to update a single value from the StorkState.
+
+#### Returns
+
+• u64: The value of the single_update_fee_in_octas field of the state.
+
+### State Exists
+Copy
+```
+#[view]
+ public fun state_exists(): bool
+```
+
+#### Description
+View function that checks whether or not the StorkState resource exists. This can be used as a proxy for whether or not the Stork contract has been initialized.
+
+#### Returns
+
+• bool: Whether or not the StorkState resource exists.
+
+## Examples
+Example usage of the Stork Aptos contract can be found in the stork-external github repo.
+
+/$[PreviousSui](/api-reference/contract-apis/sui)[NextCosmWasm](/api-reference/contract-apis/cosmwasm)Last updated 5 months ago
+
+================================================================================
+
+# CosmWasm
+
+Source: https://docs.stork.network/api-reference/contract-apis/cosmwasm
+Extraction Method: playwright
+Components: code_block(9)
+
+Copy
+1. API Reference
+2. Contract APIs
+
+# CosmWasm
+Programming API reference for the Stork CosmWasm contract.
+
+$
+## SDK
+CosmWasm contracts can integrate with the Stork contract using the stork-cw rust crate available on crates.io. This crate contains the full contract code, which can be used as an SDK by enabling the library feature. For more documentation, please also see the docs.rs page. The Stork contract / SDK are built on top of Sylvia.
+
+## Installation
+RustAfter setting up your CosmWasm project, add the stork-cw crate to your project dependencies by adding the following line to the [dependencies] section of the programs Cargo.toml:
+
+Copy
+```
+// Cargo.toml
+[dependencies]
+stork-cw = { version = ">0.1.1", features = ["library"]
+```
+
+or the following command:
+
+Copy
+```
+cargo add stork-cw --features library
+```
+
+You can now import the stork-cw's interfaces with:
+
+Copy
+```
+// contract.rs
+use stork_cw::{<...>}
+```
+
+## Query Messages
+Copy
+```
+pub enum QueryMsg {
+    GetLatestCanonicalTemporalNumericValueUnchecked {
+        id: EncodedAssetId,
+    },
+    GetSingleUpdateFee {},
+    GetStorkEvmPublicKey {},
+    GetOwner {},
+}
+```
+
+### Get Latest Canonical Temporal Numeric Value Unchecked
+
+#### Description
+Retrieves the latest value for a specified asset without additional checks.
+
+#### Parameters
+
+• id: EncodedAssetId: The encoded asset ID of the feed to read.
+
+#### Response
+Copy
+```
+pub struct GetTemporalNumericValueResponse {
+    pub temporal_numeric_value: TemporalNumericValue,
+}
+```
+
+Contains a TemporalNumericValue instance representing the latest timestamped value for the relevant asset.
+
+#### Errors
+
+• StorkError::FeedNotFound : If the specified feed does not exist.
+
+### Get Single Update Fee
+
+#### Description
+Retrieves the fee required to update a single feed.
+
+#### Response
+Copy
+```
+pub struct GetSingleUpdateFeeResponse {
+    pub fee: Coin,
+}
+```
+
+Contains a Coin instance representing the amount and denomination of the fee.
+
+### Get Stork EVM Public Key
+
+#### Description
+Retrieves the stored EVM public key used for message verification.
+
+#### Response
+Copy
+```
+pub struct GetStorkEvmPublicKeyResponse {
+    pub stork_evm_public_key: EvmPubkey,
+}
+```
+
+Contains an EvmPubkey.
+
+## Get Owner
+
+#### Description
+Retrieves the stored address of the owner of the Stork contract.
+
+#### Response
+Copy
+```
+pub struct GetOwnerResponse {
+    pub owner: Addr,
+}
+```
+
+Contains the Addr of the owner.
+
+## Execution Messages
+Copy
+```
+pub enum ExecMsg {
+        UpdateTemporalNumericValuesEvm { update_data: Vec<UpdateData> },
+        // admin functions ..
+    }
+```
+
+### Update Temporal Numeric Values EVM
+Update the latest value of one or more assets based on the provided update values.
+
+#### Parameters
+
+• update_data: Vec<UpdateData> : A vector of updates, where each update contains:id: EncodedAssetId : Encoded asset ID (byte array) of the asset to updatetemporal_numeric_value: TemporalNumericValue : Struct containing the value and timestamp of the update.publisher_merkle_root: [u8; 32] : The publisher's Merkle root.value_compute_alg_hash: [u8; 32]:  Hash of the compute algorithm.r: [u8; 32] : R component of the signature.s: [u8; 32] : S component of the signature.v: u8: V component of the signature.
+
+#### Behavior
+
+• Verifies the update data's signature using the Stork EVM public key stored in the contracts state.
+• Verifies that the update is more recent than the data currently in the feed.
+• If the signature is invalid, the function errors with StorkError::InvalidSignature.
+• If the update is not recent, the function does not error but does no update the feed object.
+• If both verification pass, updates the TemporalNumericValue for the asset and emits a temporal_numeric_value_update  event.
+
+#### Errors
+
+• StorkError::InsufficientFunds: If an insufficient fee is included with the message for the number of updates.
+• StorkError::InvalidSignature: If the signature verification fails.
+
+## Examples
+Example usage of the Stork CosmWasm contract in both Sylvia and CosmWasm Core contracts can be found in the stork-external github repo.
+
+/$[PreviousAptos](/api-reference/contract-apis/aptos)[NextChain Pusher Configs](/api-reference/chain-pusher-configs)Last updated 5 months ago
+
+================================================================================
+
+# Chain Pusher Configs
+
+Source: https://docs.stork.network/api-reference/chain-pusher-configs
+Extraction Method: playwright
+
+Copy
+1. API Reference
+
+# Chain Pusher Configs
+$This section contains the specifications for configurations for the Chain Pusher.
+
+## Configurations:
+[Asset Config YAML](/api-reference/chain-pusher-configs/asset-config-yaml)/$Last updated 7 months ago
+
+================================================================================
+
+# Asset Config YAML
+
+Source: https://docs.stork.network/api-reference/chain-pusher-configs/asset-config-yaml
+Extraction Method: playwright
+Components: code_block(2)
+
+Copy
+1. API Reference
+2. Chain Pusher Configs
+
+# Asset Config YAML
+This document describes the structure of the YAML configuration file used to define assets and their associated parameters for the Chain Pusher.
+
+$
+## Overview
+The asset-config.yaml configuration file contains a root key assets, which is a mapping of asset identifiers (asset_id) to their respective configurations. Each asset configuration includes essential metadata and thresholds required by the program.
+
+## YAML Structure
+Copy
+```
+assets:
+  <asset_id>:
+    asset_id: <string>
+    fallback_period_sec: <integer>
+    percent_change_threshold: <float>
+    encoded_asset_id: <string>
+```
+
+## Root Key: assets
+
+• Type: Object
+• Description: A mapping of asset_id to its configuration. Each entry is an Asset Entry keyed by the asset_id.
+
+## Asset Entry
+Each asset entry contains the following keys:
+
+### asset_id
+
+• Type: String
+• Description: The plain-text identifier for the asset.
+• Example: BTCUSD
+
+### fallback_period_sec
+
+• Type: Integer
+• Description: The maximum time in seconds between updates if the percent_change_threshold is not met.
+• Example: 60
+
+### percent_change_threshold
+
+• Type: Float
+• Description: The percentage change threshold required to trigger an update.
+• Example: 1.0
+
+### encoded_asset_id
+
+• Type: String
+• Description: The Keccak256 hash of the plain-text asset_id. This is used as a unique, encoded identifier for the asset.
+• Example: 0x7404e3d104ea7841c3d9e6fd20adfe99b4ad586bc08d8f3bd3afef894cf184de
+
+## Example Configuration
+Below is an example YAML configuration file with a single asset entry:
+
+Copy
+```
+assets:
+  BTCUSD:
+    asset_id: BTCUSD
+    fallback_period_sec: 60
+    percent_change_threshold: 1.0
+    encoded_asset_id: 0x7404e3d104ea7841c3d9e6fd20adfe99b4ad586bc08d8f3bd3afef894cf184de
+```
+
+## Usage
+This configuration file is read by the Chain Pusher to determine which assets to pull from the aggregator and submit on-chain. Ensure that each asset_id is unique and correctly encoded using the Keccak256 hash to derive the encoded_asset_id. Supported Assets and their IDs are available in the Asset ID Registry. Misconfiguration can lead to unexpected behavior.
+
+/$Last updated 7 months ago
+
+================================================================================
+
+# Publisher Agent Configs
+
+Source: https://docs.stork.network/api-reference/publisher-agent-configs
+Extraction Method: playwright
+
+Copy
+1. API Reference
+
+# Publisher Agent Configs
+$This section contains the specifications for configurations for the Publisher Agent.
+
+## Configurations:
+[Config JSON](/api-reference/publisher-agent-configs/config-json)[Keys JSON](/api-reference/publisher-agent-configs/keys-json)/$Last updated 7 months ago
+
+================================================================================
+
+# Config JSON
+
+Source: https://docs.stork.network/api-reference/publisher-agent-configs/config-json
+Extraction Method: playwright
+Components: code_block(2)
+
+Copy
+1. API Reference
+2. Publisher Agent Configs
+
+# Config JSON
+This document describes the structure and usage of the config JSON file used by the Stork Publisher Agent.
+
+$
+## Overview
+The config.json file contains non-secret configuration settings for the Publisher Agent.
+
+## JSON Structure
+Copy
+```
+{
+  "SignatureTypes": [<string>],
+  "IncomingWsPort": <integer>,
+  "SignEveryUpdate": <boolean>,
+  "PullBasedWsUrl": <string>,
+  "PullBasedWsSubscriptionRequest": <object>,
+  "ClockPeriod": <string>,
+  "DeltaCheckPeriod": <string>,
+  "ChangeThresholdPercent": <float>,
+  "StorkRegistryBaseUrl": <string>,
+  "StorkRegistryRefreshInterval": <string>,
+  "BrokerReconnectDelay": <string>,
+  "PublisherMetadataRefreshInterval": <string>,
+  "PublisherMetadataBaseUrl": <string>,
+  "PullBasedWsReconnectDelay": <string>,
+  "PullBasedWsReadTimeout": <string>,
+}
+```
+
+## Configuration Fields
+
+### SignatureTypes
+
+• Type: Array of Strings
+• Description: Specifies the signature types to be used. Valid values are "evm" and "stark".
+• Example: ["evm"]
+• Required: Yes
+
+### IncomingWsPort
+
+• Type: Integer
+• Description: The port number on which the agent listens for incoming websocket connections.
+• Example: 5216
+• Required: Conditional (required if PullBasedWsUrl is not set)
+
+### SignEveryUpdate
+
+• Type: Boolean
+• Description: Enables signing and sending of every update received, bypassing clock and delta update logic.
+• Example: true
+• Required: No
+
+### PullBasedWsUrl
+
+• Type: String
+• Description: The URL of an external websocket server used for pull-based updates.
+• Example: "wss://example.com/ws"
+• Required: Conditional (required if IncomingWsPort is not set)
+
+### PullBasedWsSubscriptionRequest
+
+• Type: Object
+• Description: The subscription request payload sent to the external websocket server.
+• Example: {"type": "subscribe", "data": ["BTCUSD"]}
+• Required: No
+
+### ClockPeriod
+
+• Type: String
+• Description: The interval for clock-based updates.
+• Default: "500ms"
+• Example: "1s"
+• Required: No
+
+### DeltaCheckPeriod
+
+• Type: String
+• Description: The interval for checking delta-based updates.
+• Default: "10ms"
+• Example: "50ms"
+• Required: No
+
+### ChangeThresholdPercent
+
+• Type: Float
+• Description: The percentage change required to trigger an update.
+• Default: 0.1
+• Example: 1.5
+• Required: No
+
+### StorkRegistryBaseUrl
+
+• Type: String
+• Description: The base URL for the Stork Registry.
+• Default: "https://rest.jp.stork-oracle.network"
+• Required: No
+
+### StorkRegistryRefreshInterval
+
+• Type: String
+• Description: The interval for refreshing the Stork Registry.
+• Default: "10m"
+• Example: "15m"
+• Required: No
+
+### BrokerReconnectDelay
+
+• Type: String
+• Description: The delay interval for reconnecting to the broker.
+• Default: "5s"
+• Required: No
+
+### PublisherMetadataRefreshInterval
+
+• Type: String
+• Description: The interval for refreshing publisher metadata.
+• Default: "1h"
+• Required: No
+
+### PublisherMetadataBaseUrl
+
+• Type: String
+• Description: The base URL for fetching publisher metadata.
+• Default: "https://rest.jp.stork-oracle.network"
+• Required: No
+
+### PullBasedWsReconnectDelay
+
+• Type: String
+• Description: The delay interval for reconnecting to the pull-based websocket.
+• Default: "5s"
+• Required: No
+
+### PullBasedWsReadTimeout
+
+• Type: String
+• Description: The timeout interval for reading from the pull-based websocket.
+• Default: "10s"
+• Required: No
+
+## Example config.json
+Copy
+```
+{
+  "SignatureTypes": ["evm"],
+  "IncomingWsPort": 5216,
+  "SignEveryUpdate": true,
+  "PullBasedWsUrl": "wss://example.com/ws",
+  "PullBasedWsSubscriptionRequest": {"type": "subscribe", "data": ["BTCUSD"]},
+  "ClockPeriod": "500ms",
+  "DeltaCheckPeriod": "10ms",
+  "ChangeThresholdPercent": 0.1,
+  "StorkRegistryBaseUrl": "https://rest.jp.stork-oracle.network",
+  "StorkRegistryRefreshInterval": "10m",
+  "BrokerReconnectDelay": "5s",
+  "PublisherMetadataRefreshInterval": "1h",
+  "PublisherMetadataBaseUrl": "https://rest.jp.stork-oracle.network",
+  "PullBasedWsReconnectDelay": "5s",
+  "PullBasedWsReadTimeout": "10s",
+}
+```
+
+/$Last updated 6 months ago
+
+================================================================================
+
+# Keys JSON
+
+Source: https://docs.stork.network/api-reference/publisher-agent-configs/keys-json
+Extraction Method: playwright
+Components: code_block(1)
+
+Copy
+1. API Reference
+2. Publisher Agent Configs
+
+# Keys JSON
+This document describes the structure and usage of the keys. JSON file used by the Stork Publisher Agent.
+
+$The fields in keys.json can be overridden or substituted with environment variables.
+
+## Overview
+The keys.json file contains sensitive configuration settings, including private and public keys, and is used for signing updates and identifying the publisher.
+
+## JSON Structure
+Copy
+```
+{
+  "EvmPrivateKey": <string>,
+  "EvmPublicKey": <string>,
+  "StarkPrivateKey": <string>,
+  "StarkPublicKey": <string>,
+  "OracleId": <string>,
+  "PullBasedAuth": <string>
+}
+```
+
+## Configuration Fields
+
+### EvmPrivateKey
+
+• Type: String
+• Description: The private key for signing updates on the Ethereum Virtual Machine (EVM).
+• Required: Yes (if evm is included in SignatureTypes in config.json)
+• Example: "0x8b558d5fc31eb64bb51d44b4b28658180e96764d5d5ac68e6d124f86f576d9de"
+
+### EvmPublicKey
+
+• Type: String
+• Description: The public key corresponding to the EVM private key.
+• Required: Yes (if evm is included in SignatureTypes in config.json)
+• Example: "0x99e295e85cb07c16b7bb62a44df532a7f2620237"
+
+### StarkPrivateKey
+
+• Type: String
+• Description: The private key for signing updates on the Starkware platform.
+• Required: Yes (if stark is included in SignatureTypes in config.json)
+• Example: "0x66253bdeb3c1a235cf4376611e3a14474e2c00fd2fb225f9a388faae7fb095a"
+
+### StarkPublicKey
+
+• Type: String
+• Description: The public key corresponding to the Stark private key.
+• Required: Yes (if stark is included in SignatureTypes in config.json)
+• Example: "0x418d3fd8219a2cf32a00d458f61802d17f01c5bcde5a4f82008ee4a7c8e9a06"
+
+### OracleId
+
+• Type: String
+• Description: The 5 character unique identifier for the oracle.
+• Required: Yes
+• Example: "oracl"
+
+### PullBasedAuth
+
+• Type: String
+• Description: The authentication token or key used to access pull-based websocket servers.
+• Required: No
+• Example: "Bearer abc123"
+
+/$Last updated 6 months ago
+
+================================================================================
+
+# Asset ID Registry
+
+Source: https://docs.stork.network/resources/asset-id-registry
+Extraction Method: playwright
+
+Copy
+1. Resources
+
+# Asset ID Registry
+The following price feeds are available on each chain Stork supports:
+
+$Want a price feed that isn't listed here? Reach out to Stork and let us know what assets you need so we can integrate them in as little as 24 hours. sales@stork.network or Twitter DMs open
+
+More information on the types of feeds we support is available here
+
+Asset IDEncoded Asset ID1000000BONKUSD
+
+0xdca96d03da5fd6aeea354d15a23dcc9ed4b1885599ff0c97a86dc28afc82ecf5
+
+1000000BONKUSDMARK
+
+0x17be9ada1668fd916294c79b86164b15e9f5e408b86df90e86f1ae30f62e6e64
+
+1000000MOGUSD
+
+0xc30907c508055b085ddd04233831a714ec405ab28b423db7dd03761e5113df31
+
+1000000MOGUSDMARK
+
+0x9d788ce56663ebf20839da325e6435516673db7f57d6bae1e8f2521828241609
+
+1000000PEPEUSD
+
+0x0a4c41a6716a63437bae7ffcf18f60ebf58683f16fd178960773a804f08f8178
+
+1000000PEPEUSDMARK
+
+0xc8b7e1256c58483900ebb79d06d99ac8f192c3993317c4e5fd7abef38c9773c5
+
+1000BONKUSD
+
+0xb6948b31bd00eb7464a1fbfc7c86d6f4f79112ccd6e319585e428c926b85e610
+
+1000BONKUSDMARK
+
+0x2e129b347eb00d2d36150adaf4f9673c3fae8b20e120fb08f87603f38f653568
+
+1000BONKUSDT
+
+0x2dfc8427a9588613a83a945a82daa01844037eb0dff2c6bff19d9fd8ab3db256
+
+1000FLOKIUSD
+
+0xfa5be34cd39e6ee78fa7ee87d90eb7f6772486d6fc1634d6c5e01a82704e9790
+
+1000NEIROUSDMARK
+
+0x2722fdfff47967ba92f99f4cf31bac17607ba821693d07292ad5b5abd091774b
+
+1000PEPEUSD
+
+0x57ece644db2d4561560fe7b109b505111ca3a3831e11cdeacbd0059d2b678668
+
+1000PEPEUSDMARK
+
+0x4430539044dc778542d0961e58863e4efbb4a7dc6a3cfe0b483ee301c504a5db
+
+1000SATSUSDT
+
+0x690a79b6ffa763f42234dbf058c283ac1d7fe56609dcce4b3e645198afb645c3
+
+1000SHIBUSD
+
+0x0793e25bc3033f86471ead04aca141908ecd0ac6b813f31e48162697f5d8af40
+
+1000SHIBUSDMARK
+
+0x1ed7d19406a1dc04358677c8a0932db2d181affe38b2a1a35c724af99d7f5a5c
+
+1INCHUSD
+
+0xa40e719d5a2e54bc4979e2b55e55da90688cd68875c7933d7bb89191733ed117
+
+49SBLIXWINYESUSD
+
+0xa5f6e259196b3f6f5f71582ad06df555fba50ad9139a84738c0bfad3b1d7a420
+
+AAVEUSD
+
+0x029ff4e5b838907c663ddd7b03d9a7f56b1d8cb32cfc0662c37f2632c64b52a4
+
+AAVEUSDMARK
+
+0x9d7042b052e3fd80ec2a9d48cbcb0234961e4489851c687b35882b66565ce76e
+
+ADAUSD
+
+0x3cfdbed8f424d2c7113c47bb0775876d7a34cf04c48fcd15fc7bc2e8be85f3ed
+
+ADAUSDMARK
+
+0xf7174efacdbd0a7704160afe32aababba5081bcd5982f888a37ec012aebd0a35
+
+AEROUSD
+
+0xc14741846e6b06d4e0eb4a7a8c35abb6c510d2ea3eb9a4fe11f8a4c203b2e432
+
+AEROUSDMARK
+
+0xfddc912ec2bc077f818893ffed22fdd37299cc275df958d61a2e54e181009006
+
+AEVOUSD
+
+0x9d17ac4fc6fd452644d964e55244872ff0b134c75ef3b577627f9634c9dcf2a5
+
+AEVOUSDMARK
+
+0xe4efd10830d0ddf9a4fbb709a0c7fba8462ca0d4220ba5a27b2b6deaf2fb49d6
+
+AI16ZUSD
+
+0x940e5c5516767bc20be3dcaa9e39fc83a274429a22b207f13ed19da7bf5812e7
+
+AI16ZUSDMARK
+
+0xec813c70fbbb831eab6f908ed36329004a7768993d1560ed7d3c491b93e6506a
+
+AIXBTUSD
+
+0x4bda38e9b1d58eb68c3c39a5a4c9ac93d4e9628fbcb75a5c8dd1da405188b856
+
+AIXBTUSDMARK
+
+0x6782876eee9f63b69d42fa6a72dcb83c8146a550c17f3afdd43471e77bbea48c
+
+AKTUSD
+
+0x8ce8b504da1396eebe86949954153ea0c29cb45f81f933626425a400d23f0208
+
+ALCHUSD
+
+0x8bdd97d837861783de54fb3106335b7bbd4b0861f75b198647e5aecd86ab9d9d
+
+ALGOUSD
+
+0xef118d925d72ee5601eb7fdb5b225fa83af2a41e7191d9bfe39fe72d04f48284
+
+ALICEUSD
+
+0xbfcff59c32612acaa002383a9ef01cff199e4734663281a73fdeb01d9f5cc962
+
+ANIMEUSD
+
+0x2b491b09819a6720f010f3a58a0e66a53c0790d6ef1e9857facb0006eee924c3
+
+APEUSD
+
+0x5d49dff58add3a47b71d5a3368ccf2304975c32fb813e5a40aad414a0a2608ff
+
+APEUSDMARK
+
+0x52e5468fbf595a1d72b34595e8f10f8fc7bbc1c62646ac4c862a5380eab11e9e
+
+APTUSD
+
+0x90f4b4c95f9dee30278d7a62dab1916915c1472a51d03d39089f8492136b04aa
+
+APTUSDMARK
+
+0x43aaaed2722d85b5312245eef3a728db6635413e1d7ee1d46725381e6a43d980
+
+ARBUSD
+
+0x365f8b30df22d80f2e0b406679ef53f75e49d6cad9c1c9e6bc1df7b092658a20
+
+ARBUSDMARK
+
+0xad7687ab7bb2afe538fde015498c721ef7f9847f8e7f2da49b3c5e728e1d74b0
+
+ARCUSD
+
+0x7557474ddf64a5ed2b3739374f74d2c6be2eba71dc3d9adff7a4dcd41c99db82
+
+ARUSD
+
+0xf8aa27affb6fafd349c4838d42777880387a4a771ec6318952df935a0196cd2e
+
+ATHUSD
+
+0x57744b683b8f4f907ef849039fc12760510242140bd5733e2fc9dc7557653f3e
+
+ATOMUSD
+
+0x6bc94aac292474134d4c5b0e1a260215b86b829597941dad321c0966e1dcff7a
+
+ATOMUSDMARK
+
+0x402e5f148c84399665eccc68d122f33ad11d8d7ac4ac128e740fb5172d48e760
+
+AUCTIONUSD
+
+0xa3e34e83e31d497c73e15cf43d16fe6eeb68f263f1cf326ac288d29fd0560074
+
+AUDUSD
+
+0x5577fa17b1be8ae0f1517fe1864ea534d6992f3721000cdb6585b11e7046d5ec
+
+AUSDUSD
+
+0xf0f5bc7822329038ac4dbc4c6e6a4453c1980612111a87ff67d3624c8b2e0b2e
+
+AVAILUSD
+
+0x50a4ae279404b4052a6403880d1fbcc49297f1bc8b9bdd5268c356134c58f8e9
+
+AVAXUSD
+
+0x0c26b653bce6116d26804ec1e9815465af19aaf56c39eaaf001816375fdf8a1d
+
+AVAXUSDMARK
+
+0x358844449d5f58e54f2c5bc011db4304111e01c78048a8b7345b33e32779ee9c
+
+AXSUSD
+
+0x2ed39f18a36895cd9e8ed10a808db21c3d7ec7e78bdc2d0d6135c06034829c0f
+
+AZURUSD
+
+0xcd4bc8c9ccfd4a5f6d4369d06be0094ea723b8275ac7156dabfd5c6454aee625
+
+B3USD
+
+0x3d0508474c9e8a5994e3ab46c44c7bb03b984ec9f66218ae96afb32eace9248c
+
+B3USDMARK
+
+0x59adb86140464431627c331a49d4c5c344bee3d60ff463b5683677672042ea68
+
+BANANAUSD
+
+0x75a0dcaf4f3249a7e20c37ac7b3a87ae99494bbf0942b00d78663cbb27805ec0
+
+BCHUSD
+
+0xe4fef2d7ba0f6de78e22aa1517ee9e48c28747ce278f4c6c27ea29936d6cc67c
+
+BCHUSDMARK
+
+0x96eb88c2579738acf680b8c264d6acbd4dca3b7f6fa123391ab6c2bdf9250b53
+
+BEAMUSD
+
+0x7a103d78776b2ff5b0221e26ca533850e59f16be7381ccc952ada02e73beeef7
+
+BENJIUSD
+
+0x9d458d8010cab0eb140156be4e0a13d98b0cda752cb250ea8218085341c86d51
+
+BERAUSD
+
+0x9c7a8f90aa21b1e368d1a5f7b4d75aa03fec9abb903d84946ef76fd6fd79b312
+
+BERAUSDMARK
+
+0x83235075a39fa7365007e1f92172cd6f5fa6d5b7ce7037a7285889c1988d2460
+
+BIGTIMEUSDT
+
+0xf2a2e6d168a7a7151a96c8a0c5ed7ad9531eb09fca9959820ccc4ab889af108a
+
+BITCOINUSD
+
+0xf04a4325765aeffae0c22a3d7bb622ca016173c413d6d627fee6f64dd86d2150
+
+BLASTUSD
+
+0xf407aeee4328ca518b5e82332096071f043a93d05f134c1142f2fff82596792c
+
+BLASTUSDMARK
+
+0x9d805e701b7f3beb0b93e8f58ca8eacc80c2d82269b1df7e1392b2ecd9b5ec97
+
+BLURUSD
+
+0xc0ee16a7b73f7a04e897bfe17a78804f0dafdd08751120e046485be8fd0cb9c0
+
+BLURUSDMARK
+
+0xc76cf80e1e48a8e8054f687259a4df862a9e42e5cd5c76a8a496aae1ec28079a
+
+BMTUSD
+
+0x02507c0717b8e63ac9475d0c27b4ef9b28ddc7838bd49a7f694bc51a49512c77
+
+BNBUSD
+
+0x1bc6d6279e196b1fa7b94a792d57a47433858940c1b3500f2a5e69640cd12ef4
+
+BNBUSDMARK
+
+0xe61707f4e53487e068ebc9ee976e64b9cc7e7e0e7dac8ec9b269f5d8ff747819
+
+BOMEUSD
+
+0xfc870e866e3dbef8708aeeb2e09ace29a9014a200a4f14f343df6c5e7c520e7c
+
+BRETTUSD
+
+0x95e86a2c07389fba72acbd758d1069c9bb9c17c3f4b483fc64ee2e8a2f1f8144
+
+BRETTUSDMARK
+
+0xeaacd06335fca0365595dcc15299d3f21c40b3f5f61a0e8d0fca1854f1b31ee1
+
+BROCCOLIUSD
+
+0x3bd82d50239da59b6f63af5b6a102c4ea6bc97fbff3b5c4af08d4c8be784832a
+
+BSXUSD
+
+0x9510889e45be83121e94bb49f8af5bd84398b7ec4d2c0452660fc2722d04b6f3
+
+BTCUSD
+
+0x7404e3d104ea7841c3d9e6fd20adfe99b4ad586bc08d8f3bd3afef894cf184de
+
+BTCUSDMARK
+
+0x6b5b1c26f98c489ea35e449ccba14d6153182646efc9d09e56b4302e41be548d
+
+BTCUSDT
+
+0xcd423b16b64109a0492eab881d06ef1d6470d25f8e3d6f04f5acc111f176939c
+
+BTCUSDTWAP60
+
+0xb57510b80d5acc0af25ae2c792418cac353b00ab8a1400c283f75078c554e175
+
+BUIDLUSD
+
+0xf66a21fa5ffbc33aca6789dd9e4a8521f702bb60db3d4a4a5375303c416ef57c
+
+BUIDLUSDTWAP60
+
+0x4dfe4b4061766f3b6c4d890e6e0cbc4a7a1cee1f7b197d50f1200f3be56a94f3
+
+CATIUSD
+
+0x338dbd86afea02779a64ad2f484b26b225aad4ca33a43ae3e9336ea3655c61e7
+
+CATSUSD
+
+0x4ad29e752614cc35401b359c0176b41a5d32d50ce01ffec0ffd092b813a244f9
+
+CBETHUSD
+
+0x3eb7260e53919429b86bdd062c004244a3b193d85a0a73874de2f59175de1c25
+
+CHILLGUYUSD
+
+0x4c5352942bb5f3f8b26d63cd9d70850efa1c67da186988a94e9f0928d58b8ff1
+
+CHILLGUYUSDMARK
+
+0x7fdb157067aeb91b3b785f524140394a5913f42c7554a0faaf563b25d3ef2791
+
+CHRUSD
+
+0xc89867f3532b9693faa313b44eeab638652b9b97be3a16318f20b277b5d402d9
+
+COIN50USDMARK
+
+0x3897f4f7dbe0ee20f9cbddce521b3dbbf2c6fb23d75cab4a5816287e53db61b5
+
+COMPUSD
+
+0xebc1a647f05c72fa51065611f17280418055233b6c348b6af9dacac0f31712f2
+
+COMPUSDMARK
+
+0x9b412a7f440065b58efb5cde2bd68b7381a4c127f594141c4d481865d03ea155
+
+COOKUSD
+
+0x3cda936fc6ec2355d3682df167abbf4a4f022a96fb020ed52e16d39d289401d7
+
+COOKUSDMARK
+
+0x507e32f83616f59cc36bb3b89e4df81d2ab3f6951f8fce8b5df9157b8d13f998
+
+CRVUSD
+
+0x36060ea82ed65a784893bff936af31d2c85fef4c456fd2e9d2110849517d80c3
+
+CRVUSDMARK
+
+0x8e301804b50b7a33a78e944b95433b8c8a711c7df8e365ffbe6c1c2ba201b0e2
+
+CUSDOUSD
+
+0x35bae1d2c3de992ee0eb1760a32cacd5c1cc61080fde21e585f206714945df1f
+
+DEGENUSD
+
+0x31e43b8ae0d55055fc739f7cdecd67f5b17c9f614024aa6f3694565b858b4e1a
+
+DEGENUSDMARK
+
+0xb93d7854ab456a514d4a5a61d694a8c2e575f332d655e2aa2737720aa1a66e27
+
+DEUSDUSD
+
+0x21d3841e1de6f97192ee771d91ba198c2656ad3a1f4edb72aee396e1d40a6032
+
+DJTWINNOUSD
+
+0x5d783dacf90744c2692ac21bc233da7c3e2342ba0d3580707ca1ab080c9378dd
+
+DJTWINYESUSD
+
+0x3c4beda187d29f23978233f2aa5cbc5681a53afb10694818df41bcae38fbd4da
+
+DJTWINYESUSDTWAP480
+
+0x8f447293cfd0568fe16b9103bdac886cc3a171c8e491f34a660c8317f4bf2c8d
+
+DOGELONUSD
+
+0xfb752a18245b8361514cec32903886bed413afe45ff7e4b3ff905d8fb030602a
+
+DOGEUSD
+
+0xaf3aa213a005c9a693262f7bd09dff6e39069392dea742922b0ecb61b5201751
+
+DOGEUSDMARK
+
+0x74d62b531207d0df96b54cb373d8148ee7f15a590b1ca519c012a736440f84cd
+
+DOGSUSD
+
+0x1e8d9423b30d22e15a765bbbd2aa1de09b77b0ce88eb8241747ecc352cb4ae11
+
+DOGUSD
+
+0xa7573eff8e9a2185e8cdfd8ea0c23ba1255991de679d2896af85d20f37b2efc7
+
+DOTUSD
+
+0x859180855bc92e8ad2446eb3fe2966f834e5baaa25b83cbbef02cf53c8d1eb16
+
+DOTUSDMARK
+
+0x2024c24fd87705b00217174fc117465df325c2428d83a1b25565adc272cb5d32
+
+DOTUSDT
+
+0xb091137ce24b6cc1a176ff1c47ee784a62b93fe8cca125b8975b84c9b3c407ea
+
+DRBUSD
+
+0x761007f21cea232221c8384fad0bcaaa525580416c6c6d1e8398e49c328afb0d
+
+DUSD
+
+0xb5a2d780925236f5bfea61107e924aee1063d3bd844416a64826b7188a75681c
+
+DYDXUSD
+
+0xb42ae0a7754463279cdf2d408fb66115a1170cfdc6d5e507e37a808b7972cc1a
+
+DYDXUSDMARK
+
+0x693fc96e9f38ade5be0ea14ee561913dd007579430ac076195330d17a4f5f61d
+
+DYMUSD
+
+0xfda530b2edfc14e15f1b619df9a955beb6dbb8d80de5797c6b3d1a5e876568dd
+
+EDUUSD
+
+0x6ee0e88f0bfb4b16b8f3eff7a0480b3338eed0367c7343ebf55b8bde53c620ca
+
+EIGENUSD
+
+0xa376e469a15ea805b1ff8a759a0c59b123ce40e18c43d5e970bee497a5869ed5
+
+EIGENUSDMARK
+
+0x9eab79701bf667b2aa5d21c3bb18c1c63cb8ce765223d4f978f4b195cffcdc82
+
+ELXUSD
+
+0x72fcb984951a463e6c3f2888080e655936cf6786cb5ed29856dc55f71b0023fa
+
+ENAUSD
+
+0x670ec7135de034b07d16505bb7ccb3b04dba106c301ffaa1b63351c9c52cd790
+
+ENAUSDMARK
+
+0xd61f24e1ac0fee19a3bc2a1b435b3729f0a6509e04548b69344449009e06bf7f
+
+ENSUSDT
+
+0x20a53830fdb4c1d031bd33fa18b503feb58578d1a3714740b4ab9e6d20f88b61
+
+ERAUSD
+
+0xc65cb952e132610004e90216b18db155e925e6e8c6742230cb2572557fac4657
+
+ETCUSD
+
+0xd65a36e7a8a4f4a927fb944cbf9e44df705a5ce4a6e5d635b01022d48fd32b81
+
+ETCUSDMARK
+
+0xa06c06b2e2d2d1d06c44e5e11fe689d3398db124339f1caa8ffb364a87f0a67b
+
+ETHFIUSD
+
+0xf72a09dfb4d5a139554ce4a9bf39d48235db06da558f5b0da8531a47a771a8b0
+
+ETHUSD
+
+0x59102b37de83bdda9f38ac8254e596f0d9ac61d2035c07936675e87342817160
+
+ETHUSDMARK
+
+0x88b5ddc4478c20d8a6b5383e636e88dcf767606de596977d8f2acbbe2b4cb89f
+
+ETHUSDT
+
+0xaeb17180ec6df0d643751cbbe82ac67166a910f4092c23f781cd39e46582ec9c
+
+EURUSD
+
+0x0730076c3c0f5da594eb635c5d5a22116233bdb2a9c2977279cc348b8b8ce917
+
+FARTCOINUSD
+
+0x9e4b892be0df8546504b7042b60e883e37b7961fe4d6d079293d7e6f3b1047fb
+
+FARTCOINUSDMARK
+
+0xbf7d6f49d9c18e8c4768302c0d50f7555c6353da3e3a7228bc8f80efef3f686e
+
+FETUSD
+
+0x5e0957e2704abddb81765aadb6dee0d191e2f1b0fed3ea40280c1880a4672a36
+
+FETUSDMARK
+
+0xff4c52ebd06d6e6d452bf36d90ee3b3bc8e9c2adc1d2d21548d292a5ac6f34fe
+
+FETUSDT
+
+0xb86e12c63c1bd9ac65b7208b5a38d2590999453ab4eb3a5b32eb007e6274c2b9
+
+FILUSD
+
+0x3ea26626be58fe8b414bf03daabf6f0892a5de56488c8516d9497a6d67a32215
+
+FILUSDMARK
+
+0x0eb509a587a4b63976b47dd8b9f3d38745cad7fc5a523eec539c162d1914c482
+
+FLIPUSD
+
+0x28241e39d85d2043b771337ed36e16c293ba2a96dcfe849925d7199b2bee92c5
+
+FLOWUSD
+
+0x79b4629c601753e251d94960598fcf913f52785db83557102b4189665b6dede8
+
+FRAGUSD
+
+0x1f7b1e9245ee459a368752ef8c73a0092bd0b211cde31d0235d449952cf39d07
+
+FUELUSD
+
+0x670b7091d54af59331f97a1ce4a321eab14fd257a8b57b75ce4d4a5afc9186f4
+
+GALAUSD
+
+0x140aa0e5abff02947265a40b94dcb78afbea3dcc51b7d46a54ad2caca5ed1aee
+
+GALAUSDMARK
+
+0x682de9105ebefea705e14998bb8c303a06b1ff60a0729773873fa579f499c37e
+
+GBPUSD
+
+0xd30842147b60fe333c2700bcae5eee6815b8529847955d19522858806bca8217
+
+GMCI30USD
+
+0xc40047d786b29b6e5bf8b9aaeed015b17bbf0a23faa7f86073eeb0f675a4a23a
+
+GMMEMEUSD
+
+0x4a05b6201a90c603f615b0b976b8e60af87b9c62e4c849d13ffdd7fe659521e3
+
+GMTUSD
+
+0x7d17377c81527ff40a4794839a24bf26a4b77192ca20870914ec89cc56ea9caa
+
+GMTUSDT
+
+0xc199c9161c951cb238f18c0165a14c039761d4aa6981272c853cb49970610816
+
+GOATUSD
+
+0x8d033706884804a8bc1bb79105b14b1ebf518658b649cde0f21ea9b9603b50dc
+
+GOATUSDMARK
+
+0x8b1d11c4e3e594654d90bd844b394aaba7b1014c8d167ca228dd7f763a5f55fd
+
+GORKUSD
+
+0xa23885dbab7e589b59a422f921d913a4e66ac0befc17f8918087d70e2eb79d51
+
+GRASSUSD
+
+0x716222a4d486aeb689e89bfcec614dbbdd472ea15369382873c6ed1828d0d12c
+
+GRASSUSDMARK
+
+0x64018b856fcfdb9239d096dedb8380dbed1f08dd4ae287135b2a4ac29825eb80
+
+GRIFFAINUSD
+
+0x57c2dc5c695f71d78b5139edd49cb7d7a5981beff2828fdb904b918a6032440a
+
+GRIFFAINUSDMARK
+
+0xf91a6a8e545459997709a6f7190bb987b5b03373b9c6e7ac7412479abd03f070
+
+HBARUSD
+
+0x6b1ecfde0d4ddebcc89df72e5d801ec803ccd2f2d455075b50c8d287b603c6e5
+
+HEIUSD
+
+0x99e7011dab8d19528c29d306516c0715ff0d1f5af2d2213a403b4ff5efbe15fe
+
+HLP_VAULT_NAV
+
+0x2ef9f18d08de916d4382191705aded1a4f1889c19168b7e4327427f0f2148eed
+
+HL_BTC_CURRENT_FUNDING
+
+0x281a649a11eb25eca04f0025c15e99264a056229e722735c7d6c55fef649dfbf
+
+HL_ETH_CURRENT_FUNDING
+
+0x5cfdb2a703ea8b10929faecf99fbe3aac52b2314a4bea138ba0dc7e980ef475f
+
+HL_HYPE_CURRENT_FUNDING
+
+0xc141b3370db43236cc8b595546702631c3ea8737994c81137465a2a6ab957295
+
+HL_SOL_CURRENT_FUNDING
+
+0x6fd08933e0853335b0749e435346fa3427b1195e70da6702be2a9786be4c311f
+
+HMSTRUSD
+
+0x700734892f8748f8bbe393df08ef254b73311de1616010702ac4bcb1f6f19ac0
+
+HOSICOUSD
+
+0xc604dfce114615e91326d1ab7e91881e7d77a64bdf8c4872c489d43c2c0aa5a6
+
+HSKUSD
+
+0x59a2e86cc615ec06254fa5672d67ff722650698b0f6a55455548b6ad8691feb3
+
+HUMAUSD
+
+0x8188660d8f8a887416425329896b31cf8d21303832b951db4fd01fac19728c19
+
+HUSD
+
+0x25eb6a5ad88333a884e924c7369654ade4add95f7ae57e8eb99bbb51be338fbb
+
+HYPERUSD
+
+0x950079dadbb223ea79a6a4857ed157e5c88bde9cf2c38d1452bde187c62badfc
+
+HYPEUSD
+
+0x4458c4980d94bc7fef3ade260b034fb575f04ce6ce4abb20b9c1dbc4b0b9d169
+
+HYPEUSDMARK
+
+0x29a1ff67e425ea56ef0bdc3521926633cefc375a6ef35f366e12745660a4b014
+
+ICPUSD
+
+0x1fbde2244b7e1613026c46138f36d9b44fd197291cb94f6dc8ec3983eefaf8c5
+
+ICPUSDMARK
+
+0x81e60f21a0ee60b6e8b1078492c41343b69c1bc8af2378c85a8be8b8d2aea12d
+
+ICPUSDT
+
+0x5a3e025129d157dc9c41321f22e80db0a3df9f0e694e00ea4fa463aef9447eff
+
+IMXUSD
+
+0xf53ec570f3e305d485b08a353cbb96a87b57b2abaa2e808dacb82f595632be76
+
+IMXUSDMARK
+
+0xb7beb9c524d7b0ed213f8d1a127caa8d7a3ebb26f0eb0e35aee7b666143eb521
+
+INITUSD
+
+0x5172f236f7bc67b39199235125b69c8e8ef65687089f1882721437c9d68ef5b0
+
+INITUSDMARK
+
+0xcb26a488dbad9386caf0155f4df1dde44912c5309fafe33e40dc2fc981b8b034
+
+INJUSD
+
+0x6329fe4613c35c8a32812e93c0d3f4c26c96b1dcc715ee91cca2774991f8dba4
+
+INJUSDMARK
+
+0xcca4ec10bea24be82d680e5c41232051cf7384c3460a39fac079e307e2c39980
+
+INJUSDT
+
+0x380500b683aadee4eb10b26a015df5a3b23ff4bc0d0559133d59967613255598
+
+INSIDEOUT2WINYESUSD
+
+0x5caff5438c08df51a285880d393713f17b336d5c90828f722c55d9278f233769
+
+IPUSD
+
+0x3b6bf6e03eb4bfe03cee788827c7b10b9bf904ce8e1236c8f3426806fbc8f2d7
+
+IPUSDMARK
+
+0x5a0b05a85b52cab92acbc2231977af817498fb651a479d219420ab803dd95420
+
+ITALIANROTUSD
+
+0x5c2fac9e56a0158086cfd857ae6646eeefa25ed0bad398ba9ea9c1869fb1fd16
+
+JELLYJELLYUSD
+
+0xa6a3934ca2bd07011724ebfabce0773cd948f18dc8e51a2424a0de8c31653637
+
+JTOUSD
+
+0xde202dc47a2178460754604eda889ac9f770e5142cc7760c18bc2171671176ca
+
+JTOUSDMARK
+
+0x2c1ba2aff751ae34f004400fea57794bc9d7168fa2b037bf56e228a6b23a61d0
+
+JUPUSD
+
+0x41fbd6ec353629658604fb77381bdd8a1218d757537cd1ac2b7f6517cd953aab
+
+JUPUSDMARK
+
+0x85bc9d97bceb8a85bab93d2f2008840a86a1ab675dc8ae7af3170fb9078bfdcf
+
+KAITOUSD
+
+0x6362ca1369b41de418dc5dfdd8e10aab1d99f266b5a1a5ce4bfc12f65b4a6e25
+
+KAITOUSDMARK
+
+0x8a8b4591998c1b3eaae5204d9a9010fbc8e6e93be0ae81c931bb405fe5468240
+
+KAVAUSD
+
+0x34cfca4bd4dde67649805b738b89998edac95a249dda4111ff94f888ad08d417
+
+KAVAUSDMARK
+
+0xcca52e78954de8af19bf3c903ff8511e8acc96c00ba22bc4b21797c65738ef6c
+
+KHPOPWINYESUSD
+
+0x8f082a310e2f4b765c1de94731af9821c4749e1064093ffe27820946fd236377
+
+KHWINYESUSD
+
+0x2675c920e9969a4f279c4cc59e50758bf763ccce9e55011e9dad1792718d4d34
+
+KHYPEUSD
+
+0xdc6d599ba52e7bba537aecefecd70489f5721f2653aa9a65116dccff5eb8054b
+
+KHYPEUSD_RR
+
+0x8aaa75af5da68716a1027517110aef679c8e4584237b5d2d46cc77df6b1c8491
+
+LAUNCHCOINUSD
+
+0x529135e2f843d99a80ec9edec83714a7f7d630cf3f81d0b611b8cc4811bf8721
+
+LAYERUSD
+
+0xb93bf3943dee3812886335f64ca6a155521a26b59d38f4b7e2dbafa60de8e4c0
+
+LAYERUSDMARK
+
+0x4f5da773b11113008cb1598ec397e6d7db6c5585401dacffb1441c33763a0c5f
+
+LBRUSD
+
+0x96150f6997ba507cc7e9969d2316403284defbfa4fe86ca33c29661290dd0005
+
+LDOUSD
+
+0xb8f3dd7373f5aac405b063aee8800cc7f43fbb8c9b53b0d29de58bff2309e9d8
+
+LDOUSDMARK
+
+0x663c2d2c32507b7c8a5d9ac519e036f69934fde678bc4cd5bfc2ac30ecebca69
+
+LINKUSD
+
+0x694cad6038bcbefcc30e11862e412bb58f9c4ac3c9e0f9ed02d3e38b16829263
+
+LINKUSDMARK
+
+0xcf2ddf41f42001cfba3bc6ea99d19e6e45e1bcbe02960fb8c02a7bc2b926f4ca
+
+LINKUSDT
+
+0xd539aa86bfdb7866021d9acb33f386154ce8e1719fb92d9179a1d314238b9ad0
+
+LTCUSD
+
+0x2fcf07344e775706d1880f801dfac9f69053dcb1b1b7832270111ec6c368a023
+
+LTCUSDMARK
+
+0x114d28daedf0b4ec6280d98a224a81a5f4c3a5905edda0b78b44dd69f069f73f
+
+LUMOUSD
+
+0xdf8a4eafdf1e1aabdf9f0442918284b897b1d7591577c2b6eeb57d339695e212
+
+LUNAUSD
+
+0xcf44978b791c1efe8a687e974530b116e2ebb0bc4408569d9bb85ff39cfd55e1
+
+MAJORUSD
+
+0x47d18fd4a56bfada3b240279db717ac958757de0eb9ab395ebf64140b3290b47
+
+MANTAUSDT
+
+0x534df8216c9973d957b17e3bfa7ec592120603d03279bf92e7b0d50fef4a444e
+
+MANTRAUSD
+
+0x28a93456ad7703fd6475dfb9dc4fea7caafc5269bd640ae33f4ffffcaa127753
+
+MELANIAUSD
+
+0xd91b02104eb6aca98645611c9deebe50f513aa7d32e2c0f36c2654455ea334e2
+
+MELANIAUSDMARK
+
+0xecf853833bca6ed2171782bf318a6959f78e1ac40465a48d7a3f86224003e150
+
+MEMEFIUSD
+
+0x66df543508eec6cabeae2390a298fc6d92a8eea902c8e0a41dbe5171e9d2e1b1
+
+MEMEUSD
+
+0x1048c89efb170e969950d1fabbd79a10fa4dcb7fb75f55c5c388b66536ac774c
+
+MEMEUSDMARK
+
+0x680ab4acca473aa91d7be9c4b5ec45134d6357cc91894afbb415100e9bea7747
+
+MEMEUSDT
+
+0x1f81c4895795e0e60433f2d6249137b54d5084c6fed13a8249a4867e2c970b9b
+
+METHUSD
+
+0xe4ae9b4e12e1f6a4ae2d01a53f82b9144715b7604833c88695fc59497091242b
+
+MEUSD
+
+0xeb86ec2ecc7ca8f1210effcd33d0fbefab1238e76b5c0d19d6114a43b914644e
+
+MEUSDMARK
+
+0x93f5be9aba36ca686f1f93c4c3a57b84c4258d1aef870e5cc41f93be5c29e48a
+
+MICHIUSD
+
+0xa9ed0d2b5c48fc8881097cbc51d0a3506cde9559664eeefe8b6852c882ef7127
+
+MIGGLESUSD
+
+0x368df52fef0a5df7c8fcc935c8078d1f3cfd08de61ddcc6c7d1ccd29a37490e1
+
+MKRUSD
+
+0x0bdffb82e27f53e70053dfedbb62d27754de3567d1ff23ada46e2e1c464bddf4
+
+MKRUSDMARK
+
+0x7e3b536beed6733ac15ec103f2a079495869952d9fd942c0c17965a6b3d36a4c
+
+MNTUSD
+
+0x32e66d3cbff97cc889e739de1a771bd983c9257e0cb057f628d3e03739fdd4d9
+
+MNTUSDMARK
+
+0x034b54e3751150a8df2b5411d8209b27516a2fa034731736b99b3a3f6a9f471f
+
+MOODENGUSD
+
+0x9b6dfc361648776e5419b53d4b40c3ea9d1bd0c121fec2e18dc107f957b204f7
+
+MOODENGUSDMARK
+
+0xd37a765590ff2084f274f2a311d0ed44888895dade8aa96b6ede4a33fb0cff7e
+
+MORPHOSPARKUSDC_RR
+
+0x0bfe860cd0a397cacbf4a26d57af9716e3e700ee9da6d6e8f04d8aadb65d25df
+
+MORPHOUSDMARK
+
+0xb4b72d1234fdea72aa1d44f30bc71678579257fe6d1114d97ddebef2227886d3
+
+MOVEUSD
+
+0x2b2985a1e9634d7755ebcf0a80e72df2a772ec710559c8f24b2f6daca9a58ae3
+
+MOVEUSDMARK
+
+0x7903e094382da46c6c3d19718d2049a793456e938dee93d99b8df3e4af5f7733
+
+MUBARAKUSD
+
+0x889b8f4d083f380723f82514f429a6fae3d82ba8fc605b46a2f271dc95b52e34
+
+NALPHAUSD
+
+0x23a8a51db3a3da40db90c068e84d120bfc3dd4f8f5975cf4f4a7413826e1bbf8
+
+NBASISUSD
+
+0xf368c145faa5cac6eaf4e41eff80fd168211e4daa231a1b289fdab29b69c6623
+
+NCREDITUSD
+
+0xcd880ab078cf241d0685bd8f1dcee7da147295c44f5646ba178f7dc92cb22159
+
+NEARUSD
+
+0x9eae339210f44449fd65223e91838d70b77a10badfbd999dc174ea65f866c52d
+
+NEARUSDMARK
+
+0xe070adbddb1efdecb386b45c006c81ec3b9d3f592fce9b941492f6b501ce5a3d
+
+NEIROUSD
+
+0x5c9e492d1d1a12d0ee0c57b4e186849f2aa0178908cf6fbc3821ad496505f1d9
+
+NELIXIRUSD
+
+0xdb3e876d4b971ba580b45ee4e1b3ab04c6584048ed4c151bd1148b73e43646ca
+
+NETFUSD
+
+0x1a253fdb61a6b1dddce283bfe52f87b226fcbf03397de0105057cf686e5b5f20
+
+NEWTUSD
+
+0xea1d5de4f407597fc92b0f533d97e655cca8daeedd23571c7fb5deba7f920073
+
+NILUSD
+
+0xf183ac06fa0b1441e16e4f0bebd9cc418147404dcc832ab0129ed2ee9f2320ce
+
+NINSTOUSD
+
+0xc31d5c25cd679100c1dff585834d7dca409026e232b37818c6723b812892c07d
+
+NOTUSD
+
+0x49796c313dcb3c8d747c0e452296425aedd2b0b8ccce1035898a7dbe30326894
+
+NPAYFIUSD
+
+0xc8013a55e8bc03a72fa9a306bc9014dc7754e5c686e8959982efc5d3c0620d67
+
+NTBILLUSD
+
+0x2647985caf5516af21b0304b2acb77986d1eeea2c8bf3a5866cd5ae8d8e59926
+
+NUSDYUSD
+
+0x4977a819b788c1d318b1de4fd8cec0e3dde380762a2780739daa584f3a5dbb35
+
+NXPCUSD
+
+0xd3966eed9a01531e235cdfd4fb727710fd7476dd0356675357b8a91808df303d
+
+NYIELDUSD
+
+0x18fddef43d68963e9041e7a0c0a33379841cc97b553988c84eb1e28fba6fe2c7
+
+NZDUSD
+
+0x5c83ff2c5c301789d772187c9178d16ea59290f8db90b5ee5a640c330cdaf110
+
+OMNIUSD
+
+0x6eb1ba5b0cdfb68ae5ca78dc5557bfc87c67f921f30df71dfde4ce657fea6e48
+
+ONDOUSD
+
+0xb1ee6ff0c33a677732c3ed267431a18abf0b34f3759a48ff95dbc43c9d54b5d3
+
+ONDOUSDMARK
+
+0xaad6e3aa92fff98d98a70379417a12092fad9c381efaa12ca36742b992c1eabe
+
+OPUSD
+
+0x2316c275dd635566dd979f717711dcb9fef72e5b70bb46b28ed03958eb7a0e85
+
+OPUSDMARK
+
+0xb4c839193f34a1c727ef1b8afeb63190d3690b2c17bd2a83bba89180559c8701
+
+ORDERUSD
+
+0x57dd53749d389d4a65495b2fb4f73850abcdd1fdd255a37aa477851fe2187714
+
+ORDIUSD
+
+0x7e2f585494791d546455f474b2587061f20630242286ab5cbcd0bc24fd346aff
+
+ORDIUSDMARK
+
+0x959a6c39da3db0a4d89a1dbaf73242085a33966c484458c5dce9679ed81a6388
+
+ORDIUSDT
+
+0x34be54fb43289fd3d054b6c4970dab7e5c265979d24304c54990cb4f2064d87b
+
+PAXGUSD
+
+0x803ccbfd4257c66f840694fb5748a53b343625e142caf2be108b88bac8a6c97b
+
+PENDLEUSD
+
+0xf5b5e029928185ab50dcad8053f3ccd0762a920dd6d31e2fc5ac27e57d67ed18
+
+PENDLEUSDMARK
+
+0x3ed70bfe191facfd523d08277a8933e2f5b1614a26bb6fe7024bd402c3073d5c
+
+PENDLEUSDT
+
+0x2f78906d899cd30677ca06dd5ee1720ce98dd16178f3a1458e54ce407f40a068
+
+PENGUUSD
+
+0xa8e7df0747a187acd6b857d25b70344056ce389de6e6926a2542e04aad5d62c1
+
+PENGUUSDMARK
+
+0x60b46708671fc82336d508436162fe3605f5f2de18145dc18f9d39aadd278a68
+
+PEOPLEUSD
+
+0xb1e4e96d64506fb3d56876e3160fd289025b41a131e9ea5010356bcc14330721
+
+PEPEUSD
+
+0x7740d9942fd36998a87156e36a2aa45d138b7679933e21fb59e01a005092c04f
+
+PETHUSD_RR
+
+0xe4230bc1e94312c4b57a311c5e3bf5b6a42564ddc1ea7e7edb004180036341c2
+
+PIUSD
+
+0x35b84193d33e7d2de0345ed0d0f4c2d9825bfb2047b754a7516374dcbf5333b9
+
+PLUMEUSD
+
+0xfd8d4fb833e9a2ee44167d8fd258e6d0019a2994e1c863382b9bcd567b52810b
+
+PNUTUSD
+
+0x170615f1580f264271d79da0ff83aa279d0fd0e2f37f7fdac8c1fa2138a16d04
+
+PNUTUSDMARK
+
+0xb16f1cf4a4c49364a86b56437c7646908c9c1e7b2c2a0c9916e1347bd51d0f19
+
+POLUSD
+
+0x3677639ed5e5918f1a5fdf6848a3a197d562a51fb309aac07903bd911d4e4eba
+
+POLUSDMARK
+
+0x59eb5a5ebd1740e13480025341bfa05a8a4395e5e61169a2bd49f0f6e5d5ab4a
+
+POLUSDT
+
+0x7f88da7877b628446eaca140f0b060a38cf20f0484fc99d2d7ecc9de8dbe4501
+
+POPCATUSD
+
+0x008963a257366e9c3cfa99ea53733a85b005ebcffe6244e1c7b0a20543f480ce
+
+POPCATUSDMARK
+
+0x2842e4030e6cb0ae6fd5ad96e32b5a20967aa48856b8467a12b2beb2124a765b
+
+PUMPUSD
+
+0xaba876a0d4893e162ed60a514538df63a2419f4dcd459608bacf90817d32f74b
+
+PUMPUSDMARK
+
+0x21812021de16fd13b38bb2f85997d01ff16b624791abdbc4cf0759f218f4c547
+
+PUSDUSD
+
+0xe78fbac639b951bb7d4d8a6a7e4e3be7be423f4056b225ec071544c48dc303ef
+
+PYTHUSD
+
+0xcf7965bf4ad8d01e1b4eeae12c41695dfa3c70c18de932ee0cfecf7235cfb48f
+
+PYTHUSDMARK
+
+0x448cdb0e2695692035239e622ccd373c87ee4fdeb9295260a028e3a401a55a70
+
+PYTHUSDT
+
+0x7bfd2b0b6671823467ce652dfe7e84ecfe7803910140c81a129001dd5eef6914
+
+RAYUSD
+
+0xfeabad5f3abe0762d4cb348300df1f211a13d7e7fc6d88d59028b5fb9f5d5525
+
+REDUSD
+
+0x7dfc788a1dc29f8559bcbf976dba1921ea21f3c18811aec678bd350f42229e38
+
+RENDERUSD
+
+0xec1b3b6672fd8a1be34c0a7f392657f26a0e4c41f553053169cb1ddcd9a14b57
+
+RENDERUSDMARK
+
+0x60e0e2c7587550cf3adbe4b81705018b868f0f4fbb23d12c04a6bf22a657de0d
+
+RENDERUSDT
+
+0x23c6a2c43f92acac35ed89f352fa5f2e30496347aeb1aafb8e0a14766b47dbf1
+
+RESOLVUSD
+
+0xc0ca444e42d41c3201873a8adf4dc97fd9985594c13e945b72b0f92977e1cdfd
+
+RESOLVUSDMARK
+
+0x0dd0b1cb4398acd229b8cf00850086e66325f5cd4d7cccc625879ed0696696f3
+
+RFCUSD
+
+0x30b87cd770fff05f4fbcdfaca26038207d5e13caec44f09a3d1977972cc2d56c
+
+RLUSDUSD
+
+0x3463419d412c4b12b13d3279ee9f94c459cab44084932d4dda3e3fb83064ed27
+
+RNDRUSDMARK
+
+0x00d9335f704c152ddba59ec40ec62840f9ab8a11bd14d9a73020c3937b0c2bec
+
+RNDRUSDT
+
+0x8c3b64f00ddde67389ca51eab2bd20e6bb4df633ec17fa84f6ee9bff0b039220
+
+SANDUSD
+
+0x6022f12a3fdbe0df42dcaf4bd543a90261fc2a5d0a39e2451f9395dfe011e1af
+
+SBTCUSD
+
+0x08fc8780f52cb9e9b6c835e55c4c083d9fe2d67470c1eb5207021292f95e5052
+
+SCETHUSD_RR
+
+0xe7380ea44d6ebe5f332a3a68b55dabf1aff95b9fc5d58468ca61f8cfdf80c693
+
+SCRUSD
+
+0xf78a2bdc1e9e3e4f70e74ac13bd4dfd8dcbe477966f76d8a8f1c77cb8a82a2ee
+
+SCRUSDMARK
+
+0x2fd103d5b099169a6148ceb02a598f0e81971a88b09a16551c7b32244abf2b1e
+
+SCUSDUSD_RR
+
+0xc5d44e1060cfb6c0f15f6cf65fed21d1bb790e87ac3de745e45f4c633eff5e6e
+
+SDAIUSD
+
+0xf31e0ed7d2f9d8fe977679f2b18841571a064b9b072cf7daa755a526fe9579ec
+
+SDEUSDDEUSD
+
+0xce753e5118248ee505e80ee707fe971392e48350bdc233f374e9a6cda16c9094
+
+SEIUSD
+
+0x7dd60a3246f0df98f307775ca3856eb28872e2d36d044d307fe39768b2be208b
+
+SEIUSDMARK
+
+0xd995299d0498304f1e54d95c9583480d40e900fa492f887504b7951ec205cd50
+
+SEIUSDT
+
+0x87c1794467c0955e48bcad17dee3774ac33ac619dae6eb63624c1bfff571a95b
+
+SHELLUSD
+
+0x7809efbf68b725cc209ab819cd3c254dc70b0ef6a4a42c9236c1c75bcacd72b5
+
+SHIBUSD
+
+0xb39f98df3f03608241d2e0ef2b566f78d5c7d31b376f298cf7e115cbf006f92d
+
+SKYAIUSD
+
+0xac6e9247da60802205e367393d33c878d16eb43ad51889c31fcc1a41bd76e863
+
+SNXUSD
+
+0xef5ae37e630ac30404e463bf9f56e2e7a40c4610f4d01426b6bd20b184c34f93
+
+SNXUSDMARK
+
+0xa895ba8ec91eff33431d6e4bfa21e4f604d298ad0968539f089ce44eb33f847c
+
+SOLUSD
+
+0x1dcd89dfded9e8a9b0fa1745a8ebbacbb7c81e33d5abc81616633206d932e837
+
+SOLUSDMARK
+
+0x36a23533d9e287556851eea5493e66c0cd66529ca015166498e230588985351d
+
+SOLUSDT
+
+0x3db5e9fb22b6f66ce6550ab2b9d3872f875f575780c6abb9c95f9ce03845a83e
+
+SOPHUSD
+
+0xc2178fe36253d9d39914fe135304530ac3b0f5305ce43d208332e9fd20c70ddb
+
+SPLUMEUSD
+
+0x12b5f77572b7781fd674853d9949a4b86a194eaa05c7bb799a7fa3b879da9f83
+
+SPXUSD
+
+0x051a9d682677ed7ea03763668f7e2098163e3e21f893fbe29016776fc394bd07
+
+SPXUSDMARK
+
+0xc3782da7032720edebba5584c61f5dc56e8cec6a2391301d08ab676b2d2b15b1
+
+STFUELUSD_RR
+
+0xa3ed2e58076f53e8dd15c8463ee49e6ce547355c34c639777c5dace3728e2ded
+
+STHYPEUSD
+
+0xcbd2db2e2f5578cf0758fd25e1476e8ee522aaddbe05dde2cfa8e100d20d3d53
+
+STONEUSD_RR
+
+0x03dc21360613cf5a4dc6e10336668aaa4e1d2fcd6951317da5de8760bc462c56
+
+STRKUSD
+
+0x06abf0d31fda4af02fd51daedd6b0e731fe195454d627e54afe4ff9ac0189d67
+
+STRKUSDMARK
+
+0x0ed4b291f487fbd55c70ef5dd4bc76d0cd4b9aa9e6c065566af7f60560edcc43
+
+STRKUSDT
+
+0xe2ea9ca52bed0501a1f52818b1b570ac44fc01f01a6b89bd5690d2a278d7981e
+
+STSUSD_RR
+
+0x814aad7fcf7e5abd8e408da3d51133dc5fd4adda4ead46281b880d9dec5e62af
+
+STXUSD
+
+0x4ac60eef00a0b5b33347d79125a5b723ab0d3f9bd21c6c997837533cc7d4bc7a
+
+STXUSDMARK
+
+0x22528c1b8ad8b31a3755a11d9855dfabb73cace1669e4642fedf85ea10b15871
+
+STXUSDT
+
+0x797228415de8935d9bce8011ffdcf01ffa3e7d35769a004ea0679f4a8dfbccc6
+
+SUIUSD
+
+0xa24cc95a4f3d70a0a2f7ac652b67a4a73791631ff06b4ee7f729097311169b81
+
+SUIUSDMARK
+
+0x5ac3e3750d518f96d2314f1708a43f934dd79027973b38a1a43261c2c5d6fb89
+
+SUIUSDT
+
+0x232d02eb5265c07c90f3dfc16a26ddcd609ba4fa8adffffd82b22b3e3244ad24
+
+SUNUSD
+
+0xf3a0dfad9e2de26a81a8f8fedc0e253e22a22395cb01f3fd2e0d7c036eb64e2a
+
+SUPEROETHPWETH_RR
+
+0x1a623bb0b7eaa0dafff6122ecf16d0d3b66bae63bd0bfee833ee050f5d029389
+
+SUSD
+
+0xe18df262d6d0bec60a8d935280235a1a1ee38eabbe83ca3eb9a1ed48b31ac8cb
+
+SUSDEUSD
+
+0xf287ddec9700e4ab1db93dbfa5f0e125ee87f8a9eda635f76895e923408d8105
+
+SUSDMARK
+
+0x067948263411211a9dfe0cfbfbb1532eb3cf913423795534f5a22545ca16a18b
+
+SUSNUSD
+
+0x4fad14ab0b3793942fa6b796f40b263f0bb67815685625f9061f804cc4f7968f
+
+SUSNUSN_RR
+
+0xd29a4f8c6bfaab3bb2d1892248996a33db942d8af100aef635ba25b15a5013f0
+
+SWARMSUSD
+
+0x749d9820fd8ec933c3e504043f8c87bbf15d5302c023087e804e7381e2e90221
+
+SXTUSD
+
+0x0618a49a980992519f6f3af059d6b9c8170a0b22238a12aadee576802b369933
+
+SYRUPUSD
+
+0x837cdb269247e52675b11d90793f5d6591d50af35426018e96ec3e212b8535e0
+
+SYRUPUSDMARK
+
+0x0ea684c91732ba70cf81860535ad0d5f66e8bb9b1221a157482ca44cb596d6d7
+
+TACUSD
+
+0x1bee61267e1e183fc0e5ae456be79517226eff11580bd1fe3fb62a5f5b6da76c
+
+TAOUSD
+
+0xf7121cb96812fec972c9876317f1c5a76e2659feb7bbfa82eb623ff8dd825c91
+
+TAOUSDMARK
+
+0x120644dd49acc927a3a48d45128c3fccc4b5bf5370f41f4910bf13fde76e537a
+
+TARAUSD
+
+0x5e053ed2064484454287b9e0593f1d8b1b4f038aa9d7b059510974e762684824
+
+TIAUSD
+
+0xc45bed07b2865e75808c5b94bf1720502a8d22ebcacb0a8d435d244e2ea1bd07
+
+TIAUSDMARK
+
+0x5ffb2531cf9423984d2527c5acd735c088435c708a3b8cc58942b8909a4cb177
+
+TONUSD
+
+0xf9b6588474de3e3c87da6f54a5184ab7f76e01bb3405946558a50173583e2211
+
+TONUSDMARK
+
+0x588d0a0abeb1812a32f7680404a31cf149b1f919d13f08d52ebc08ed3b615423
+
+TOSHIUSD
+
+0xa1b9f435aacc60b1d8e00b47863f591ddace417e5714b50d67c9885387750194
+
+TREEUSDMARK
+
+0x7dd43560548c6b9e241d0b9b66872766dc7f84c1108442ec04c8fe420dcbfd5b
+
+TRUMPUSD
+
+0x1cd0600d8851cd5c94eec564ec4ef85108d0a8b7827e27a886219e80b378c25f
+
+TRUMPUSDMARK
+
+0xf0989a7f28d4e3b2178b337567bf01f32d4771488a3f1cb740e469201092d41c
+
+TRXUSD
+
+0xd0dd12aa405d755be03ac07428f11ecc33545698a59491c235265843e61630e5
+
+TRXUSDMARK
+
+0x4f009d5ba196a03d92f26a1c27e67c3735372f26cf0f46849ec8e3bf63ce2a28
+
+TSTUSD
+
+0xc2c8721f60b7127d7158abfc95de0ac18a2fa826de84a13c284fef1bba284fb7
+
+TUTUSD
+
+0xe55cf73a43cba7077d5788a0048df62f5250d38b0b77fcb22b1a0aef9770c1fe
+
+TWNOMYESUSD
+
+0xc3d3f78822b03ba0bd6610e22d574222f3f6c73c0eec86bf4f4b228f877537e5
+
+UBTCUSD
+
+0xa6687b1dbdc69f7c79e9866f3c9ef85a9e81f311ffab53995aa8934e0a80b825
+
+UNIUSD
+
+0x9e6266a76df39a05a79ea6566fb4780787a70d8bd92ac5e8d5227ee526d20554
+
+UNIUSDMARK
+
+0xc7a0f5ca678e7296205a1e0563de88ff2fd8a9cf2ad6fba7cd11b9fcff53dad9
+
+UPAUSDUSD_RR
+
+0x7664e34630226a83a35b75e6237c70cf9cb13dae125c9db97e83871bd2304ff7
+
+UPAVAXUSD_RR
+
+0xf70d6c89ebc5790a03b353bc5f093e47accd00896bcd4d39450e4fea85365dd8
+
+USDCAD
+
+0xa36f6cf3195abb4e93bf276660acee423f78878e6cfdbad0eab36e455afca97e
+
+USDCHF
+
+0xd85af9ebd6fec6b317a7ac07f6d6455c4fc915cc8e1cfe19471faca002582907
+
+USDCUSD
+
+0x7416a56f222e196d0487dce8a1a8003936862e7a15092a91898d69fa8bce290c
+
+USDEUSD
+
+0xa794a3432ecbe502ac5e44b28475b66b948cbd938ddae5005515133d328dad04
+
+USDJPY
+
+0x3d6c40e9d821c10e442cb3fc6cb1c589ffd8b906e734a1ab3b3f7d213ac395d6
+
+USDTUSD
+
+0x6dcd0a8fb0460d4f0f98c524e06c10c63377cd098b589c0b90314bfb55751558
+
+USNUSD
+
+0x810c0f50dc3af1ab1f99a766364531d36ec597530fe669bd313f8e1799afea99
+
+USNUSDC_BUNNI_LP
+
+0x18018830349cdcfdaa6feee8db9bbc62ad0eec5e775c5b1a70639ac6ac86c3e3
+
+USUALUSD
+
+0x0141469a209c9c5dc8842571dfec85c6b7ddfa5ce56a659f840fef02747997d1
+
+UXLINKUSD
+
+0x390d91433592457bb29776ee80e1b4a0b39c8e03694926f8a2e70d3d04612a3a
+
+VICUSD
+
+0x6bb5549c984bcd6dc2f0121bb2bc13dc315b4d1d2af0076df2d8ff010cfd9572
+
+VINEUSD
+
+0xe4c5ecb28acb9e56836c0c5d3abab08b20eda7c695f3605304be88bd3a64d4ec
+
+VINEUSDMARK
+
+0xd45a83ce038e5dff32abf84a9865b5dc9ee283fd0434467b237f809aa1705bfd
+
+VIRTUALUSD
+
+0xe5d90ce1ab0dd4994319520c2007649adf5212da07240f39d3b0d1887def10cd
+
+VIRTUALUSDMARK
+
+0xa03cb1f0bbf50dd1d00f1a3c5a19b8cef8174bd8d5b42a6fb326481ef169f275
+
+VRTXUSD
+
+0x30bb45847c2cbc7fa0216c6acbc12401d3ef0b65786942540e3c4e04dfc1ae04
+
+VVVUSD
+
+0xb93b68e6f146d8fbf2b3ad8eecff2989e2480f1f2ea5b68e9bb42f7f84f81436
+
+WALUSD
+
+0x6fea54310387623e9b00f085cfaa9a764ed684b47f06acc1fed37d794323bdd4
+
+WALUSDMARK
+
+0x12cc57adb480563954be0ebb29fd7908dd204b80e3520998c05f2cb73252f425
+
+WBTCUSD
+
+0x1ddeb20108df88bf27cc4a55fff8489a99c37ae2917ce13927c6cdadf4128503
+
+WCTUSD
+
+0xc1fc5fbec000ee88438a26561863ca23bea7b719d8cacddb80ee8d2847c09735
+
+WEETHUSD
+
+0x2778ff4ef448d972c023c579b2bff9c55d48d0fde830dcdd72fff8189c01993e
+
+WELLUSD
+
+0x13282abc4354c0ca71f57d65d1333c1c305b2c6d6d63165b49ce873d368f1a8b
+
+WETHUSD
+
+0x8afba5f1a5d4969d23c3b42db1b88f8a9c8176392de5bf066752260478ce82b8
+
+WIFUSD
+
+0x32e758e720de0179b431f98d855a239092030e0ea74bd3cccfa3f10b8350954f
+
+WIFUSDMARK
+
+0x4e9195b2b18ab81cbfa66ca3c7ab603776c39c121da085d2069cf319fc6c6444
+
+WLDUSD
+
+0xafcb7de36907573651e8665249d28c1db4ffa003fe173ad15a8be643c0941f06
+
+WLDUSDMARK
+
+0xc7714bf7f08401ddb0b7fe99bf58193d2b0e0beee7f0ae63ca5f2103d2fc85e9
+
+WOSS_RR
+
+0x6c22e6bdd6c47836a80be3ebd8159374b6b3ef8de0302a6c53de3728bcdc0b7b
+
+WSTETHUSD
+
+0x56dd6ca223192c3f415d95b0e6812b9405845c7853522975239c88b6f4f34cbd
+
+XAGUSD
+
+0x67107df7f0e95594d9bf8ad8840bbb2ff95617123c227e10aab4d161dd6959b6
+
+XAIUSD
+
+0x1311c247912279e109683789ea99434f7ff296616a562b344d72af48d4c3b553
+
+XAIUSDMARK
+
+0x720cb1cd4e8660b3673daa4d2b4ca65739773a102858dcf5c214f5bb70618a93
+
+XAUMUSD
+
+0x5830a4bf67569f9de641c0114daf165c186efc272597a6570aabc4f7b02fd647
+
+XAUUSD
+
+0xe21c86d8b6a127bfef214d88fdb0c279e55d27dd8c443733e46c8d3de3c98cd6
+
+XFIUSD
+
+0x5dfa7b1a074730319433e6dc3b855718a87c18b6a41652ce3e566e410d172e6a
+
+XIONUSD
+
+0xef5cf14cd36f96d5315ecfc7f75af583b57a40a6d5530494c233a84b24c79776
+
+XLMUSD
+
+0x26822bf8ce1a13a40805c6e26f822511cbb268b86ef217a1f86f31773869e2f0
+
+XMRUSD
+
+0x3828e0d4a3e15eeda41380ca118696b5ce27df4f50c523ecf288118421472b3d
+
+XRPUSD
+
+0x49139a167820038c145d3069c93650bc8e58e050592ba1095de576411ddf693d
+
+XRPUSDMARK
+
+0x0cec46730dec92ad5f42dd3aec38c3f173aa30e3786a5de1ee17c68c700a4c45
+
+XTZUSD
+
+0x98f5edab029a7c839910b85accde81b2beeda95507812db9c42c117e9b445106
+
+XUSD
+
+0x1456b963f67efe00b2f8df51feb519ca050521ab6f87f75d2d096b39a04b4259
+
+ZENTUSD
+
+0x01754fec1fe1377161a2abd3ba6b7ccbdc47d66f7a4c169532cdf8c16d082255
+
+ZKLUSD
+
+0xc467835520d4b10e4a1873824bd2fe5b7a1574ccc5e6609e3563d6a5de8fb553
+
+ZKUSD
+
+0x009f759c0ba24ed921584fc705c08bd8ae4788c94ca77a3f58d59e92588e23b0
+
+ZORAUSD
+
+0x5adde3e99987af0ecafc4c7a5f2dac94fa36f2cd2f6ece6bfa60a756903babe7
+
+ZORAUSDMARK
+
+0x6f8924d948b632638446e10d5a71485f3efd5d816be1232b41e9b9a40bbe8e58
+
+ZROUSD
+
+0xeab1f0a597440f80e490a45615f860cae60e8c85c615d96922a38a41ef99155e
+
+ZROUSDMARK
+
+0x8e590fd47437fd268158f14a7a8e805900c86c34ee88782669b48391a3d8c607
+
+/$[PreviousKeys JSON](/api-reference/publisher-agent-configs/keys-json)[NextStork Pushed Assets](/resources/stork-pushed-assets)Last updated 4 days ago
+
+================================================================================
+
+# Stork Pushed Assets
+
+Source: https://docs.stork.network/resources/stork-pushed-assets
+Extraction Method: playwright
+
+Copy
+1. Resources
+
+# Stork Pushed Assets
+Price feeds made available on-chain by Stork
+
+$Stork regularly pushes a set of price feeds on-chain across multiple chains. These feeds are accessible by querying the Stork contract. This page lists the available assets, along with their push triggers (maximum staleness and minimum price change percentage).
+
+Want access to a price feed on-chain that we're not pushing? See the Putting Data On-Chain to push it yourself, or reach out to Stork so we can get it pushed for you in as little as 24 hours. sales@stork.network or Twitter DMs open.
+
+## Avalanche
+
+### C-Chain
+AssetMax StalenessDeltaUPAUSDUSD_RR
+
+3600s
+
+0.5%
+
+UPAVAXUSD_RR
+
+3600s
+
+0.5%
+
+## Mitosis
+
+### Dognet
+AssetMax StalenessDeltaETHUSD
+
+3600s
+
+0.5%
+
+USDCUSD
+
+3600s
+
+0.5%
+
+USDTUSD
+
+3600s
+
+0.5%
+
+## Monad
+
+### Testnet
+AssetMax StalenessDeltaAAVEUSD
+
+3600s
+
+0.05%
+
+ADAUSD
+
+3600s
+
+0.05%
+
+APTUSD
+
+3600s
+
+0.05%
+
+ARBUSD
+
+3600s
+
+0.05%
+
+AVAXUSD
+
+3600s
+
+0.05%
+
+BERAUSD
+
+3600s
+
+0.05%
+
+BNBUSD
+
+3600s
+
+0.05%
+
+BTCUSD
+
+3600s
+
+0.02%
+
+DOGEUSD
+
+3600s
+
+0.05%
+
+ETHUSD
+
+3600s
+
+0.02%
+
+HYPEUSD
+
+3600s
+
+0.05%
+
+LINKUSD
+
+3600s
+
+0.05%
+
+OPUSD
+
+3600s
+
+0.05%
+
+POLUSD
+
+3600s
+
+0.05%
+
+PYTHUSD
+
+3600s
+
+0.05%
+
+REDUSD
+
+3600s
+
+0.05%
+
+SBTCUSD
+
+3600s
+
+0.05%
+
+SEIUSD
+
+3600s
+
+0.05%
+
+SOLUSD
+
+3600s
+
+0.05%
+
+SUIUSD
+
+3600s
+
+0.05%
+
+SUSD
+
+3600s
+
+0.05%
+
+SUSDEUSD
+
+3600s
+
+0.05%
+
+TIAUSD
+
+3600s
+
+0.05%
+
+UNIUSD
+
+3600s
+
+0.05%
+
+USDCUSD
+
+3600s
+
+0.05%
+
+USDEUSD
+
+3600s
+
+0.05%
+
+USDTUSD
+
+3600s
+
+0.05%
+
+WBTCUSD
+
+3600s
+
+0.05%
+
+WEETHUSD
+
+3600s
+
+0.05%
+
+WETHUSD
+
+3600s
+
+0.05%
+
+WSTETHUSD
+
+3600s
+
+0.05%
+
+XAUUSD
+
+3600s
+
+0.05%
+
+XRPUSD
+
+3600s
+
+0.05%
+
+ZROUSD
+
+3600s
+
+0.05%
+
+## Plume
+
+### Mainnet
+AssetMax StalenessDeltaNALPHAUSD
+
+3600s
+
+0.5%
+
+NBASISUSD
+
+3600s
+
+0.5%
+
+NCREDITUSD
+
+3600s
+
+0.5%
+
+NELIXIRUSD
+
+3600s
+
+0.5%
+
+NETFUSD
+
+3600s
+
+0.5%
+
+NINSTOUSD
+
+3600s
+
+0.5%
+
+NPAYFIUSD
+
+3600s
+
+0.5%
+
+NTBILLUSD
+
+3600s
+
+0.5%
+
+NUSDYUSD
+
+3600s
+
+0.5%
+
+NYIELDUSD
+
+3600s
+
+0.5%
+
+PETHUSD_RR
+
+3600s
+
+0.5%
+
+PLUMEUSD
+
+3600s
+
+0.5%
+
+PUSDUSD
+
+3600s
+
+0.5%
+
+SPLUMEUSD
+
+3600s
+
+0.5%
+
+SUPEROETHPWETH_RR
+
+3600s
+
+0.5%
+
+WETHUSD
+
+3600s
+
+0.5%
+
+XAUMUSD
+
+3600s
+
+0.5%
+
+## TAC
+
+### Mainnet
+AssetMax StalenessDeltaSUSNUSD
+
+21600s
+
+1%
+
+/$[PreviousAsset ID Registry](/resources/asset-id-registry)[NextContract Addresses](/resources/contract-addresses)Last updated 4 days ago
+
+================================================================================
+
+# Contract Addresses
+
+Source: https://docs.stork.network/resources/contract-addresses
+Extraction Method: playwright
+
+Copy
+1. Resources
+
+# Contract Addresses
+This sections lists the addresses of the official Stork pull oracle contracts across currently deployed to chains. The contracts are split between the following ecosystems:
+
+$[EVM](/resources/contract-addresses/evm)[Solana / SVM](/resources/contract-addresses/solana)[Sui](/resources/contract-addresses/sui)[Aptos](/resources/contract-addresses/aptos)[CosmWasm](/resources/contract-addresses/cosmwasm)/$[PreviousStork Pushed Assets](/resources/stork-pushed-assets)[NextEVM](/resources/contract-addresses/evm)Last updated 6 months ago
+
+================================================================================
+
+# EVM
+
+Source: https://docs.stork.network/resources/contract-addresses/evm
+Extraction Method: playwright
+
+Copy
+1. Resources
+2. Contract Addresses
+
+# EVM
+Contract Addresses for EVM chains
+
+$For documentation on interacting with these contracts in your contract, please see the EVM API reference.
+
+## Abstract
+NetworkAddressTestnet
+
+0xedea47572301271280a39F8A7378C7dc54fe5F1E
+
+## Apechain
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Arbitrum
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Sepolia
+
+0x7Bb9740FdcbD91866CaFEd099C36445Ea8140627
+
+## Avalanche
+NetworkAddressC-Chain
+
+0x647DFd812BC1e116c6992CB2bC353b2112176fD6
+
+## BNB Smart Chain
+NetworkAddressMainnet
+
+0x7D06cc8210228365896A3cc8Aac88c5551529112
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Base
+NetworkAddressMainnet
+
+0x647DFd812BC1e116c6992CB2bC353b2112176fD6
+
+Sepolia
+
+0x647DFd812BC1e116c6992CB2bC353b2112176fD6
+
+## Berachain
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Bitlayer
+NetworkAddressMainnet
+
+0x647DFd812BC1e116c6992CB2bC353b2112176fD6
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Bob
+NetworkAddressSepolia
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Botanix
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Bsquared
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Camp
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Citrea
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Core
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Cronos ZkEvm
+NetworkAddressMainnet
+
+0x6a2ab154d7c5Ba9fdea6d8A0C79818A4463a63f9
+
+Testnet
+
+0x6a2ab154d7c5Ba9fdea6d8A0C79818A4463a63f9
+
+## CrossFi
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Cytonic
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Ethereum
+NetworkAddressHolesky
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Mainnet
+
+0x035B5438444f26e6Aab81E91d475b7B1Ac4Fb22b
+
+## Expchain
+NetworkAddressTestnet
+
+0x647DFd812BC1e116c6992CB2bC353b2112176fD6
+
+## Filecoin
+NetworkAddressCalibration
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Flow EVM
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Glue
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Goat
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Gravity
+NetworkAddressAlpha Mainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Hemi
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## HyperEVM
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Ink
+NetworkAddressSepolia
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Lightlink
+NetworkAddressPegasus Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Phoenix Mainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Lisk
+NetworkAddressSepolia
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Manta Pacific
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Sepolia Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## MegaETH
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Merlin
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Mezo
+NetworkAddressMatsnet Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Mitosis
+NetworkAddressDognet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Molten
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Monad
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Omni
+NetworkAddressOmega
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Open Campus
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Perennial
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Plume
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Polygon
+NetworkAddressAmoy
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Mainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Quai
+NetworkAddressMainnet Cyprus1
+
+0x00225fCCCC774e25606bB34821e9Db52af433963
+
+Orchard Testnet Cyprus1
+
+0x00754b866956D338bEA6CEc98D0D2aB4508085ff
+
+## RISE
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Rootstock
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## SKALE
+NetworkAddressEuropa Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Scroll
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Sepolia
+
+0xbB4105F349072B15e300f3dAeB701EF986ae5372
+
+## Soneium
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Sonic
+NetworkAddressBlaze Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Mainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Sophon
+NetworkAddressMainnet
+
+0x6a2ab154d7c5Ba9fdea6d8A0C79818A4463a63f9
+
+Testnet
+
+0x6a2ab154d7c5Ba9fdea6d8A0C79818A4463a63f9
+
+## Story
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Superseed
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## TAC
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Saint Petersburg Testnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+Turin
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Taraxa
+NetworkAddressMainnet
+
+0x7D06cc8210228365896A3cc8Aac88c5551529112
+
+## Unichain
+NetworkAddressSepolia
+
+0x266795f5A45AEc26aBF7E1c923dC15Cbb1A4Ed96
+
+## Viction
+NetworkAddressMainnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+## Xlayer
+NetworkAddressTestnet
+
+0x647DFd812BC1e116c6992CB2bC353b2112176fD6
+
+## ZKsync
+NetworkAddressMainnet
+
+0xedea47572301271280a39F8A7378C7dc54fe5F1E
+
+Sepolia
+
+0xa4EdaB501dD4B3aD9Ad6d30dE1B3a29b8d9a9858
+
+## Zetachain
+NetworkAddressTestnet
+
+0xacC0a0cF13571d30B4b8637996F5D6D774d4fd62
+
+/$[PreviousContract Addresses](/resources/contract-addresses)[NextSolana / SVM](/resources/contract-addresses/solana)Last updated 7 days ago
+
+================================================================================
+
+# Solana / SVM
+
+Source: https://docs.stork.network/resources/contract-addresses/solana
+Extraction Method: playwright
+
+Copy
+1. Resources
+2. Contract Addresses
+
+# Solana / SVM
+Contract Addresses for Solana/SVM chains
+
+$For documentation on interacting with these contracts in your contract, please see the Solana API reference.
+
+## Solana
+NetworkAddressMainnet
+
+stork1JUZMKYgjNagHiK2KdMmb42iTnYe9bYUCDUk8n
+
+Devnet
+
+stork1JUZMKYgjNagHiK2KdMmb42iTnYe9bYUCDUk8n
+
+## Atlas
+NetworkAddressTestnet
+
+stork1JUZMKYgjNagHiK2KdMmb42iTnYe9bYUCDUk8n
+
+/$[PreviousEVM](/resources/contract-addresses/evm)[NextSui](/resources/contract-addresses/sui)Last updated 5 months ago
+
+================================================================================
+
+# Sui
+
+Source: https://docs.stork.network/resources/contract-addresses/sui
+Extraction Method: playwright
+
+Copy
+1. Resources
+2. Contract Addresses
+
+# Sui
+Contract Addresses for Sui chains
+
+$For documentation on interacting with these contracts in your contract, please see the SUI API reference.
+
+NetworkPackage IDMainnet
+
+0x664fcc7d42abf7583938e6e64f51aa1ede063a49f445a6a9c0206638af0a53d9
+
+Testnet
+
+0x90c263290f488de268c1cdb40ff4ea24dd29dfeb0abd69606e177806075c475a
+
+/$[PreviousSolana / SVM](/resources/contract-addresses/solana)[NextAptos](/resources/contract-addresses/aptos)Last updated 25 days ago
+
+================================================================================
+
+# Aptos
+
+Source: https://docs.stork.network/resources/contract-addresses/aptos
+Extraction Method: playwright
+
+Copy
+1. Resources
+2. Contract Addresses
+
+# Aptos
+Contract Addresses for Aptos chains
+
+$For documentation on interacting with these contracts in your contract, please see the Aptos API reference.
+
+NetworkAddressMainnet
+
+0x68ba7261bf09152006999d7f53432ed540e238d8f1050e1fe739738309f58217
+
+Testnet
+
+0x68ba7261bf09152006999d7f53432ed540e238d8f1050e1fe739738309f58217
+
+/$[PreviousSui](/resources/contract-addresses/sui)[NextCosmWasm](/resources/contract-addresses/cosmwasm)Last updated 4 months ago
+
+================================================================================
+
+# CosmWasm
+
+Source: https://docs.stork.network/resources/contract-addresses/cosmwasm
+Extraction Method: playwright
+
+Copy
+1. Resources
+2. Contract Addresses
+
+# CosmWasm
+Contract Addresses for CosmWasm chains
+
+$For documentation on interacting with these contracts in your contract, please see the CosmWasm API Reference.
+
+Coming soon...
+
+/$[PreviousAptos](/resources/contract-addresses/aptos)[NextFuel](/resources/contract-addresses/fuel)Last updated 6 months ago
+
+================================================================================
+
+# Fuel
+
+Source: https://docs.stork.network/resources/contract-addresses/fuel
+Extraction Method: playwright
+
+Copy
+1. Resources
+2. Contract Addresses
+
+# Fuel
+Contract Addresses for Fuel chains
+
+$NetworkAddressMainnet
+
+0x9c118ae13927dd51ba59c0370dc8c272a3b64ccd675950750c8840a649c81149
+
+Testnet
+
+0x09c88f50d535ac5ce8945e34c418233b1e3834be9a88effb57cb137321fbae0c
+
+/$[PreviousCosmWasm](/resources/contract-addresses/cosmwasm)[NextAdapters](/resources/adapters)Last updated 0 minutes ago
+
+================================================================================
+
+# Adapters
+
+Source: https://docs.stork.network/resources/adapters
+Extraction Method: playwright
+
+Copy
+1. Resources
+
+# Adapters
+Adapters for other standard oracle interfaces for Stork
+
+$For convenience, Stork has adapter contracts to make it easy to interact with Stork on chain if a contract is already using another oracle and wants to switch or use Stork in parallel.
+
+## EVM
+
+### Chainlink
+Stork provides a Chainlink adapter SDK that exposes interface functions for interacting with Stork's contract in the same way you would with Chainlink. This contract can be found in the stork-external github repo. Example usage of this contract can be found in the stork-external github repo.
+
+### Pyth
+Stork provides a Pyth adapter SDK that exposes interface functions for interacting with Stork's in the same way you would with Pyth. This contract can be found in the stork-external github repo. Example usage of this contract can be found in the stork-external github repo.
+
+Looking for an adapter for your current oracle and/or chain? Contact Stork Labs.  sales@stork.network or Twitter DMs open.
+
+/$[PreviousFuel](/resources/contract-addresses/fuel)[NextPublic Keys](/resources/public-keys)Last updated 7 months ago
+
+================================================================================
+
+# Public Keys
+
+Source: https://docs.stork.network/resources/public-keys
+Extraction Method: playwright
+
+Copy
+1. Resources
+
+# Public Keys
+$
+## EVM
+
+### Stork
+ComponentPublic KeyAggregator
+
+0x0a803F9b1CCe32e2773e0d2e98b37E0775cA5d44
+
+## Stark
+The following publishers are active on Stork as of Nov 6, 2022. Note that not all assets may be available from all publishers.
+
+### Publishers
+PublisherPublic KeyDexterity Capital
+
+0x6ee80350406f9e753797c3f0e1303a63ea2ae1f1adb86340e52722f41b31b64
+
+dxFeed
+
+0x63f0f8507cc674ff668985a1ea854d3b73835a8181bfbb4564ae422bf68a2c0
+
+Infstones
+
+0x41dbe627aeab66504b837b3abd88ae2f58ba6d98ee7bbd7f226c4684d9e6225
+
+Stork
+
+0xcc85afe4ca87f9628370c432c447e569a01dc96d160015c8039959db8521c4
+
+/$[PreviousAdapters](/resources/adapters)[NextFAQ](/resources/faq)Last updated 7 months ago
+
+================================================================================
+
+# FAQ
+
+Source: https://docs.stork.network/resources/faq
+Extraction Method: playwright
+
+Copy
+1. Resources
+
+# FAQ
+$What kind of data can I use with Stork?Stork is designed to be used with any data that can be represented as a number and timestamp. For more information on this, please see Core Concepts.
+
+How can I estimate gas fees for running the Chain Pusher?Estimating gas fees for putting data on chain with the Chain Pusher can be difficult. This is due to a couple reasons:
+
+• Gas prices vary chain-to-chain, even Testnet-to-Mainnet of the same chain.
+• Gas prices can vary based on block-to-block or epoch-to-epoch network conditions on some chains.
+
+That being said, Stork has written our contracts to be optimized for gas efficiency, so you can be sure the gas to put an update on-chain is the lowest you can get with any oracle.
+
+How does Stork ensure data security and integrity?Stork ensures data security and integrity via two methods.
+
+Firstly, Stork uses a series of signatures and verifications to validate that data is always coming from where it says it is, ensuring security. For more information, see How It Works.
+
+Secondly, Stork uses multiple decentralized publishers feeding data to the Aggregator, which are then aggregated in a way to protect against errant publishers feeding bad or malicious data. For More information, see How It Works.
+
+How often do price feeds update in the Aggregator?Stork Aggregators are blazingly fast. Though configurable through the COS, Aggregators typically update every 500ms at the slowest, and on the order of sub 10ms at the fastest during periods of high volatility. For more information, see How It Works.
+
+How is Stork decentralized?Stork uses a decentralized network of independent publishers that contribute data to Stork. This enables decentralization and protects against pitfalls of a single point of failure.
+
+Stork also supports direct access to publisher data in the unlikely event of downtime. For details, please reach out to sales@stork.network.
+
+For more information, see How It Works.
+
+/$[PreviousPublic Keys](/resources/public-keys)Last updated 3 months ago
+
+================================================================================
+
+## Failed Pages
+
+- https://docs.stork.network/: Duplicate content
+- https://docs.stork.network/introduction: Duplicate content
+- https://docs.stork.network/introduction/core-concepts#docs-internal-guid-4b312e7b-7fff-1147-c04b-bbaadec1a82a: Duplicate content

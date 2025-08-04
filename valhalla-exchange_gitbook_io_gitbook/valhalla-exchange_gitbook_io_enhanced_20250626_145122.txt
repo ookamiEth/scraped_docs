@@ -1,0 +1,106 @@
+# Gitbook Documentation Export
+Source: https://valhalla-exchange.gitbook.io
+Platform: Gitbook (confidence: 1.0)
+Exported: 2025-06-26 14:51:22
+Total Pages: 4
+Failed Pages: 1
+
+================================================================================
+
+## Table of Contents
+
+1. [Welcome to Valhalla](https://valhalla-exchange.gitbook.io)
+2. [Valhalla Vaults (VLP)](https://valhalla-exchange.gitbook.io/valhalla-docs/getting-started/quickstart)
+3. [Partnerships](https://valhalla-exchange.gitbook.io/valhalla-docs/getting-started/partnerships)
+4. [Charts](https://valhalla-exchange.gitbook.io/valhalla-docs/integrations/charts)
+
+================================================================================
+
+# Welcome to Valhalla
+
+Source: https://valhalla-exchange.gitbook.io
+Extraction Method: playwright
+
+# Welcome to Valhalla
+$
+#### Valhalla is launching the fastest and first composable trading platform on-chain, bringing CEX-level performance with complete DeFi ecosystem integration.
+We offer a unique and superior trading venue by resolving key bottlenecks such as latency and limited composability that currently restrict the growth of the on-chain trading experience.
+
+#### We deliver unmatched trading experiences by providing:
+👉  CEX-level latency enabling co-located market makers and same throughput.
+
+👉  Perps and Spot portfolio, enabling traders to seamlessly integrate and leverage their positions across protocols and new financial primitives such as atomic funding rate farming, etc.
+
+👉  First of a Kind Composability with DeFi enabling traders to seamlessly integrate and leverage their positions across protocols. etc.
+
+👉  Multi-collateral and next-generation vaults with yield-bearing assets as collateral and high-yield opportunities through Valhalla Vaults (VLP).
+
+👉  Access more markets with faster and permissionless listings using native oracles.
+
+## Testnet Launch
+Please be aware that there will be downtime, unexpected behavior, and that functionality will be added and improved before the release of the product.
+
+Testnet will allow you to test the platform and provide feedback that is valuable for the team to improve the product.
+
+Join discord and be informed of testnet updates and provide feedback!
+
+👉 Discord: https://discord.gg/valhallaperps
+
+## Mainnet Launch
+$Soon 👀
+
+/$$$More updates on Mainnet launch can be found on discord.
+
+/$/$$/$$/$/$[NextValhalla Vaults (VLP)](/valhalla-docs/getting-started/quickstart)Last updated 2 months ago
+
+================================================================================
+
+# Valhalla Vaults (VLP)
+
+Source: https://valhalla-exchange.gitbook.io/valhalla-docs/getting-started/quickstart
+Extraction Method: playwright
+
+1. Getting Started
+
+# Valhalla Vaults (VLP)
+$Coming soon. Stay tuned to discord for updates.
+
+👉 Discord: https://discord.gg/valhallaperps
+
+/$[PreviousWelcome to Valhalla](/valhalla-docs)[NextPartnerships](/valhalla-docs/getting-started/partnerships)Last updated 3 months ago
+
+================================================================================
+
+# Partnerships
+
+Source: https://valhalla-exchange.gitbook.io/valhalla-docs/getting-started/partnerships
+Extraction Method: playwright
+
+1. Getting Started
+
+# Partnerships
+$Coming soon. Stay tuned to discord for updates.
+
+👉 Discord: https://discord.gg/valhallaperps
+
+/$[PreviousValhalla Vaults (VLP)](/valhalla-docs/getting-started/quickstart)[NextCharts](/valhalla-docs/integrations/charts)Last updated 3 months ago
+
+================================================================================
+
+# Charts
+
+Source: https://valhalla-exchange.gitbook.io/valhalla-docs/integrations/charts
+Extraction Method: playwright
+
+1. Integrations
+
+# Charts
+$Valhalla uses Trading View Advanced Charts to provide the best user experience for traders using the website.
+
+/$[PreviousPartnerships](/valhalla-docs/getting-started/partnerships)Last updated 4 months ago
+
+================================================================================
+
+## Failed Pages
+
+- https://valhalla-exchange.gitbook.io/valhalla-docs: Duplicate content

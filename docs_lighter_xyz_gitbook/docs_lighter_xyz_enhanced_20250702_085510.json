@@ -1,0 +1,287 @@
+{
+  "metadata": {
+    "platform": "gitbook",
+    "confidence": 0.8,
+    "extraction_method": "playwright",
+    "component_types": [],
+    "completeness_score": 0.88,
+    "scraping_duration": 18.87,
+    "timestamp": "2025-07-02 08:55:10",
+    "source_url": "https://docs.lighter.xyz",
+    "total_pages": 16,
+    "successful_pages": 14,
+    "failed_pages": 2
+  },
+  "navigation": {
+    "structure": [
+      {
+        "title": "Introduction",
+        "url": "https://docs.lighter.xyz",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Technical Architecture (Coming Soon)",
+        "url": "https://docs.lighter.xyz/about-lighter/technical-architecture-coming-soon",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Contract Specifications",
+        "url": "https://docs.lighter.xyz/perpetual-futures/contract-specifications",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Fair Price Marking",
+        "url": "https://docs.lighter.xyz/perpetual-futures/fair-price-marking",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Fees",
+        "url": "https://docs.lighter.xyz/perpetual-futures/fees",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Funding",
+        "url": "https://docs.lighter.xyz/perpetual-futures/funding",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Liquidations & Insurance Fund",
+        "url": "https://docs.lighter.xyz/perpetual-futures/liquidations-and-insurance-fund",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Order Types and Matching",
+        "url": "https://docs.lighter.xyz/perpetual-futures/order-types-and-matching",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "PnL And Total Account Value",
+        "url": "https://docs.lighter.xyz/perpetual-futures/pnl-and-total-account-value",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Public Pools",
+        "url": "https://docs.lighter.xyz/perpetual-futures/public-pools",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Self-Trade Prevention",
+        "url": "https://docs.lighter.xyz/perpetual-futures/self-trade-prevention",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Sub-Accounts and API Keys",
+        "url": "https://docs.lighter.xyz/perpetual-futures/sub-accounts-and-api-keys",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Points Program",
+        "url": "https://docs.lighter.xyz/points-program",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Security Audits",
+        "url": "https://docs.lighter.xyz/security/security-audits",
+        "level": 0,
+        "children": []
+      }
+    ],
+    "total_pages": 14,
+    "discovery_method": "multi_strategy"
+  },
+  "content": {
+    "pages": [
+      {
+        "title": "Introduction",
+        "url": "https://docs.lighter.xyz",
+        "level": 0,
+        "components": [],
+        "raw_content": "[Image: Page cover]\n1. About Lighter\n\n# Introduction\n$Lighter is a decentralized trading platform that is designed to deliver unmatched security and scale. Lighter is the first and only exchange that provides verifiable matching and liquidations, while operating at the best in class traditional exchange level performances.\n\n/$[NextTechnical Architecture (Coming Soon)](/about-lighter/technical-architecture-coming-soon)Last updated 9 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Technical Architecture (Coming Soon)",
+        "url": "https://docs.lighter.xyz/about-lighter/technical-architecture-coming-soon",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. About Lighter\n\n# Technical Architecture (Coming Soon)\n[PreviousIntroduction](/)[NextContract Specifications](/perpetual-futures/contract-specifications)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Contract Specifications",
+        "url": "https://docs.lighter.xyz/perpetual-futures/contract-specifications",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Contract Specifications\n$Lighter Test Network currently supports perpetual futures markets for the following markets. Lighter Governance will continuously add new markets as the test network grows.\n\nIMR, MMR, and CMR represent the Initial, Maintenance, and Close-Out Margin Requirements, respectively. For more information about the meaning of these fractions, refer to the Liquidation & Insurance Fund page.\n\nCurrently each deployed market has a funding period of 1 hour. Funding period is a configuration of each market, thus it might be different for some of the new market deployments.\n\nSymbolPrice StepAmount StepLeverageIMR FractionMMR FractionCMR FractionETH\n\n0.01\n\n0.0001\n\n50x\n\n2%\n\n1.2%\n\n0.8%\n\nBTC\n\n0.1\n\n0.00001\n\n50x\n\n2%\n\n1.2%\n\n0.8%\n\nSOL\n\n0.001\n\n0.001\n\n15x\n\n6.66%\n\n3.99%\n\n2.66%\n\n1000\n\nDOGE\n\n0.0001\n\n0.01\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\n1000000\nPEPE\n\n0.00001\n\n0.1\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nWIF\n\n0.00001\n\n0.1\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nWLD\n\n0.00001\n\n0.1\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nXRP\n\n0.000001\n\n1\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nLINK\n\n0.00001\n\n0.1\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nAVAX\n\n0.0001\n\n0.01\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nNEAR\n\n0.00001\n\n0.1\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nDOT\n\n0.00001\n\n0.1\n\n8x\n\n12.5%\n\n7.5%\n\n5%\n\nTON\n\n0.00001\n\n0.1\n\n5x\n\n20%\n\n12%\n\n8%\n\nTAO\n\n0.01\n\n0.001\n\n3x\n\n33.33%\n\n20%\n\n13.33%\n\nPOL\n\n0.000001\n\n1\n\n8x\n\n12.5\n\n7.5%\n\n5%\n\n/$[PreviousTechnical Architecture (Coming Soon)](/about-lighter/technical-architecture-coming-soon)[NextOrder Types and Matching](/perpetual-futures/order-types-and-matching)Last updated 6 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Order Types and Matching",
+        "url": "https://docs.lighter.xyz/perpetual-futures/order-types-and-matching",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Order Types and Matching\n$\n### Market Orders\nA market order is an order that executes immediately at the current market price for a given position size. Users can set an average execution price to limit how much their execution price can deviate from the mid-price of the order book. If there is insufficient liquidity in the market, or if subsequent fills would cause the average execution price to exceed the set limit, the market order will be partially filled.\n\n#### Execution options\n\n• The Reduce-Only execution option ensures that changes to the position only move it closer to zero, regardless of whether the position is positive or negative.\n\n### Limit Orders\nA limit order is a buy or sell order that executes at the limit price user sets or better. Limit orders also support enhanced order options like expiration and execution instructions.\n\n#### Execution options\n\n• The Post-Only execution option ensures that a limit order is placed only as a maker order. If there are crossing orders on the opposite side of the order book at the time of placement, the exchange automatically cancels the post-only order to prevent it from becoming a taker order. If no crossing orders are present, the order is inserted into the order book. This guarantees that the order acts only as a maker and will pay maker fees for any trades.\n• The Reduce-Only limit order reduces the position size towards zero, executing partially if the order size exceeds the position, with any remaining portion canceled once the position reaches zero.\n\n#### Time in Force\nTime-in-force options allow users specify the lifetime of an order.\n\n• Good ‘Til Time option allows users to specify a time until which the order remains valid. If the expiry time of an active order in the order book passes, the exchange automatically cancels the order.\n• The Immediate or Cancel option automatically cancels an order if it is not immediately filled. These orders are not placed into the order book as maker orders.\n\n### Stop-loss and Take-profit Orders\nA stop-loss (SL) order is an instruction to sell (or buy) an asset when its price hits a trigger price, with the goal of limiting potential losses. On the other hand, a take-profit (TP) order specifies a trigger price at which an asset will be sold (or bought) to lock in gains. Both orders are automatically triggered.\n\nIn addition, there are stop-loss limit orders and take-profit limit orders. A stop-loss limit order combines the stop-loss trigger with a limit order, ensuring the asset will be sold (or bought) only at the specified price or better once the mark price reaches the trigger price. Similarly, a take-profit limit order sets a price at which the asset will be sold (or bought) to secure profits, but only if the market price meets or exceeds the trigger price. These limit orders offer more control over the execution price compared to standard stop-loss or take-profit orders.\n\nTrigger conditions\n\nStop-Loss Sell Order & Take-Profit Buy Order:\n\nmarkPrice≤triggerPrice\\text{markPrice} \\le \\text{triggerPrice}markPrice≤triggerPrice\n\nStop-Loss Buy Order & Take-Profit Sell Order:\n\nmarkPrice≥triggerPrice\\text{markPrice} \\ge \\text{triggerPrice}markPrice≥triggerPrice\n\n#### Time in Force\n\n• The Good ‘Til Time option is available for SL/TP limit orders and it allows users to set an expiration time, after which the order is automatically canceled if not triggered.\n\n#### Execution options\n\n• The Reduce-Only option works the same way as for Limit Orders, ensuring the position size decreases towards zero and canceling the order if further fills would cause the position to exceed zero.\n\n### TWAP Orders\nTWAP (Time-Weighted Average Price) Orders are a type of order designed to execute a large order over a specified time period at an average price, aiming to minimize the market impact of the order. The goal is to match the average price of the asset over the execution period, rather than executing all at once at a specific price.\n\n#### Running Time\nThe running time option for a TWAP order defines the total time over which the order will be filled. Every 30 seconds, a new market order will be placed with a size of:\n\norder size=total amount#orders\\text{order size} = \\frac{\\text{total amount}}{\\text{\\#orders}}order size=#orderstotal amount​\n\nwhere #orders is calculated as:\n\n#orders=execution duration30s+1\\text{\\#orders} = \\frac{\\text{execution duration}}{30\\text{s}} + 1#orders=30sexecution duration​+1\n\n#### Execution options\n\n• The Reduce-Only option ensures that a trade is executed only if it reduces the position towards 0. The TWAP order will not be canceled when the position reaches 0; it will continue attempting to execute until it expires, but a trade will only happen if the position moves closer to 0. Partial fills may occur during this process.\n\n### Price Checks\nPrice checks are used to guarantee that order prices remain within acceptable and realistic ranges, helping to prevent erroneous or extreme values.\n\nFat Finger Prevention Check\nThis check ensures that the price of a limit order is within a reasonable range to prevent errors.\n\n• For an ask order, the price must be at least:\n\nmax(MarkPrice,bestBid)×0.95max(MarkPrice, bestBid)×0.95max(MarkPrice,bestBid)×0.95\n\n• For a bid order, the price must be at most:\n\nmin(MarkPrice,bestAsk)×1.05 min(MarkPrice, bestAsk)×1.05min(MarkPrice,bestAsk)×1.05\n\nIf the bestBid or bestAsk does not exist, only the markPrice is used for validation.\n\nThe same check applies to SL/TP limit orders, but in this case, the TriggerPrice set in the order is used instead of the MarkPrice.\n\n### Order Matching\nWhen matching orders, Lighter uses a price-time priority system. When a new order is placed as the taker, the Lighter Matching Engine finds the highest-priority order on the opposite side of the order book, meaning the order with the best price. If there are multiple orders with the same best price, the oldest one is selected. The matching engine then executes the trade at the maker’s price. If the taker order is not fully filled, this process continues until the taker order is completely filled or until there are no more crossing orders. If the taker order is a limit order that needs to be placed in the order book, the Lighter Matching Engine inserts it on the corresponding side.\n\nThe Lighter Matching Engine ensures that price-time priority is always respected by utilizing SNARKs to generate cryptographic proofs for fair order book matching execution. As a result, the Lighter Matching Engine operates as a trustless service, bound to function in a predefined way, making it mathematically impossible for it to act maliciously.\n\n/$[PreviousContract Specifications](/perpetual-futures/contract-specifications)[NextFair Price Marking](/perpetual-futures/fair-price-marking)Last updated 6 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Fair Price Marking",
+        "url": "https://docs.lighter.xyz/perpetual-futures/fair-price-marking",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Fair Price Marking\n$Mark price is the fair price of a perpetual contract. Mark price is calculated using the liquidity in the perpetual market order book and the index price (spot price of the underlying market). At any point in time, mark price is defined as follows:\n\nprice1t:=indext×(1+Last Funding Rate×Time Until Next FundingFunding Period)price2t:=median(cexPricest)where cexPricestare mark prices from different centralized exchangesImpact Notional Amount=500USDC/Initial Margin FractionImpact Bid Pricet=Avg execution price for a market sell of the impact notional valueImpact Ask Pricet=Avg execution price for a market buy of the impact notional valueImpact Pricet=(Impact Bid Pricet+Impact Ask Pricet)/2Mark Price=Median(price1t,price2t,Impact Pricet)\\small\n\n\\text{price1}_t := index_t \\times (1 + \\text{Last Funding Rate} \\times \\frac{\\text{Time Until Next Funding}}{\\text{Funding Period}})\n\n\\\\~\\\\\n\n\\text{price2}_t := median(\\text{cexPrices}_t) \n\\\\ \n\\text{where cexPrices}_t \\text{ are mark prices from different centralized exchanges}\n\\\\~\\\\\n\\text{Impact Notional Amount} = 500 \\text{ USDC} / \\text{Initial Margin Fraction} \\\\\n\\text{Impact Bid Price}_t = \\text{Avg execution price for a market sell of the impact notional value} \\\\\n\n\\text{Impact Ask Price}_t = \\text{Avg execution price for a market buy of the impact notional value} \\\\\n\n\\text{Impact Price}_t = (\\text{Impact Bid Price}_t + \\text{Impact Ask Price}_t) / 2 \\\\\n\n\\\\~\\\\\n\n\\text{Mark Price} = Median(price1_t, price2_t, \\text{Impact Price}_t)price1t​:=indext​×(1+Last Funding Rate×Funding PeriodTime Until Next Funding​)price2t​:=median(cexPricest​)where cexPricest​are mark prices from different centralized exchangesImpact Notional Amount=500USDC/Initial Margin FractionImpact Bid Pricet​=Avg execution price for a market sell of the impact notional valueImpact Ask Pricet​=Avg execution price for a market buy of the impact notional valueImpact Pricet​=(Impact Bid Pricet​+Impact Ask Pricet​)/2Mark Price=Median(price1t​,price2t​,Impact Pricet​)/$[PreviousOrder Types and Matching](/perpetual-futures/order-types-and-matching)[NextPnL And Total Account Value](/perpetual-futures/pnl-and-total-account-value)Last updated 6 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "PnL And Total Account Value",
+        "url": "https://docs.lighter.xyz/perpetual-futures/pnl-and-total-account-value",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# PnL And Total Account Value\n$\n### PnL (Profit and Loss)\nUnrealized PnL represents the potential gain or loss an account would incur by closing all its open positions. It is calculated based on the difference between the average entry price of the positions and the current mark price.\n\nLet  posipos_iposi​ be the current position size of an account. posipos_iposi​ is positive if the account position is long and negative if it is short. The unrealized PnL of the account can be calculated as:\n\nUnrealized PnL:=∑(markPricei−avgEntryPricei)×positioni\\text{Unrealized PnL} := \\sum(\\text{markPrice}_i - \\text{avgEntryPrice}_i) \\times position_iUnrealized PnL:=∑(markPricei​−avgEntryPricei​)×positioni​Realized PnL is the gain / loss that has already been captured from the position after closing or due to funding payments. It is calculated based on the difference in USDC value between your average entry price and exit price. Additionally, all funding payments for the position are immediately applied to its realized PNL.\n\n• When the user is closing a portion of an existing long or short position, average entry price stays the same and exchange realizes the difference in average exit and entry prices.\n\nΔCollateral:=(exitPricei−avgEntryPricei)×Δpositioni\\Delta Collateral := (\\text{exitPrice}_i - \\text{avgEntryPrice}_i) \\times \\Delta position_iΔCollateral:=(exitPricei​−avgEntryPricei​)×Δpositioni​\n• When the user is increasing the size of their open position, no PnL is realized. Exchange updates the average entry price according to the following formula\n\navgEntryPricei,new:=avgEntryPricei,old×positioni,old+tradePrice×tradeSizepositioni,new\\text{avgEntryPrice}_{i, new} :=  \\frac{{avgEntryPrice}_{i, old }\\times {position_{i, old}} + {tradePrice\\times tradeSize}}{position_{i, new}}avgEntryPricei,new​:=positioni,new​avgEntryPricei,old​×positioni,old​+tradePrice×tradeSize​\n### Total Account Value\nTotal Account Value represents the total USDC value of an account in Lighter, including all open positions and collateral. It is calculated as follows:\n\nTotal Account Value=Collateral+Unrealized PnL\\text{Total Account Value} = \\text{Collateral} + \\text{Unrealized PnL}Total Account Value=Collateral+Unrealized PnL/$[PreviousFair Price Marking](/perpetual-futures/fair-price-marking)[NextLiquidations & Insurance Fund](/perpetual-futures/liquidations-and-insurance-fund)Last updated 9 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Liquidations & Insurance Fund",
+        "url": "https://docs.lighter.xyz/perpetual-futures/liquidations-and-insurance-fund",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Liquidations & Insurance Fund\n$\n### Overview\nEach market in Lighter has different margin requirement configurations, which essentially define how much leverage an account can have in its positions without getting liquidated. When the value of an account falls below the margin requirements, liquidation occurs. Lighter has three different levels of margin requirements, each triggering different actions by the exchange.\n\nFor a specific account, the margin requirements are defined as follows:\n\nSi:=∣posi∣Ii:=initial margin fraction for the marketMi:=maintenance margin fraction for the marketCi:=close out margin fraction for the marketInitial Margin Req:=∑Si×marki×IiMaintenance Margin Req:=∑Si×marki×MiClose Out Margin Req:=∑Si×marki×CiAccount Value=Collateral+∑(markPricei−avgEntryPricei)×positioniS_i:= |pos_i|  \\\\\nI_i := \\text{initial margin fraction for the market} \\\\\nM_i := \\text{maintenance margin fraction for the market} \\\\\nC_i := \\text{close out margin fraction for the market}\n\n\\\\~\\\\\n\n\\text{Initial Margin Req} := \\sum S_i × mark_i × I_i  \\\\\n\\text{Maintenance Margin Req} := \\sum S_i × mark_i × M_i \\\\\n\\text{Close Out Margin Req} := \\sum S_i × mark_i × C_i\n\n\\\\~\\\\\n\n\\text{Account Value} = Collateral + \\sum (markPrice_i - \\text{avgEntryPrice}_i) \\times position_iSi​:=∣posi​∣Ii​:=initial margin fraction for the marketMi​:=maintenance margin fraction for the marketCi​:=close out margin fraction for the marketInitial Margin Req:=∑Si​×marki​×Ii​Maintenance Margin Req:=∑Si​×marki​×Mi​Close Out Margin Req:=∑Si​×marki​×Ci​Account Value=Collateral+∑(markPricei​−avgEntryPricei​)×positioni​Margin requirement fractions are defined so that Ci<Mi<IiC_i < M_i < I_i Ci​<Mi​<Ii​.\n\n### Liquidation Waterfall\n\n1. Healthy Account: Account Value≥Initial Margin Req>Maintenance Margin Req\\small \\text{Account Value} \\geq \\text{Initial Margin Req} > \\text{Maintenance Margin Req}Account Value≥Initial Margin Req>Maintenance Margin ReqAn account is considered healthy when its account value is greater than all the margin requirements. It can execute any type of exchange operation as long as its position remains healthy after the execution of the transaction.\n2. Pre-Liquidation: Initial Margin Req>Account Value≥Maintenance Margin Req\\small \\text{Initial Margin Req} > \\text{Account Value} \\geq \\text{Maintenance Margin Req}Initial Margin Req>Account Value≥Maintenance Margin Req\nAn account is in pre-liquidation mode when its account value is below the initial margin requirements but above the maintenance margin requirements. In pre-liquidation mode, only exchange operations that do not decrease the account value to the maintenance margin requirement ratio and do not increase the size of any position can be executed. More formally:∙ For all market i, ∣posiold∣≥∣posinew∣ ∙ Account ValueoldInitial Margin Reqold≤Account ValuenewInitial Margin Reqnew\\bullet \\text{ \\small For all market i, } |{pos_i}_{old}| \\geq|{pos_i}_{new}|  \\\\~\\\\     \\bullet \\text{ }\\frac{\\text{Account Value}_{old}}{\\text{Initial Margin Req}_{old}} \\leq \\frac{\\text{Account Value}_{new}}{\\text{Initial Margin Req}_{new}} ∙ For all market i, ∣posi​old​∣≥∣posi​new​∣ ∙ Initial Margin Reqold​Account Valueold​​≤Initial Margin Reqnew​Account Valuenew​​\n3. Partial Liquidation Maintenance Margin Req>Account Value>Close-out Margin Req\\small \\text{Maintenance Margin Req} > \\text{Account Value} > \\text{Close-out Margin Req}Maintenance Margin Req>Account Value>Close-out Margin ReqIn the case of partial liquidation, liquidation engine first cancels all of the open orders of the user. If the account value is still below the maintenance margin, liquidation engine orders open positions of the underwater account by a heuristic, then sends IoC limit orders on behalf of the margin called user with corresponding zero price one by one. If the user goes above the maintenance margin requirement after executing a trade, then liquidation engine stops the liquidations. If the user gets filled at a better price than the zero price, liquidation engine takes up to 1% liquidation fee and sends it to the insurance fund.\nOne important aspect of the zero price is, when a trade gets executed at the zero price, total account value to maintenance margin ratio stays the same. Thus any trade that happens in partial liquidation phase only increases the account health, since the trade price is at least as good as the zero price. If all of the account positions are closed (i.e. maintenance margin requirement is 0) at the zero price, account value also becomes zero.\n\nzeroPricei(short)=markPricei×(1+Mi×Account ValueMaintenance Margin Req)zeroPricei(long)=markPricei×(1−Mi×Account ValueMaintenance Margin Req)\\small\nzeroPrice_i(short) = markPrice_i \\times (1 + \\frac{{M}_i\\times \\text{Account Value}}{\\text{Maintenance Margin Req}})  \\\\\nzeroPrice_i(long) = markPrice_i \\times (1 − \\frac{{M}_i \\times \\text{Account Value}}{{\\text{Maintenance Margin Req}}})zeroPricei​(short)=markPricei​×(1+Maintenance Margin ReqMi​×Account Value​)zeroPricei​(long)=markPricei​×(1−Maintenance Margin ReqMi​×Account Value​)Deriving Zero Price For a Long PositionTAV′=TAV+(ZP−MP)×TSMMR′=MMR−TS×MP×MiTAV′MMR′=TAV+ZP×TS−MP×TSMMR−MP×TS×Mi=TAVMMR(TAV+ZP×TS−MP×TS)×MMR=TAV×(MMR−MP×TS×Mi)TAV×MMR+ZP×TS×MMR−MP×TS×MMR=TAV×MMR−MP×TS×TAV×MiZP×TS×MMR−MP×TS×MMR=−MP×TS×TAV×MiZP×MMR−MP×MMR=−MP×TAV×MiZP×MMR=MP×MMR−MP×TAV×MiZP×MMR=MP×(MMR−TAV×Mi)ZP=MP×(1−TAV×MiMMR)Where:TAV=Total Account ValueMMR=Maintenance Margin RequirementZP=Zero PriceMP=Mark PriceTS=Trade Size\\text{Deriving Zero Price For a Long Position}\n\\\\~\\\\\n\n \\\\\n\\tiny \n\\begin{aligned} \\text{TAV}' &= \\text{TAV} + (\\text{ZP} - \\text{MP}) \\times \\text{TS} \\\\ \\text{MMR}' &= \\text{MMR} - \\text{TS} \\times \\text{MP} \\times M_i \\\\ \\frac{\\text{TAV}'}{\\text{MMR}'} &= \\frac{\\text{TAV} + \\text{ZP} \\times \\text{TS} - \\text{MP} \\times \\text{TS}}{\\text{MMR} - \\text{MP} \\times \\text{TS} \\times M_i} \\\\ &= \\frac{\\text{TAV}}{\\text{MMR}} \\\\ (\\text{TAV} + \\text{ZP} \\times \\text{TS} - \\text{MP} \\times \\text{TS}) \\times \\text{MMR} &= \\text{TAV} \\times (\\text{MMR} - \\text{MP} \\times \\text{TS} \\times M_i) \\\\ \\text{TAV} \\times \\text{MMR} + \\text{ZP} \\times \\text{TS} \\times \\text{MMR} - \\text{MP} \\times \\text{TS} \\times \\text{MMR} &= \\text{TAV} \\times \\text{MMR} - \\text{MP} \\times \\text{TS} \\times \\text{TAV} \\times M_i \\\\ \\text{ZP} \\times \\text{TS} \\times \\text{MMR} - \\text{MP} \\times \\text{TS} \\times \\text{MMR} &= - \\text{MP} \\times \\text{TS} \\times \\text{TAV} \\times M_i \\\\ \\text{ZP} \\times \\text{MMR} - \\text{MP} \\times \\text{MMR} &= - \\text{MP} \\times \\text{TAV} \\times M_i \\\\ \\text{ZP} \\times \\text{MMR} &= \\text{MP} \\times \\text{MMR} - \\text{MP} \\times \\text{TAV} \\times M_i \\\\ \\text{ZP} \\times \\text{MMR} &= \\text{MP} \\times (\\text{MMR} - \\text{TAV} \\times M_i) \\\\ \\text{ZP} &= \\text{MP} \\times \\left(1 - \\frac{\\text{TAV} \\times M_i}{\\text{MMR}}\\right) \\end{aligned} \\quad \\begin{aligned} &\\text{Where:} \\\\ &\\text{TAV} = \\text{Total Account Value} \\\\ &\\text{MMR} = \\text{Maintenance Margin Requirement} \\\\ &\\text{ZP} = \\text{Zero Price} \\\\ &\\text{MP} = \\text{Mark Price} \\\\ &\\text{TS} = \\text{Trade Size} \\end{aligned}Deriving Zero Price For a Long PositionTAV′MMR′MMR′TAV′​(TAV+ZP×TS−MP×TS)×MMRTAV×MMR+ZP×TS×MMR−MP×TS×MMRZP×TS×MMR−MP×TS×MMRZP×MMR−MP×MMRZP×MMRZP×MMRZP​=TAV+(ZP−MP)×TS=MMR−TS×MP×Mi​=MMR−MP×TS×Mi​TAV+ZP×TS−MP×TS​=MMRTAV​=TAV×(MMR−MP×TS×Mi​)=TAV×MMR−MP×TS×TAV×Mi​=−MP×TS×TAV×Mi​=−MP×TAV×Mi​=MP×MMR−MP×TAV×Mi​=MP×(MMR−TAV×Mi​)=MP×(1−MMRTAV×Mi​​)​​Where:TAV=Total Account ValueMMR=Maintenance Margin RequirementZP=Zero PriceMP=Mark PriceTS=Trade Size​\n1. Full Liquidation Close-out Margin Req>Account Value\\small \\text{Close-out Margin Req} > \\text{Account Value}Close-out Margin Req>Account ValueIf user goes below the close-out margin requirement, insurance fund closes all of the user positions and takes over all the remaining account collateral and sends it to the insurance fund. Note that the insurance fund does not take over the position if total account value of the insurance fund goes below 0, so following must be satisfied for full liquidation:\n2. Auto-deleveraging (ADL)When an account has a negative value and the Insurance Fund does not have enough capital to cover the losses of the bankrupt account, the exchange initiates auto-deleveraging (ADL) for the bankrupt account’s positions. A bankrupt account, by definition, has at least one open position. The exchange identifies positions on the opposite side of the bankrupt positions and executes trades between these accounts if their zero prices align. This ensures that ADL does not decrease the health of any account, as the execution price cannot be worse than the zero price of the position. When selecting positions for ADL on the opposite side, the system ranks users based on their leverage and unrealized PnL.\n\n/$[PreviousPnL And Total Account Value](/perpetual-futures/pnl-and-total-account-value)[NextFunding](/perpetual-futures/funding)Last updated 2 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Funding",
+        "url": "https://docs.lighter.xyz/perpetual-futures/funding",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Funding\n$\n### Overview\nThe funding mechanism is a crucial component of perpetual futures trading. It ensures that the price of the perpetual contract closely tracks the underlying asset’s spot price. Unlike traditional futures contracts, perpetual futures do not have an expiration date. To maintain price stability and avoid significant deviations from the spot price, a periodic funding mechanism is implemented.\n\nFunding payments occur at each hour mark. Traders holding long and short positions pay or receive a funding fee based on the difference between the contract price and the spot price. These payments are fully peer-to-peer with no fees taken by the exchange. The funding payment for an account position depends on the size and side of the position, as well as the funding rate.\n\nThe funding rate represents the difference between the mark price of the perpetual futures market and the index price, which is equivalent to the spot market price of the underlying asset.\n\nWhen the funding rate is positive, users with long positions pay a funding fee to users with short positions. When the funding rate is negative, users with short positions pay a fee to users with long positions.\n\n### Funding Rate Calculation\nFor each minute at a random time, Lighter calculates the premium of each market, which represents the differentiation of the mark price from the index price for the corresponding market with the following formula:\n\npremiumt=Max(0,Impact Bid Pricet−indext)−Max(0,indext−Impact Ask Pricet)indext\\small\n premium_{t} = \\frac{Max(0, \\text{Impact Bid Price}_{t} - index_{t}) - Max(0, index_{t} - \\text{Impact Ask Price}_{t})}{ index_{t}}premiumt​=indext​Max(0,Impact Bid Pricet​−indext​)−Max(0,indext​−Impact Ask Pricet​)​At the end of each hour, a 1-hour premium is calculated as the time-weighted average of the 60 premiums calculated over the course of the last hour. In addition to the premium component, each market has a fixed interest rate component that accounts for the difference in interest rates of the base and quote currencies. The funding rate is then calculated as:\n\npremium:=TWAP ofpremiumtsince the latest fundingfundingRate=(premium/8)+interestRateComponent\\small\n\npremium := \\text{TWAP of } premium_{t} \\text{ since the latest funding} \\\\\nfundingRate = (premium / 8) + interestRateComponentpremium:=TWAP ofpremiumt​since the latest fundingfundingRate=(premium/8)+interestRateComponentDividing the 1-hour premium by 8 ensures that funding payments for the premium are distributed over 8 hours, closely aligning with the approach adopted by centralized perpetual exchanges. Also note that the hourly funding rate is clamped within the range [-0.5%, +0.5%].\n\nFunding round payment for account i and market j is calculated as follows:\n\nfundingaccounti,j:=(−1)×positionaccounti,j×markj×fundingRatej\\small\n\nfunding_{{account_i},j} := (-1) \\times \n\nposition_{{account_i},j} \\times mark_{j} \\times fundingRate_{j}fundingaccounti​,j​:=(−1)×positionaccounti​,j​×markj​×fundingRatej​/$[PreviousLiquidations & Insurance Fund](/perpetual-futures/liquidations-and-insurance-fund)[NextFees](/perpetual-futures/fees)Last updated 6 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Fees",
+        "url": "https://docs.lighter.xyz/perpetual-futures/fees",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Fees\n$Lighter currently does not charge taker or maker fees. Everyone can trade in all of the markets free of charge.\n\n/$[PreviousFunding](/perpetual-futures/funding)[NextSelf-Trade Prevention](/perpetual-futures/self-trade-prevention)Last updated 7 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Self-Trade Prevention",
+        "url": "https://docs.lighter.xyz/perpetual-futures/self-trade-prevention",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Self-Trade Prevention\n$Lighter imposes a self-trade prevention mechanism. Trades between the same account cancel the resting order (maker) instead of executing the respective trade. Without this mechanism, self-trades would result in no position change and fees being paid unnecessarily.\n\n/$[PreviousFees](/perpetual-futures/fees)[NextSub-Accounts and API Keys](/perpetual-futures/sub-accounts-and-api-keys)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Sub-Accounts and API Keys",
+        "url": "https://docs.lighter.xyz/perpetual-futures/sub-accounts-and-api-keys",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Sub-Accounts and API Keys\n$\n### Sub-Accounts\nTo create a Lighter account, users need to have an Ethereum wallet. Using their wallet, users can create an account associated with their Ethereum wallet address by signing a message to register their main account with Lighter. They can then deposit assets to the Lighter by sending a deposit transaction from their wallet to Lighter smart contracts.\n\nIn addition to the main account created with an Ethereum wallet, users can also create sub-accounts that are tied to the same Ethereum wallet.\n\n### API Keys\nEach account or sub-account in Lighter can interact with the exchange using its Lighter API keys. These API keys are private keys owned by the account, allowing users to sign requests when interacting with the exchange. The exchange verifies the signed requests to confirm that they are made by the owner of the API key and the corresponding account. Any account or sub-account can register up to 256 API keys.\n\n/$[PreviousSelf-Trade Prevention](/perpetual-futures/self-trade-prevention)[NextPublic Pools](/perpetual-futures/public-pools)Last updated 9 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Public Pools",
+        "url": "https://docs.lighter.xyz/perpetual-futures/public-pools",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Perpetual Futures\n\n# Public Pools\n$Public pools enable market participants to pool their funds, entrusting an operator to trade on their behalf. Users are allowed to create their own public pools, enabling them to attract participants and trade using pooled funds. Profits from these trades are distributed among the participants after deducting an operator fee. This collaborative approach allows participants to engage in trading while benefiting from the expertise of the pool operator.\n\nEach pool comes with the following properties that the owner can set during its creation:\n\nOperator Fee\nThe percentage of profits allocated to the operator during shareholder withdrawals as compensation for managing the pool.\n\nMinimum Operator Share\nThe minimum ownership percentage the operator must retain in the pool to ensure their continued vested interest in its performance. For example, if the minimum operator share is set at 10% and the operator has 10,000 USDC in the pool, users can deposit up to a maximum of 90,000 USDC.\n\n/$[PreviousSub-Accounts and API Keys](/perpetual-futures/sub-accounts-and-api-keys)[NextPoints Program](/points-program)Last updated 6 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Points Program",
+        "url": "https://docs.lighter.xyz/points-program",
+        "level": 0,
+        "components": [],
+        "raw_content": "# Points Program\n$Lighter’s Points Program is now available!\n\nParticipate by testing, trading, and providing feedback to earn points, with additional rewards for early participants.\n\nGain access to the closed Beta and build your standing on the Lighter leaderboard ahead of the mainnet launch.\n\n/$[PreviousPublic Pools](/perpetual-futures/public-pools)[NextSecurity Audits](/security/security-audits)Last updated 7 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Security Audits",
+        "url": "https://docs.lighter.xyz/security/security-audits",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. security\n\n# Security Audits\n$\n#### Coming Soon!\n/$[PreviousPoints Program](/points-program)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      }
+    ]
+  },
+  "failed_pages": [
+    {
+      "url": "https://docs.lighter.xyz/",
+      "error": "Duplicate content"
+    },
+    {
+      "url": "https://docs.lighter.xyz/about-lighter",
+      "error": "Duplicate content"
+    }
+  ]
+}

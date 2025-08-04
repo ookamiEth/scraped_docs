@@ -1,0 +1,1643 @@
+# Gitbook Documentation Export
+Source: https://docs.uma.xyz
+Platform: Gitbook (confidence: 0.8)
+Exported: 2025-07-07 10:47:27
+Total Pages: 56
+Failed Pages: 3
+
+================================================================================
+
+## Table of Contents
+
+1. [Welcome to UMA](https://docs.uma.xyz)
+2. [What's New!](https://docs.uma.xyz/whats-new)
+3. [FAQs](https://docs.uma.xyz/faqs)
+4. [Optimistic Oracle v2](https://docs.uma.xyz/developers/optimistic-oracle)
+5. [Quick Start](https://docs.uma.xyz/developers/optimistic-oracle/getting-started)
+6. [Deposit Box](https://docs.uma.xyz/developers/optimistic-oracle/solidity-examples)
+7. [Event-Based Prediction Market](https://docs.uma.xyz/developers/optimistic-oracle/in-depth-tutorial-event-based-prediction-market)
+8. [Insurance Claim Arbitration](https://docs.uma.xyz/developers/optimistic-oracle/in-depth-tutorial-insurance-claims-arbitration)
+9. [Optimistic Oracle v3](https://docs.uma.xyz/developers/optimistic-oracle-v3)
+10. [Quick start](https://docs.uma.xyz/developers/optimistic-oracle-v3/quick-start)
+11. [Data Asserter](https://docs.uma.xyz/developers/optimistic-oracle-v3/data-asserter)
+12. [Escalation Managers](https://docs.uma.xyz/developers/optimistic-oracle-v3/escalation-managers)
+13. [Sandboxed Oracle Environment](https://docs.uma.xyz/developers/optimistic-oracle-v3/sandboxed-oracle-environment)
+14. [oSnap](https://docs.uma.xyz/developers/osnap)
+15. [oSnap Quick Start](https://docs.uma.xyz/developers/osnap/osnap-quick-start)
+16. [oSnap Deployment Tutorial](https://docs.uma.xyz/developers/osnap/osnap-deployment-tutorial)
+17. [Snapshot Proposal + Transaction Tutorial](https://docs.uma.xyz/developers/osnap/snapshot-tutorial)
+18. [oSnap Proposal Verification](https://docs.uma.xyz/developers/osnap/osnap-proposal-verification)
+19. [oSnap Configuration Parameters](https://docs.uma.xyz/developers/osnap/osnap-configuration-parameters)
+20. [Migrate to oSnap Safe App](https://docs.uma.xyz/developers/osnap/osnap-configuration-parameters-1)
+21. [Monitoring Bot Setup](https://docs.uma.xyz/developers/osnap/monitoring-bot-setup)
+22. [Setting Custom Bond and Liveness Parameters](https://docs.uma.xyz/developers/setting-custom-bond-and-liveness-parameters)
+23. [How does UMA's Oracle work?](https://docs.uma.xyz/protocol-overview/how-does-umas-oracle-work)
+24. [Example Projects](https://docs.uma.xyz/protocol-overview/example-projects)
+25. [DVM 2.0](https://docs.uma.xyz/protocol-overview/dvm-2.0)
+26. [DVM 2.0 FAQ](https://docs.uma.xyz/protocol-overview/dvm-2.0-faq)
+27. [Governance](https://docs.uma.xyz/community/governance)
+28. [The UMIP Process](https://docs.uma.xyz/community/governance/the-umip-process)
+29. [DAO Proposals](https://docs.uma.xyz/community/governance/dao-proposals)
+30. [Voting Walkthrough](https://docs.uma.xyz/using-uma/voting-walkthrough)
+31. [Voter Guide](https://docs.uma.xyz/using-uma/voting-walkthrough/voter-guide)
+32. [Voting Gas Rebates](https://docs.uma.xyz/using-uma/voting-walkthrough/voting-gas-rebates)
+33. [Proposing Oracle Data](https://docs.uma.xyz/using-uma/providing-oracle-data)
+34. [Disputing Oracle Data](https://docs.uma.xyz/using-uma/disputing-oracle-data)
+35. [Resolving Disputes](https://docs.uma.xyz/using-uma/resolving-disputes)
+36. [Verification System](https://docs.uma.xyz/verification-guide/verification-system)
+37. [Polymarket](https://docs.uma.xyz/verification-guide/yes_or_no)
+38. [Across](https://docs.uma.xyz/verification-guide/across)
+39. [oSnap](https://docs.uma.xyz/verification-guide/osnap)
+40. [Y2K](https://docs.uma.xyz/verification-guide/y2k)
+41. [Index](https://docs.uma.xyz/verification-guide/index)
+42. [Network Information](https://docs.uma.xyz/resources/network-addresses)
+43. [New Network Requests](https://docs.uma.xyz/resources/network-addresses/new-network-requests)
+44. [Audit & Bug Bounty Programs](https://docs.uma.xyz/resources/audit-and-bug-bounty-programs)
+45. [Approved Price Identifiers](https://docs.uma.xyz/resources/approved-price-identifiers)
+46. [Approved Collateral Types](https://docs.uma.xyz/resources/approved-collateral-types)
+47. [Subgraphs](https://docs.uma.xyz/resources/subgraph-data)
+48. [Mainnet Voting Entities](https://docs.uma.xyz/resources/subgraph-data/mainnet-voting-entities)
+49. [Queries](https://docs.uma.xyz/resources/subgraph-data/queries)
+50. [Voting with a 2-Key Contract](https://docs.uma.xyz/resources/voting-with-a-2-key-contract)
+51. [Unsupported Contracts](https://docs.uma.xyz/resources/unsupported-contracts)
+52. [Additional Resources](https://docs.uma.xyz/resources/additional-resources)
+53. [Glossary](https://docs.uma.xyz/resources/glossary)
+54. [Links](https://docs.uma.xyz/resources/links)
+55. [UMA TVS Methodology](https://docs.uma.xyz/resources/uma-tvs-methodology)
+56. [Welcome to UMA](https://docs.uma.xyz/~gitbook/pdf?page=oW8GipCzIDos7DMqwhiu&only=yes&limit=100)
+
+================================================================================
+
+# Welcome to UMA
+
+Source: https://docs.uma.xyz
+Extraction Method: playwright
+
+# Welcome to UMA
+A decentralized truth machine
+
+$An optimistic oracle (OO) that can record any verifiable truth or data onto a blockchain 🔮
+
+UMA is an optimistic oracle and dispute arbitration system that securely allows for arbitrary types of data to be brought onchain. UMA’s oracle system provides verified onchain data for projects including:
+
+1. Crosschain bridge
+2. Prediction markets
+3. Insurance protocols
+4. Custom derivatives
+
+UMA's optimistic oracle (OO) is designed to be modular and extensible with focus on building real-world use cases. Two main versions of the optimistic oracle (OO) are currently live: OOv2 and OOv3. Choosing the right one depends on your use case.
+
+## Core Concepts
+Learn the fundamentals of UMA's optimistic oracle.
+
+[Image: Cover]Optimistic Oracle V2
+
+Build prediction markets and insurance protocols
+
+[Image: Cover]Optimistic Oracle V3
+
+Build data asserters and escalation managers
+
+[Image: Cover]Voting Walkthrough
+
+Learn how to stake tokens, vote, and claim rewards
+
+### Correct Oracle for Your Use Case
+UMA offers OOv2 and OOv3. Based on your idea and product, let's learn which one fits your use case best:
+
+OOv2OOv3Integrations must submit data requests that can then be answered by third-party proposers.
+
+Integrations submit assertions, where they propose data to their own request along with its parameters.
+
+The specific parameters for proposers and disputers to follow must be included in the request.
+
+The challenge period and dispute process remains the same.
+
+Primary use cases: Prediction markets, sports betting applications, and insurance protocols.
+
+Primary use cases: Crosschain infrastructure, content moderation, transaction verification.
+
+We understand that your product needs can be complex and would require a larger discussion on which optimistic oracle version to use. Feel free to reach out to us here and get help.
+
+## Developer Quickstart
+Having decided the correct optimistic oracle for your use case, let's now dive deeper into how you can ship apps powered by verifiable onchain truth using UMA's optimistic oracle.
+
+OOv2OOv3OOv2 prioritizes protocols that need third-parties to propose answers to data requests.
+
+Here are some app guides to help you build on UMA OOv2:
+
+[Image: Cover]Prediction Market
+
+Use OOv2 to identify and settle real-world events in prediction markets.
+
+[Image: Cover]Insurance
+
+Use OOv2 to verify and resolve claims in insurance applications.
+
+OOv3 prioritizes protocols that simply needs asserted data to be verified.
+
+Here are some app guides to help you build on UMA OOv3:
+
+[Image: Cover]Data Asserter
+
+Use OOv3 to asserts arbitrary offchain data onchain through flexible assertions
+
+[Image: Cover]Escalation Managers
+
+Use OOv3 to enable modular functionality via custom escalation managers
+
+## Community
+The UMA token secures UMA’s optimistic oracle through decentralized governance and economic guarantees against corruption. Token holders vote on upgrades, price requests, and disputes, earning rewards for honest participation.
+
+UMA Improvement Proposals (UMIPs) are design documents used to propose changes to the UMA ecosystem. They are an important part of UMA's governance processes.
+
+The UMA DAO accepts proposals for onchain actions that require tokenholders approval. An example would be a request for funding from the UMA treasury.
+
+[Image: Cover]Governance
+
+Learn about UMA token, UMIPs and voting on UMA's DVM
+
+[Image: Cover]UMIP Process
+
+Learn how UMIPs propose changes to the UMA Ecosystem
+
+[Image: Cover]DAO Proposals
+
+Learn how you can submit onchain proposals to the UMA Ecosystem
+
+## Resources and Support
+We request all community members and developers to join our discord server and gain instant help on any issues they face while voting or submitting proposals to UMA.
+
+You can find more support resources here.
+
+The security of our protocol is extremely crucial. If you notice any bugs in the protocol, please report them here. You can also find details of our audits here.
+
+/$[NextWhat's New!](/whats-new)Last updated 1 month ago
+
+Was this helpful?
+
+================================================================================
+
+# What's New!
+
+Source: https://docs.uma.xyz/whats-new
+Extraction Method: playwright
+
+# What's New!
+Keep up with the latest updates to UMA’s Optimistic Oracle. This changelog covers new features, improvements, and important changes for developers and integrators.
+
+$
+## May 8, 2025
+1Showing Polymarket Clarifications in the Voter dApp
+
+We’ve updated the voter dApp to show Polymarket clarifications right within the dApp to ensure that all UMA voters have access to the same critical information before voting on disputes.
+
+2Increased the Settlement Price Approval Threshold (SPAT)
+
+The Settlement Price Approval Threshold (SPAT) is basically the level of agreement needed among voters to resolve a dispute. Before now, the OO used to accept a simple majority (50%+), which meant disputes could be resolved, even on rare occasions when opinions were pretty divided.
+
+We’ve now raised SPAT to 65% to strengthen the required consensus for vote outcomes. If we don't hit that threshold, the vote "rolls" to another round, giving everyone time to reconsider and discuss until there’s a stronger community agreement.
+
+3Enhanced Voter Information and Warnings
+
+We've added clear warnings and guidance for voters within the dApp to help voters understand that they have a responsibility to verify claims independently.
+
+4Improved Discussion Environment
+
+We've updated how discussions are sorted in the voter dApp; instead of the initial chronological order where the earliest comments are seen first in the discussion pane, users can now sort from the most recent
+
+5Fixed PM Market Linking
+
+We've resolved technical issues with links to Polymarket markets, ensuring voters can easily access the associated market information directly from the voter dApp. This provides crucial context about market odds and trading activity.
+
+/$[PreviousWelcome to UMA](/)[NextFAQs](/faqs)Last updated 1 month ago
+
+Was this helpful?
+
+================================================================================
+
+# FAQs
+
+Source: https://docs.uma.xyz/faqs
+Extraction Method: playwright
+
+# FAQs
+General questions about UMA OO
+
+$
+## General Questions
+What is UMA?UMA is a decentralized protocol designed to verify real-world information onchain in a trustless and secure manner. It consists of an optimistic oracle (OO) and a data verification mechanism (DVM) to help apps trustlessly verify real-world data using economic guarantees and community resolution.
+
+Why does UMA matter?Decentralized applications need trustworthy data to function. However, blockchains and smart contracts are inherently disconnected from real-world data. UMA bridges this gap by providing a scalable, secure, and cost-effective way to verify offchain (and onchain) information without relying on a centralized oracle.
+
+How does UMA compare to Chainlink?Chainlink streams data onchain at regular intervals. UMA is a request-based, dispute-driven system that verifies data only when needed, offering cost savings and support for broader data types.
+
+What makes UMA different from other oracles?Most oracles can only process purely objective data (e.g. price feeds). UMA is uniquely built to process and verify objective and intersubjective data (e.g. sports scores, election outcomes, cultural events, etc.).
+
+UMA’s OO enables smart contracts to verify intersubjective claims such as “Did the Eagles win the Super Bowl?”, “Did Donald Trump say ‘Tesla’ in the debate last night?” or “Did xyz proposal pass?" All these claims are verified using a decentralized dispute resolution system backed by economic guarantees.
+
+Additionally, rather than pushing data onchain by default, UMA uses an optimistic system where proposed data is assumed correct unless challenged. This design allows for fast verification through the OO, while still enabling secure dispute resolution through the DVM. If a dispute is raised, a decentralized network of UMA token stakers vote on the correct answer using offchain information. This layered structure is fast when there’s consensus and robust when there’s conflict, making UMA more flexible, cost-effective, and secure than traditional oracles.
+
+Can UMA verify data about real-world events?Yes. UMA can verify outcomes of real-world events like elections, sports results, weather outcomes, or legal rulings inasmuch as there's public, credible evidence that voters can independently verify.
+
+What types of projects are best suited to use UMA?Any project that requires robust, onchain data verification. The most popular use cases in production include prediction markets (e.g. Polymarket), crosschain bridges (e.g. Across Protocol), DAO governance (e.g. oSnap integrations with Developer DAO, Everclear, Nexus Mutual, etc.), and IP ownership protocols (e.g. Story Protocol).
+
+Is UMA only for DeFi?No. UMA can be used anywhere trustless verification is needed. While its roots are in DeFi, UMA supports use cases across prediction markets, DAO governance, crosschain interop, 
+insurance, gaming, and much more.
+
+## How UMA Works
+What is the optimistic oracle?UMA’s optimistic oracle (OO) is a decentralized verification protocol that lets anyone propose data onchain. If no one disputes the data within a predefined liveness period, it's considered verified. If disputed, the claim goes to a community vote via the DVM.
+
+What is the DVM?The Data Verification Mechanism (DVM) is UMA’s dispute resolution system. It uses a commit-reveal voting process where UMA tokenholders vote on the correct answer to a disputed data request. Honest voters earn rewards; incorrect or absent voters are penalized.
+
+How long does it take to verify data with UMA’s system?If undisputed, data is verified after the liveness period, which is configurable and should be set based on your use case. Currently, integrations set their liveness period between 2 hours to 2 days. If undisputed, the data is verified after the liveness period. In the rare case of a dispute, the DVM vote resolves the case within 2-4 days.
+
+What is the economic model behind UMA?UMA relies on the principle of economic guarantees. Economic incentives are in place for every participant, from proposers, disputers, and voters—to ensure that everyone behaves honestly. This economic model ensures that corrupting the protocol (e.g., by submitting false data or voting dishonestly) is more expensive than the potential profit from doing so.
+
+Can I trust UMA without understanding how it works?Yes, UMA is designed to be trustless. The economic game theory ensures that data is highly likely to be accurate, even if you don’t personally verify each step.
+
+## oSnap and DAO Tooling
+What is oSnap?oSnap is UMA’s governance automation tool. It connects Snapshot votes with onchain execution, letting DAOs run offchain votes and trustlessly execute them onchain with UMA’s OO securing the results. Notable users include Across, Developer DAO, Nexus Mutual, and many more.
+
+Does oSnap ensure the integrity of governance execution?Yes. By anchoring Snapshot votes to UMA’s decentralized verification process, oSnap ensures that governance outcomes cannot be tampered with between voting and execution.
+
+How does oSnap ensure secure governance execution?oSnap posts a bond-backed proposal to the OO after a Snapshot vote concludes. If no one disputes the validity of the vote outcome, the proposal is executed onchain automatically. If disputed, the DVM resolves it through tokenholder voting.
+
+## UMA Participants (Proposers, Disputers, and Voters)
+
+### Proposing Data
+What kinds of data can be proposed?Any peice of information that can be verified with public evidence or consensus: asset prices, sporting event outcomes, governance results, hack confirmations, crosschain transfers, and more.
+
+How do I propose data?Use the UMA OO dApp to submit data to the OO. Under the “Propose” tab, you can view the full list of live queries and choose which one you want to propose an answer to. You’ll need to post a bond and specify details for the request. If undisputed during the liveness window, the data is finalized and published onchain.
+
+What are the incentives for honest behavior as a proposer?When a proposer is correct, they receive a posted financial reward. However, when a proposer is incorrect, they lose their bond. This encourages honest participation. Dishonest participation can result in financial losses.
+
+What are the risks of participating as a proposer?If you propose incorrectly or too early, you risk losing your bond.
+
+Can I automate participation as a proposer?Yes. Bots can be written to monitor for proposals based on predefined logic. UMA encourages automation for higher participation, but does not provide these services.
+
+### Disputing Data
+How do I dispute incorrect data?Submit a dispute through the UMA OO dApp within the liveness period. Under the “Verify” tab, you can view the full list of live proposals currently in their challenge period and choose which one you want to dispute. You'll need to post a bond and the request will escalate to the DVM for resolution.
+
+What are the incentives for honest behavior as a disputer?When a disputer is correct, they receive half of the proposer’s bond. However, when a disputer is incorrect, they lose their bond. This encourages honest participation. Dishonest participation can result in financial losses.
+
+What are the risks of participating as a disputer?If you dispute incorrectly, you risk losing your bond.
+
+Can I automate participation as a disputer?Yes. Bots can be written to monitor for proposals and auto-dispute based on predefined logic. UMA encourages automation for higher participation, but does not provide these services.
+
+### Voting
+How do I vote on disputes?To vote on disputes and earn rewards, you must stake $UMA in the UMA Voter dApp. From there, you can commit and reveal your votes. You cal also view upcoming votes, your $UMA rewards, and voting history.
+
+What is the minimum UMA token amount needed to vote?There is no minimum. Your influence is proportional to the amount of tokens staked, but participation is open and inclusive.
+
+You need to stake a minimum of 500 $UMA to receive voting gas rebates.
+
+How does DVM voting work?DVM voting uses a commit-reveal system:
+
+1. Commit: Submit a hashed vote (24 hour window).
+2. Reveal: Later, reveal your vote to show your answer (24 hour window).
+3. Resolve: Rewards and slashing is based on voting accuracy.
+
+Votes are shielded, meaning that voters cannot see each other's votes until after the reveal phase starts.
+
+How do voting rewards work?Rewards are paid in $UMA tokens. When you stake $UMA in the UMA Voter dApp, you start earning rewards automatically. Your staked tokens receive a share of UMA emissions, displayed as an APY in the dApp (~17%).
+
+Disputes come through the dApp in voting rounds, in which you are responsible for participating. If you vote incorrectly or miss a vote, you lose 0.1% of your staked $UMA per incorrect vote. If you vote accurately, you earn extra rewards in proportion to your staked $UMA. These rewards are collected from inaccurate and absent voters, and are redistributed to accurate voters at the end of each voting round.
+
+Note: You must successfully commit and reveal your vote on time in order for your vote to count.
+
+For more info: read our full Voting FAQ.
+
+How is the correct answer decided in UMA’s voting systemIn UMA’s DVM, the correct vote is determined by majority consensus. During the voting process, $UMA token stakers participate in a shielded commit-reveal scheme to cast their votes on disputed assertions. After the reveal period, token-weighted votes are tallied, and if any single voting option reaches the consensus threshold (currently 65% of staked UMA), it is considered the correct outcome. This reflects the collective judgment of informed participants, incentivized to vote accurately through rewards and penalties.
+
+Note that UMA uses the Schelling Point principle: the assumption that rational, well-informed voters will independently converge on the same answer. There’s no single source of truth, just the consensus of honest participants acting in their own best interest.
+
+How much can I earn for voting correctly?Voter APYs typically range between 16% and 21%, depending on emissions and participation. If you restake your rewards, you can capitalize on compound interest. Additionally, $UMA penalties from inaccurate and absent voters are redistributed as extra rewards to accurate voters at the end of each round.
+
+What happens if I vote incorrectly?Your staked $UMA tokens are slashed whenever you vote incorrectly. You lose approximately 0.1% of your staked amount of $UMA per vote.
+
+What happens if I miss a vote?Your staked $UMA tokens are slashed whenever you miss a vote. You lose approximately 0.1% of your staked amount of $UMA per vote
+
+What is P4?P4 is the voting option for when a proposal is submitted too early.
+
+Many proposals get disputed for being too early. For example, someone may submit the Eagles as the winner of the Super Bowl five minutes before the game ends. Even if the Eagles end up winning, they weren’t the winners at the time the proposal was submitted, therefore, the proposal is too early. In these situations, you should vote P4.
+
+Always make sure to check the proposal timestamp and take it into consideration when voting.
+
+Learn more about P4 here.
+
+Voting gas is expensive. Do I get a refund?Yes! As long as you are staking a minimum of 500 $UMA, you will receive an ETH gas rebate at the end of each month paid in full, gwei for gwei. See more details here.
+
+Are there community discussions when voting on disputes?Yes! You can find live discussions in the UMA Voter dApp and in the UMA Discord server in the #evidence-rationale channel.
+
+What are the incentives for honest behavior as a voter?Incorrect voters are slashed, losing 0.1% of their staked $UMA per incorrect vote. Correct voters receive the slashed $UMA as a reward (in addition to their emissions APY). Therefore voters are incentivized to vote with the majority. Since votes are committed in secret, voters cannot copy other voters, and instead vote for the best answer where other voters will congregate.
+
+What prevents a consensus of stakers corrupting an oracle result?Simply put, economic incentives. All voters have staked $UMA with a one week lock up. If they corrupt an oracle result, the value of their staked $UMA will fall drastically before the can unstake and sell. This aligns voters with the long-term success of UMA and the integrity of the Optimistic Oracle.
+
+What are the risks of voting?If you vote incorrectly or miss voting rounds, you lose approximately 0.1% of your staked amount of $UMA per vote.
+
+Can I automate participation as a voter?Yes. Bots can be written to cast votes based on predefined logic. UMA encourages automation for higher participation, but does not provide these services.
+
+## Technical Questions
+What is intersubjective dataIntersubjective data is information that may not be purely objective, but is still publicly verifiable and widely agreed upon by informed observers. It’s the sweet spot between “hard facts” and “personal opinion.” Things like election outcomes, sports results, or whether a protocol got hacked fall into this category.
+
+What is a liveness period, and how is it determined?The liveness period, also known as the “challenge period”, is a window of time after a data proposal during which someone can raise a dispute. This duration is configurable and often depends on the use case’s sensitivity or urgency.
+
+The most common liveness period ranges from 2 hours to 2 days. Many prediction markets, like Polymarket, use this configuration. Across Protocol also uses a 2-hour liveness period because it best suits its crosschain interop use case.
+
+What chains does UMA support?UMA is currently deployed and fully supported (including Oracle UI, DVM support, and oSnap functionality) on the following mainnets:
+
+• Ethereum Mainnet
+• Polygon Mainnet
+• Optimism Mainnet
+• Arbitrum Mainnet
+• Base Mainnet
+• Blast Mainnet
+• Core Mainnet
+• Story Mainnet
+
+For the most up-to-date list of supported networks, including testnets and partially supported chains, you can find UMA's network information here.
+
+## Recent Optimistic Oracle Upgrades
+What does UMIP-183 do, and why is it useful?UMIP-183 introduced the MULTIPLE_VALUES price identifier, allowing a single data request to return up to seven values. This is a major win for prediction markets, sports betting apps, and any protocol resolving multiple outcomes at once.
+
+By batching outcomes into one transaction, protocols can:
+
+• Drastically reduce gas costs.
+• Simplify resolution logic.
+• Settle multiple events faster and more efficiently.
+
+Use cases like Polymarket and sports betting platforms directly benefit from this added scale and flexibility.
+
+What is UMIP-185, and how does it improve performance?UMIP-185 allows proposers to submit hashed or offchain-referenced data instead of full ancillary strings. This reduces the size of onchain transactions, which:
+
+• Lowers gas fees.
+• Speeds up proposal submissions.
+• Makes oracle usage more cost-effective in congested markets.
+
+This is especially helpful for integrations that involve complex or large datasets.
+
+What is the “slow proposer penalty,” and why was it added?To discourage latency in oracle activity, UMA introduced a penalty for proposers who wait until the end of the liveness window to submit data. This incentivizes faster responses and ensures that applications relying on the oracle don’t get bottlenecked by late proposals.
+
+Faster proposers = faster oracle = better UX for users.
+
+How do these improvements affect the developer experience?All of these upgrades are designed to make UMA’s oracle more composable, efficient, and scalable. Whether you're resolving crosschain messages, prediction markets, or governance proposals, these tools help reduce cost and complexity while preserving trustlessness.
+
+## Security
+How secure is UMA’s economic model?UMA’s security comes from game theory, not just code. The protocol is designed so that honest behavior is always the most profitable strategy and dishonest actions are economically irrational.
+
+At the core of this is UMA’s use of the Schelling Point principle: rational voters, acting independently, are incentivized to report the truth because they know others will too. Those who vote correctly earn rewards. Those who vote incorrectly or don’t vote at all are penalized via slashing.
+
+For an attacker to corrupt UMA’s oracle, they’d need to acquire 51% of all UMA tokens, then convince a majority of that voting power to agree on a false outcome. Not only would this be prohibitively expensive, but it would also damage the value of the token they control.
+
+This structure creates a powerful economic feedback loop:
+
+• Truthful participation is rewarded.
+• Dishonesty is costly.
+• Corruption is uneconomical.
+
+That’s how UMA turns incentive design into a security system at scale.
+
+How secure is the DVM?To corrupt the DVM, an attacker would need to acquire 51% of all UMA tokens and convince a majority of voting power to support a dishonest resolution. This would be extremely costly, and would cost far more than the potential upside of submitting incorrect data.
+
+What security audits has UMA undergone?At UMA, we take security seriously. The protocol has undergone multiple audits by reputable firms. Notably, OpenZeppelin conducted a comprehensive audit of UMA's Across V2 contracts, providing insights and recommendations to enhance security. Additionally, UMA maintains a bug bounty program to encourage responsible disclosure of vulnerabilities. Detailed information about UMA's security audits and bug bounty program can be found in the.
+
+How does UMA handle potential oracle manipulations or attacks?UMA employs a combination of economic incentives and community consensus to mitigate the risk of oracle manipulation:
+
+• Participants proposing data are required to post bonds, which they forfeit if their data is successfully disputed. On the other hand, they earn rewards for proposing accurate data.
+• Disputers must also post bonds, which they forfeit if their dispute is deemed inaccurate by the DVM. On the other hand, they earn rewards for disputing inaccurate proposals.
+• Voters stake $UMA, which can be slashed if they vote inaccurately or are absent for voting rounds. On the other hand, they earn staking rewards for participating and voting accurately.
+• $UMA stakers participate in securing the DVM by voting on oracle resolutions. While small slashing and reward mechanisms exist (~0.1% of stake), the real security comes from the economic incentive to protect the system. If the DVM were corrupted, UMA’s value would likely collapse, meaning attackers would lose far more than they could gain.
+
+This economic structure creates a financial deterrent against dishonest behavior. The system is built in such a way where honesty is profitable and lying is expensive.
+
+## Compatibility and Limitations
+Are there any limitations on the types of data UMA can verify?UMA's oracle is designed to verify any data that is publicly available and independently verifiable. In particular, the OO and DVM are best built to process objective and intersubjective data. This includes a wide range of data types, such as asset prices, event outcomes, and real-world occurrences.
+
+However, the OO is not suitable for data that is purely subjective or lacks a clear, verifiable source. For instance, personal opinions or unverifiable claims fall outside the scope of what UMA can accurately verify.​
+
+Is UMA compatible with other oracle systems?Yes, UMA is designed to be complementary to other oracle systems. It can function alongside traditional oracles, providing an additional layer of verification or serving as a fallback mechanism.
+
+## Operational Edge Cases
+What happens if a vote in the DVM is inconclusive or tied?In the rare event of an inconclusive or tied vote within the DVM, the dispute is rolled over into the next voting round.
+
+A rolled vote happens when a dispute doesn’t get resolved in the current voting round and gets pushed to the next one. This only happens if the vote doesn’t meet two quorum thresholds: GAT and SPAT.
+
+• GAT (God Awful Threshold) is a fixed minimum amount of UMA that must vote for the result to count. In DVM 2.0, that number is 5 million UMA.
+• SPAT (Schelling Point Activation Threshold) is a new rule in DVM 2.0. It requires at least 65% of staked $UMA to vote and agree on the same outcome.
+
+If either threshold isn’t met, the vote rolls into the next round. It's designed this way to make sure there's both broad participation and meaningful agreement before a dispute is finalized.​
+
+How does UMA handle network congestion or high gas periods?UMA is built to handle network congestion by operating across multiple L2s like Arbitrum and Optimism, reducing gas fees. On top of that, upgrades like UMIP-185 improve efficiency by letting proposers use hashes or pointers instead of submitting full data onchain, cutting gas costs further. UMA also offers gas rebates for voters, so participation stays affordable even in high-fee environments.
+
+## Building and Integrating with UMA
+What developer resources are available to get started?Visit docs.uma.xyz for integration guides, tutorials, contract templates, and walkthroughs. UMA’s Discord is also active for dev support.
+
+How do I integrate UMA’s optimistic oracle into my project?You can use UMA's OOV3 smart contracts to submit and verify data. Integration info and quick-start guides are available on UMA's developer docs.
+
+Are there different versions of the optimistic oracle?Yes. UMA’s OO is constantly being improved to evolve and serve in-demand use cases over time. Currently, there are two versions of the OO available:
+
+1. OOV2: Implements the use of data requests. Integrations must submit data requests that can then be answered by third-party proposers. Rules must be included in the request to establish the specific parameters for proposers and disputers to follow.
+2. OOV3: Unlike OOV2, OOV3 doesn’t implement data requests. Instead, integrations skip that step and submit their own data proposals along with the rules. The challenge period and dispute process remains the same.
+
+Which version of UMA’s optimistic oracle should I use?The primary use cases for OOV2 include prediction markets, sports betting applications, and insurance protocols.
+
+The primary use cases for OOV3 include crosschain infrastructure, content moderation, transaction verification, governance, and insurance protocols.
+
+How customizable is the UMA oracle’s logic for unique applications?Very. UMA was built with flexibility in mind. You can customize nearly every parameter of a request to fit your specific use case, including:
+
+• Question format: You decide what you're asking and how it's phrased.
+• Liveness period: Set how long others have to challenge your data.
+• Bond size: Increase the required stake for proposers or disputers to raise the cost of dishonest participation.
+• Resolution criteria: Add detailed instructions or requirements to help voters resolve disputes clearly and accurately.
+• Data format: You define the format of the data to be verified (e.g. booleans, multiple-choice,  integers, or encoded data using upgrades like UMIP-185).
+
+Can I test UMA locally or on testnet?Yes. UMA offers contracts on major Ethereum testnets. Developers can simulate oracle requests, disputes, bonding, and DVM voting in staging environments. Here is the full list of supported testnet chains:
+
+• Ethereum Sepolia
+• Arbitrum Sepolia
+• Optimism Sepolia
+• Polygon Mumbai
+• Polygon Amoy
+• Base Sepolia
+• Blast Sepolia
+• Core Testnet
+• Story Odyssey
+
+You can view the full list of supported chains here.
+
+What are common use cases for UMA?
+• Prediction markets (e.g. Polymarket)
+• Crosschain bridges (e.g. Across Protocol)
+• DAO governance (e.g. oSnap with Nexus Mutual, Developer DAO)
+• IP dispute verification (e.g. Story Protocol)
+• AI agent verification (e.g. Axal)
+• Insurance protocol
+
+Why would I use UMA instead of a traditional price feed oracle?Price feed oracles can only handle one type of data: prices. UMA is built to handle any publicly verifiable information.
+
+That’s why UMA is the go-to oracle for onchain applications such as prediction markets, crosschain interop protocols, IP ownership layers, and many more—because each of these rely on access to verified intersubjective data. Price feed oracles simply can’t provide that. UMA can.
+
+Additionally, most traditional price feed oracles constantly push data onchain, even when it isn’t needed. This wastes gas and introduces attack vectors. UMA’s OO only verifies data when requested, making it more gas-efficient and censorship-resistant. It also supports any type of data, not just prices, allowing for use cases like governance execution, crosschain messages, and real-world event verification.
+
+There’s also a major cost advantage. Setting up and maintaining a price feed on traditional oracles is expensive. It often requires upfront coordination, whitelisting, and ongoing fees. UMA is fully permissionless and free to use. There are no fees to access the oracle. You only pay for gas and bonding if you interact with it directly.
+
+How does Polymarket use UMA?Polymarket leverages UMA's OOV2 to resolve the outcomes of its prediction markets in a decentralized and trustless manner. When Polymarket creates a prediction market, a data query is sent to the OO. Anyone can then propose the outcome to UMA's OO, which assumes the proposed result is correct unless challenged within a 48-hour predefined dispute window.
+
+If a dispute arises, it is escalated to UMA's DVM, where $UMA token holders vote to determine the accurate outcome. This system allows Polymarket to handle a wide range of markets, including those based on natural language and intersubjective data, which traditional oracles cannot process.
+
+How does Across use UMA?Across is a crosschain bridge that uses a unique variation of UMA’s OOV3 to verify crosschain Intents, which are statements of a user’s bridging transaction, before relayers are repaid. This gives Across security guarantees without needing to validate every transaction in real-time.
+
+## Governance
+How is UMA governed?UMA is governed by its community of $UMA tokenholders.
+
+Major protocol upgrades, parameter changes, and funding decisions are proposed, discussed, and voted on by the UMA community, primarily through offchain Snapshot votes and confirmed onchain when needed.
+
+Proposal discussions are hosted on UMA’s Discourse page.
+
+How can I participate in UMA governance?To participate, hold $UMA, stake it to vote, and take part in governance proposals through the UMA Voter dApp and UMA’s Snapshot Space. Important proposals are discussed in the UMA Discord and forum before voting begins.
+
+What kinds of decisions are made through governance?Governance decisions include protocol upgrades, parameter changes (such as inflation rates or bond sizes), budget allocations, grants, and strategic initiatives for UMA’s growth and development.
+
+How does UMA handle proposals to change protocol parameters?Changes to UMA’s core protocol, such as inflation rates, contract upgrades, or bond sizes, are governed directly by $UMA tokenholders. Proposals are typically discussed in the community forum and Discord, then voted on through the UMA Voter dApp, which uses the same secure commit-reveal process as oracle dispute resolution.
+
+While Snapshot can be used for informal temperature checks, it is not where binding decisions happen. Final decisions are made through onchain voting via the DVM, ensuring that changes are trustlessly approved by the UMA community.
+
+What is the difference between dispute resolutions and governance votes on the Voter Dapp?Unlike dispute resolutions, voters who vote against the consensus on governance votes are not slashed. If a voter does not submit a vote on a governance vote, they are still slashed. This allows voters to vote their personal opinions without the economic disincentive of slashing.
+
+What is the difference between protocol governance and oSnap execution?Protocol governance refers to changing the UMA protocol itself (e.g. inflation rate, contract upgrades, etc.). oSnap is a tool built with the OO and used to execute DAO votes trustlessly. oSnap can be used by any DAO; the UMA DAO and many other notable DAOs currently uses oSnap.
+
+What is the role of the DVM in UMA governance?The DVM is the venue where all binding governance votes take place. It’s the same secure, commit-reveal voting system used to resolve oracle disputes, except instead of resolving data proposals, it’s used to approve or reject protocol upgrades, parameter changes, and funding decisions.
+
+In UMA, the DVM is more than a dispute resolution system. It’s the foundation of onchain governance. Every major decision made by the DAO goes through the DVM, giving $UMA tokenholders full control over the protocol’s future.
+
+## Tokenomics
+What is the $UMA token used for?$UMA is the core utility and governance token of the protocol. It’s used to stake, vote, and secure the oracle. Tokenholders help verify data, resolve disputes, and steer the protocol’s direction by participating in governance. In short: UMA aligns incentives around truth.
+
+The value of the $UMA token is directly tied to its role in maintaining honest oracle outcomes and decentralized governance.
+
+What is the total supply and inflation schedule of the UMA token?The supply of $UMA isn’t fixed. It’s dynamic and governed by the DAO. The protocol uses controlled inflation to incentivize participation and long-term security. The current inflation rate is set at 0.05% of the total token supply, distributed to active, correct voters in the DVM.
+
+Learn more about the $UMA token supply here.
+
+How are new UMA tokens distributed?Token emissions are controlled by governance. UMA emissions are used to provide staking rewards to stakers who vote on disputes to secure the protocol.
+
+Where can I track UMA's token metrics?The current supply of $UMA and emission rates are defined onchain and can be found here.
+
+## Community and Ecosystem
+How can I contribute to UMA beyond voting?There are tons of ways to get involved! You can build integrations, write code, create content, improve the docs, join governance discussions, or just hang out in the UMA Discord and vibe with the community. Whether you're technical or not, there's space for you to contribute.
+
+Are there developer grants available?Yes. UMA offers grants to developers and teams building tools, integrations, or initiatives that advance the ecosystem. To apply, you’ll start by posting a proposal in the Funding Proposals category of UMA’s governance forum. From there, the community will review and provide feedback.
+
+If the proposal gains traction, it can proceed to a Snapshot vote, and if successful, be submitted onchain with help from Risk Labs or directly by the proposer. All grant proposals are evaluated based on their technical feasibility, ecosystem impact, and funding requirements. If you have any questions about our grant program, please reach out to us in our Discord.
+
+Yes. UMA offers grants to support developers and teams building tools, integrations, or infrastructure that strengthens the ecosystem.
+
+To apply, start by posting your idea in the Funding Proposals category in the UMA governance forum. The community will review and provide feedback. If your proposal gains traction, it can move to a Snapshot vote, and if approved, it’ll execute onchain with help from Risk Labs or directly by the proposer.
+
+Grants are evaluated based on:
+
+• Technical feasibility
+• Ecosystem impact
+• Budget/funding needs
+
+Have questions? Come chat with us in Discord.
+
+What community resources exist?Here’s where you can plug into UMA’s community and stay up to date:
+
+• UMA Discord – Join conversations, ask questions, or just vibe.
+• UMA Discourse – Home of governance discussions and funding proposals.
+• UMA Snapshot Space – Where tokenholders vote on proposals.
+• UMA Docs – Developer documentation, guides, and protocol deep dives.
+• UMA Blog – Insights, announcements, and ecosystem updates.
+
+/$[PreviousWhat's New!](/whats-new)[NextOptimistic Oracle v2](/developers/optimistic-oracle)Last updated 1 month ago
+
+Was this helpful?
+
+================================================================================
+
+# Optimistic Oracle v2
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle
+Extraction Method: playwright
+
+1. Developers
+
+# Optimistic Oracle v2
+$This section showcases different design patterns for building contracts that integrate with the UMA Optimistic Oracle (OO). These include:
+
+• A simple deposit box to showcase the basic OO request lifecycle.
+• An event based prediction market. In this example, settlement requests are submitted at the time of contract deployment, and the OO proposer network is used as a decentralized keeper service that identifies when settlement events happen and propose the outcomes.
+• An "internal Optimistic Oracle", where an integrating contract handles proposals and state management, and only uses the OO when proposal verification is needed or a dispute is filed.
+
+/$[PreviousFAQs](/faqs)[NextQuick Start](/developers/optimistic-oracle/getting-started)Last updated 1 month ago
+
+Was this helpful?
+
+================================================================================
+
+# Quick Start
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle/getting-started
+Extraction Method: playwright
+
+1. Developers
+2. Optimistic Oracle v2
+
+# Quick Start
+0 to 1 Optimistic Oracle integration by example.
+
+$The primary integration point into the UMA ecosystem is the Optimistic Oracle (OO). The OO is an oracle for arbitrary off-chain data which leverages an interactive escalation game between requesters, proposers and disputers and is secured by economic incentives.
+
+This getting started tutorial will show you how to go from 0 to 1 with the Optimistic Oracle by executing the simplest possible request flow. Later in the docs you can find more information on how the Optimistic Oracle works and dig deeper into its mechanism and more sophisticated code examples.
+
+If you prefer, you can also watch the following video tutorial in which we follow the step-by-step instructions described below. Please note, the Optimistic Oracle now supports Sepolia testnet.
+
+### A minimum viable Optimistic Oracle integration
+You will be working through a simple smart contract that asks the oracle the question: Q:Did the temperature on the 25th of July 2022 in Manhattan NY exceed 35c? A:1 for yes. 0 for no.  After submitting the request, you will propose a solution using the UMA Optimistic Oracle UI.
+
+Once through liveness, you will fetch the price from the smart contract. This shows the full lifecycle of an Optimistic Oracle data request on the Sepolia testnet, interacting with an actual Optimistic Oracle contract deployment, without needing to write any code or clone any repos. It should give you the basic intuition as to how the Optimistic Oracle works without too much overhead and is a great starting point before digging deeper.  Let's get started!
+
+### Prerequisites
+To complete this tutorial you will need:
+
+1. Metamask installed in a Chromium based browser (such as Google Chrome) If you don't have it already, you can get Metamask here.
+2. A wallet set up in Metamask.
+3. Sepolia test ETH to send test transactions. You can get Sepolia ETH from one of these faucets: Infura, Alchemy, PoW Faucet,  or LearnWeb3,
+
+### Requesting data
+First, we will work through the basic flow for asking the oracle for a piece of data. In this example, we are asking the Oracle for information on the weather but the request could be much more complex to could power any kind of smart contract system requiring data. See approved price identifies and the sample projects for more inspiration on what is possible with the OO.
+
+The contract used in this tutorial is meant to be a simple data request flow. The contract exposes a simple requestData function which asks the OO a simple question about the weather.
+
+1. Go to this example contract on Remix. This gives you the minimum data request and retrieval flow possible. We'll work through the code in the sections that follow.
+2. Click on "gist-fba..." to see the files in the gist, and click OO_GettingStarted.sol to open to Solidity file.
+3. In the far left hand menu, click the link to deploy and run transactions (which looks like the Ethereum logo and a right arrow).
+4. In the "Environment" dropdown, choose "Injected Provider," and connect to your wallet. Make sure you are connected to Sepolia within your Metamask wallet! You don't want to deploy to a real network and spend real gas, and the Sepolia Optimistic Oracle address hardcoded into the contract will not work on other networks.
+5. Under the "Contract" dropdown, select OO_GettingStarted.
+6. Click "Deploy" and confirm the transaction with your wallet.
+7. You should now see the OO_GettingStarted contract under "Deployed Contracts". Clicking the dropdown carrot will reveal buttons for each of the functions in the contract.
+8. Click requestData to request the data specified in the contract's ancillary data, asking about the temperature in Manhattan on July 25th, 2022. Confirm the transaction in your wallet. This will submit a data request to the Optimistic Oracle.
+
+What we've done in the above steps is: a) deploy a smart contract and b) submit a "price request" to the Optimistic oracle through the call to the Optimistic Oracle's requestPrice function.
+
+### Proposing data
+Now that we've asked the OO a question, it's time to propose a solution! The Optimistic Oracle works via an interactive escalation game wherein a) requesters ask questions b) proposers provide solutions and c) disputers monitor the proposals and dispute if they are invalid. If no dispute is done then the proposal is taken as valid. In this example, we'll be acting as the proposer who will be answering the question we asked in the previous section
+
+1. Go to the Sepolia Optimistic Oracle UI to see your request, which should be a YES_OR_NO_QUERY at the top of the index page. Click on the request to go to the details page.
+2. Click "Connect Wallet" and make sure you are connected to the Sepolia testnet so that you can make a proposal. You should see all the information posed in the data request: the requester, identifier, timestamp, ancillary data and a link to the UMIP.
+3. Submit your proposal (either 1 or 0). The actual value you submit is not super important in this case since this is just for testing purposes, but the correct response is 0. In doing this we are acting as the "proposer" providing a solution.
+
+Once you've provided an answer to the question the proposal enters into a liveness period of 30 seconds. During this time it's up to Disputers to verify the correctness of what the proposer provided.  Note that in a main net price request you'll normally set the liveness to much longer than 30 seconds (say two hours), the proposer will be bonded (if they propose wrong they lose money) and the proposer will be rewarded for providing a valid answer to the question.
+
+### Settling the final answer
+Finally, we can fetch the data proposed in the previous step from the smart contract. For this example, we assume that there the proposed data was correct (was not disputed). Head back to your Remix tab and:
+
+1. After the transaction finalizes, wait 30 seconds (the challenge window) and then click settleRequest on the OO_GettingStarted contract on Remix. Confirm the transaction in your wallet. Because the proposal was not disputed within the challenge window, it can now be settled.
+2. Click getSettledPrice to get the settled value. It should look like int256: 0 under getSettledPrice if you proposed an answer of 0. You can also see details in the console logs.
+
+Congratulations! you've successfully integrated with the Optimistic Oracle, requested data, proposed data and fetched it within your smart contract! Note that the incentives in this toy example mean that there is no reason that anyone would provide the correct price (there was no reward for the proposers or disputes and there was no bond). A real world version of this should leverage custom bonds and more realistic liveness parameters.
+
+### Next Steps
+Hopefully you got a basic understanding of the OO request flow from this getting started guide.  Check out some of the example tutorials where we walk through more details on the functions discussed in this guide.
+
+/$[PreviousOptimistic Oracle v2](/developers/optimistic-oracle)[NextDeposit Box](/developers/optimistic-oracle/solidity-examples)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Deposit Box
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle/solidity-examples
+Extraction Method: playwright
+Components: code_block(8)
+
+1. Developers
+2. Optimistic Oracle v2
+
+# Deposit Box
+Simple deposit box example that showcases the basic request propose lifecycle of the UMA Optimistic Oracle
+
+$
+#### UMA Contract Lifecycle
+UMA's Optimistic Oracle allows contracts to quickly request and receive price information. A request is made when a contract submits the following parameters with a request to the Optimistic Oracle contract:
+
+• identifier: price identifier being requested.
+• timestamp: timestamp of the price being requested.
+• ancillaryData: additional arguments passed with the price request.
+• currency: ERC20 token used for payment of rewards and fees. Must be approved for use with the DVM.
+• reward: reward offered to a successful proposer. Will be paid by the caller. Note: this can be 0.
+
+Proposers respond to price requests by referencing off-chain price feeds to submit the price of an asset. In return for their work they will receive a pre-defined proposal reward set by the Requestor. To propose prices, the Proposer is required to stake a proposal bond. In the event that the price information they proposed is disputed and deemed incorrect, the Proposer will lose their bond.
+
+Disputers can refute a price submitted by a Proposer within the proposal liveness period by referencing their own off-chain price feeds. The proposal liveness period is a pre-defined amount of time a proposal can be disputed before the Requestor receives the price of the asset.
+
+If Disputers do not refute the price submitted by the Proposer within the proposal liveness period, the price is sent to the Requestor. If a proposal is disputed, the price will be submitted to UMA’s DVM and resolved after a 48-96 hour voting period.
+
+#### Integrating with the Optimistic Oracle
+We continue to use the OptimisticDepositBox contract as an example. The OptimisticDepositBox is a minimal financial contract that allows a user to deposit collateral into a contract and later withdraw their collateral corresponding to a desired USD amount. When the user wants to make a withdrawal, a price request is made to the Optimistic Oracle.
+
+Let's first take a look at the OptimisticDepositBox constructor. Optimistic Oracle price requests require the use of a whitelisted identifier and collateral. The OptimisticDepositBox uses the protocol Finder to discover UMA protocol contracts and call the isOnWhitelist method on the AddressWhitelist and the isIdentifierSupported method on the IdentifierWhitelist contract to confirm both are whitelisted before deployment.
+
+Copy
+```
+constructor(
+    address _collateralAddress,
+    address _finderAddress,
+    bytes32 _priceIdentifier,
+    address _timerAddress
+) nonReentrant() Testable(_timerAddress) {
+    finder = FinderInterface(_finderAddress);
+    require(_getIdentifierWhitelist().isIdentifierSupported(_priceIdentifier), "Unsupported price identifier");
+    require(_getAddressWhitelist().isOnWhitelist(_collateralAddress), "Unsupported collateral type");
+    collateralCurrency = IERC20(_collateralAddress);
+    priceIdentifier = _priceIdentifier;
+}
+
+...
+
+function _getIdentifierWhitelist() internal view returns (IdentifierWhitelistInterface) {
+    return IdentifierWhitelistInterface(finder.getImplementationAddress(OracleInterfaces.IdentifierWhitelist));
+}
+
+function _getAddressWhitelist() internal view returns (AddressWhitelist) {
+    return AddressWhitelist(finder.getImplementationAddress(OracleInterfaces.CollateralWhitelist));
+}
+```
+
+Example arguments used to deploy the contract can be found and tested in the OptimisticDepositBox fixture. A whitelisted USDC contract is used for collateral, the Finder and Timer addresses use existing UMA ecosystem contracts that are deployed, and a price identifier that has been whitelisted with the IdentifierWhitelist contract.
+
+Copy
+```
+// Deploy the OptimisticDepositBox contract.
+  const optimisticDepositBox = await (
+    await getContractFactory("OptimisticDepositBox", deployer)
+  ).deploy(usdc.address, parentFixture.finder.address, identifier, parentFixture.timer.address);
+```
+
+#### Requesting a Price
+A price request is made when the requestWithdrawal method is called. A depositor submits the denominatedCollateralAmount to withdrawal and a requestPrice call is constructed with the following arguments shown above and in the requestPrice interface:
+
+Copy
+```
+function requestWithdrawal(uint256 denominatedCollateralAmount)
+    public
+    noPendingWithdrawal(msg.sender)
+    nonReentrant
+{
+    OptimisticDepositBoxData storage depositBoxData = depositBoxes[msg.sender];
+    require(denominatedCollateralAmount > 0, "Invalid collateral amount");
+
+    // Update the position data for the user.
+    depositBoxData.withdrawalRequestAmount = denominatedCollateralAmount;
+    depositBoxData.withdrawalRequestTimestamp = getCurrentTime();
+
+    emit RequestWithdrawal(msg.sender, denominatedCollateralAmount, depositBoxData.withdrawalRequestTimestamp);
+
+    // A price request is sent for the current timestamp.
+    _requestOraclePrice(depositBoxData.withdrawalRequestTimestamp);
+}
+
+.....
+
+// Requests a price for `priceIdentifier` at `requestedTime` from the Optimistic Oracle.
+function _requestOraclePrice(uint256 requestedTime) internal {
+    OptimisticOracleInterface oracle = _getOptimisticOracle();
+    // For other use cases, you may need ancillary data or a reward. Here, they are both zero.
+    oracle.requestPrice(priceIdentifier, requestedTime, "", IERC20(collateralCurrency), 0);
+}
+```
+
+After price request functionality has been implemented into your contracts, you can test your changes by creating a test in the developer quickstart repo similar to the OptimisticDepositBox test below:
+
+Copy
+```
+await expect(optimisticeDepositBox.connect(depositor).requestWithdrawal(amountToWithdraw))
+  .to.emit(optimisticDepositBox, "RequestWithdrawal")
+  .withArgs(depositor.address, amountToWithdraw, requestTimestamp);
+```
+
+#### Price Proposals
+The code snippets above represent the core functionality for deploying a minimal contract and requesting a price. The next step in the contract lifecycle after a request has been made is a price can be proposed.
+
+Here is the proposePriceFor function from the Optimistic Oracle contract that is used to propose a price for requests. The price proposal will revert if the parameters do not match an existing price request. For reference, the developer quickstart repo demonstrates how to call the proposePriceFor method.
+
+#### Liveness
+An important aspect to consider when using the Optimistic Oracle is the liveness period which is the number of seconds a proposal must wait before a price can be resolved and contracts can be settled. A defaultLiveness value is set (currently 7,200) or developers can set a customLiveness value.
+
+Copy
+```
+request.expirationTime = getCurrentTime().add(
+    request.customLiveness != 0 ? request.customLiveness : defaultLiveness
+);
+```
+
+To set a customLiveness value with our OptimisticDepositBox example above, we could add line 5 to change the liveness period from 7,200 seconds to 3,600:
+
+Copy
+```
+function _requestOraclePrice(uint256 requestedTime) internal {
+    OptimisticOracleInterface oracle = _getOptimisticOracle();
+    // For other use cases, you may need ancillary data or a reward. Here, they are both zero.
+    oracle.requestPrice(priceIdentifier, requestedTime, "", IERC20(collateralCurrency), 0);
+    oracle.setCustomLiveness(priceIdentifier, requestedTime, "", 3600);
+}
+```
+
+#### Proposal Bond
+A proposal bond is a preloaded reward to incentivize price proposals. Similar to the liveness period, a custom bond amount can be set for a price request.
+
+Two important aspects to remember when setting a proposal bond is:
+
+• When making a price request, the caller must approve the contract to transfer the value of the proposer reward for the collateral being used.
+• The value corresponds to the collateral decimal value. So setting the reward to 1 for USDC that uses 6 decimals would be 1000000 while an 18 decimal token would be 1.
+
+The below shows an example of setting the proposer bond to 50 USDC (6 decimals):
+
+Copy
+```
+function _requestOraclePrice(uint256 requestedTime) internal {
+    OptimisticOracleInterface oracle = _getOptimisticOracle();
+    // For other use cases, you may need ancillary data. Here, the ancillary data is set to zero.
+    oracle.requestPrice(priceIdentifier, requestedTime, "", IERC20(collateralCurrency), 0);
+    oracle.setBond(priceIdentifier, requestedTime, "", 50000000);
+}
+```
+
+#### Settlement
+The OptimisticDepositBox contract uses the executeWithdrawal method to settle contracts. It first checks if a price has been resolved by calling the hasPrice method on the Optimistic Oracle which reverts if the request is not settled or settleable. If a price has been resolved, settleAndGetPrice is called.
+
+Copy
+```
+function _getOraclePrice(uint256 withdrawalRequestTimestamp) internal returns (uint256) {
+    OptimisticOracleInterface oracle = _getOptimisticOracle();
+    require(
+        oracle.hasPrice(address(this), priceIdentifier, withdrawalRequestTimestamp, ""),
+        "Unresolved oracle price"
+    );
+    int256 oraclePrice = oracle.settleAndGetPrice(priceIdentifier, withdrawalRequestTimestamp, "");
+
+    // For simplicity we don't want to deal with negative prices.
+    if (oraclePrice < 0) {
+        oraclePrice = 0;
+    }
+    return uint256(oraclePrice);
+}
+```
+
+/$[PreviousQuick Start](/developers/optimistic-oracle/getting-started)[NextEvent-Based Prediction Market](/developers/optimistic-oracle/in-depth-tutorial-event-based-prediction-market)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Event-Based Prediction Market
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle/in-depth-tutorial-event-based-prediction-market
+Extraction Method: playwright
+Components: code_block(13)
+
+1. Developers
+2. Optimistic Oracle v2
+
+# Event-Based Prediction Market
+Building a prediction market that uses the UMA Optimistic Oracle for settlement and event identification
+
+In this section, we'll talk about the Event Based Prediction market contract, which you can find in the developer's quick-start repo. This tutorial will show how event-based OO data requests can be used in a binary prediction market.
+
+You will find out how this smart contract works and how to test it and deploy it. Refer to the Optimistic Oracle V2 contract for additional information on the event-based price requests.
+
+### The Event-Based Prediction Market
+This smart contract lets you set up prediction markets that are based on an event-based price request.
+
+For example, you could ask a question like, "Will BTC be over $1M when the first Moon hotel opens?"
+
+(Note: Although these are called "price" requests in the code, you can request any kind of data from the optimistic oracle. If it's helpful, you can mentally replace "price" with "data" when you see it in the code and documentation.)
+
+In addition, an event-based price request cannot expire early and automatically returns the requester's reward in the event of a dispute.
+
+By participating in the contract, users are issued long and short position tokens, which, when held, provide exposure to the prediction market.
+
+This contract's logic is a streamlined version of the LongShortPair with an event-based pricing request.
+
+### Development environment and tests
+
+#### Clone the dev-quickstart repo
+Copy
+```
+git clone git@github.com:UMAprotocol/dev-quickstart.git
+cd dev-quickstart
+```
+
+To install dependencies, you will need to install the long-term support version of nodejs, currently nodejs v16, and yarn. You can then install dependencies by running yarn with no arguments:
+
+Copy
+```
+yarn
+```
+
+#### Compiling your contracts
+We will need to run the following command to compile the contracts and make the typescript interfaces so that they are easy to work with:
+
+Copy
+```
+yarn hardhat compile
+```
+
+### Contract design
+
+#### Contract creation and initialization
+The contract is created by setting up the prediction market with a series of parameters. With the parameters, you can choose what kind of collateral you want to use with _collateralToken. With _pairName, we can choose a name for the pair of long and short tokens. _customAncillaryData is where we define the price request question. The addresses of the _finder and _timerAddress set the rest of the contracts addresses we interact with. For reference, here is the full list of UMA contract deployments.
+
+Copy
+```
+constructor(
+        string memory _pairName,
+        ExpandedERC20 _collateralToken,
+        bytes memory _customAncillaryData,
+        FinderInterface _finder,
+        address _timerAddress
+    ) ...
+```
+
+Once the contract has been deployed, the owner can call initializeMarket() after approving the proposerReward amount to be paid to the wallet that resolves the price request. To keep things simple, proposerReward is set to 10e18.
+
+Also observe how priceIdentifier is set to "YES_OR_NO_QUERY".
+
+This function sets up the prediction market by getting the proposer reward and calling _requestOraclePrice. This last function starts the price request in Optimistic Oracle V2 and sets up a number of options that are explained below.
+
+Copy
+```
+function _requestOraclePrice() internal {
+    OptimisticOracleV2Interface optimisticOracle = getOptimisticOracle();
+
+    collateralToken.safeApprove(address(optimisticOracle), proposerReward);
+
+    optimisticOracle.requestPrice(
+        priceIdentifier,
+        requestTimestamp,
+        customAncillaryData,
+        collateralToken,
+        proposerReward
+    );
+
+    // Set the Optimistic oracle liveness for the price request.
+    optimisticOracle.setCustomLiveness(
+        priceIdentifier,
+        requestTimestamp,
+        customAncillaryData,
+        optimisticOracleLivenessTime
+    );
+
+    // Set the Optimistic oracle proposer bond for the price request.
+    optimisticOracle.setBond(priceIdentifier, requestTimestamp, customAncillaryData, optimisticOracleProposerBond);
+
+    // Make the request an event-based request.
+    optimisticOracle.setEventBased(priceIdentifier, requestTimestamp, customAncillaryData);
+
+    // Enable the priceDisputed and priceSettled callback
+    optimisticOracle.setCallbacks(priceIdentifier, requestTimestamp, customAncillaryData, false, true, true);
+
+    priceRequested = true;
+}
+```
+
+_requestOraclePrice is in charge of initializing the price request in the Optimistic Oracle V2 by performing the following actions:
+
+1. Create the price request with the above-mentioned parameters.
+2. Define the custom liveness period that a proposed oracle response must sit through before being accepted as truth.
+3. Specify the bond that the proposer and disputer must post in order to resolve a request.
+4. Set the type of request to Event Based.
+5. Turn on the priceSettled and priceDisputed callbacks so that our contract can use OO callbacks to respond to these kinds of events
+
+#### Long and Short tokens creation and redemption
+Any user can now call the create function with the tokensToCreate parameter to mint the same number of short and long tokens. Having both tokens in the same proportion means being in a neutral position, as is the case when calling create.
+
+Holding only long tokens (by transferring short tokens to another wallet or adding liquidity to an AMM pair), gives exposure to the long position and vice versa.
+
+Copy
+```
+function create(uint256 tokensToCreate) public requestInitialized {
+        collateralToken.safeTransferFrom(msg.sender, address(this), tokensToCreate);
+
+        require(longToken.mint(msg.sender, tokensToCreate));
+        require(shortToken.mint(msg.sender, tokensToCreate));
+
+        emit TokensCreated(msg.sender, tokensToCreate, tokensToCreate);
+    }
+```
+
+At any time a token holder with both tokens in the same proportion can exchange them for collateral with `redeem`.
+
+Copy
+```
+function redeem(uint256 tokensToRedeem) public {
+        require(longToken.burnFrom(msg.sender, tokensToRedeem));
+        require(shortToken.burnFrom(msg.sender, tokensToRedeem));
+
+        collateralToken.safeTransfer(msg.sender, tokensToRedeem);
+
+        emit TokensRedeemed(msg.sender, tokensToRedeem, tokensToRedeem);
+    }
+```
+
+Any long-short token holder can settle tokens for collateral with settle if the oracle has processed the price request.
+
+The returned collateral amount is a function of longTokensToRedeem, shortTokensToRedeem, and settlementPrice.
+
+Copy
+```
+function settle(uint256 longTokensToRedeem, uint256 shortTokensToRedeem)
+        public
+        returns (uint256 collateralReturned)
+    {
+        require(receivedSettlementPrice, "price not yet resolved");
+
+        require(longToken.burnFrom(msg.sender, longTokensToRedeem));
+        require(shortToken.burnFrom(msg.sender, shortTokensToRedeem));
+
+        // settlementPrice is a number between 0 and 1e18. 0 means all collateral goes to short tokens and 1e18 means
+        // all collateral goes to the long token. Total collateral returned is the sum of payouts.
+        uint256 longCollateralRedeemed = (longTokensToRedeem * settlementPrice) / (1e18);
+        uint256 shortCollateralRedeemed = (shortTokensToRedeem * (1e18 - settlementPrice)) / (1e18);
+
+        collateralReturned = longCollateralRedeemed + shortCollateralRedeemed;
+        collateralToken.safeTransfer(msg.sender, collateralReturned);
+
+        emit PositionSettled(msg.sender, collateralReturned, longTokensToRedeem, shortTokensToRedeem);
+    }
+```
+
+#### Price request lifecycle callbacks: priceSettled and priceDisputed
+When the price request we set up above is settled in the Optimistic Oracle V2, the priceSettled function of this contract is invoked.
+
+This function calculates and stores settlementPrice as 0, 0.5, or 1. This number is used in the settle function to calculate the collateral to pay in exchange for long tokens and short tokens.
+
+Copy
+```
+function priceSettled(
+    bytes32 identifier,
+    uint256 timestamp,
+    bytes memory ancillaryData,
+    int256 price
+) external {
+    OptimisticOracleV2Interface optimisticOracle = getOptimisticOracle();
+    require(msg.sender == address(optimisticOracle), "not authorized");
+
+    require(identifier == priceIdentifier, "same identifier");
+    require(keccak256(ancillaryData) == keccak256(customAncillaryData), "same ancillary data");
+
+    // We only want to process the price if it is for the current price request.
+    if (timestamp != requestTimestamp) return;
+
+    // Calculate the value of settlementPrice using either 0, 0.5e18, or 1e18 as the expiryPrice.
+    if (price >= 1e18) {
+        settlementPrice = 1e18;
+    } else if (price == 5e17) {
+        settlementPrice = 5e17;
+    } else {
+        settlementPrice = 0;
+    }
+
+    receivedSettlementPrice = true;
+}
+```
+
+In the same way, this contract's priceDisputed function is called when a price request is disputed. This function re-starts the same price request with the bond amount that was given back to the requester, which in our case is the EventBasedPredictionMarket.
+
+Copy
+```
+function priceDisputed(
+    bytes32 identifier,
+    uint256 timestamp,
+    bytes memory ancillaryData,
+    uint256 refund
+) external {
+    OptimisticOracleV2Interface optimisticOracle = getOptimisticOracle();
+    require(msg.sender == address(optimisticOracle), "not authorized");
+
+    requestTimestamp = getCurrentTime();
+    require(timestamp <= requestTimestamp, "different timestamps");
+    require(identifier == priceIdentifier, "same identifier");
+    require(keccak256(ancillaryData) == keccak256(customAncillaryData), "same ancillary data");
+    require(refund == proposerReward, "same proposerReward amount");
+
+    _requestOraclePrice();
+}
+```
+
+#### Tests
+To execute the EventBasedPredictionMarket tests, run:
+
+Copy
+```
+yarn test test/EventBasedPredictionMarket/*
+```
+
+#### Deployment
+Before deploying the contract check/edit the default arguments defined in the deployment script.
+
+To deploy EventBasedPredictionMarket in Görli network, run:
+
+Copy
+```
+NODE_URL_5=YOUR_GOERLI_NODE MNEMONIC=YOUR_MNEMONIC yarn hardhat deploy --network goerli --tags EventBasedPredictionMarket
+```
+
+Optionally, you can verify the deployed contract on Etherscan:
+
+Copy
+```
+ETHERSCAN_API_KEY=YOUR_API_KEY yarn hardhat etherscan-verify --network goerli --license AGPL-3.0 --force-license --solc-input
+```
+
+[PreviousDeposit Box](/developers/optimistic-oracle/solidity-examples)[NextInsurance Claim Arbitration](/developers/optimistic-oracle/in-depth-tutorial-insurance-claims-arbitration)Last updated 1 month ago
+
+Was this helpful?
+
+================================================================================
+
+# Insurance Claim Arbitration
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle/in-depth-tutorial-insurance-claims-arbitration
+Extraction Method: playwright
+Components: code_block(35)
+
+1. Developers
+2. Optimistic Oracle v2
+
+# Insurance Claim Arbitration
+Using the Optimistic Oracle to allow for verification of insurance claims
+
+$This section covers the insurance claims arbitration contract, which is available in the developer's quick-start repo. This tutorial shows an example of how insurance claims can be resolved and settled through the Optimistic Oracle V2 contract.
+
+You will find out how to test and deploy this smart contract and how it integrates with the Optimistic Oracle.
+
+### Insurance Arbitrator Contract
+This smart contract allows insurers to issue insurance policies by depositing the insured amount, designating the insured beneficiary, and describing the insured event.
+
+Anyone can submit a claim that the insured event has occurred at any time. Insurance Arbitrators resolve the claim through the Optimistic Oracle by passing a question with a description of the insured event in ancillary data using the YES_OR_NO_QUERY price identifier specified in UMIP-107.
+
+If the claim is confirmed and settled through the Optimistic Oracle, this contract automatically pays out insurance coverage to the beneficiary. If the claim is rejected, the policy continues to be active and ready for subsequent claim attempts.
+
+### Development environment and tests
+
+#### Clone repository and Install dependencies
+Clone the UMA dev-quickstart repository and install the dependencies. To install dependencies, you will need to install the long-term support version of nodejs, currently Nodejs v16, and yarn. You can then install dependencies by running yarn with no arguments:
+
+Copy
+```
+git clone git@github.com:UMAprotocol/dev-quickstart.git
+cd dev-quickstart
+yarn
+```
+
+#### Compiling your contracts
+We will need to run the following command to compile the contracts and make the Typescript interfaces so that they are easy to work with:
+
+Copy
+```
+yarn hardhat compile
+```
+
+### Contract implementation
+The contract discussed in this tutorial can be found at dev-quickstart/contracts/InsuranceArbitrator.sol (here) within the repo.
+
+#### Contract creation and initialization
+_finder parameter in the constructor points the Insurance Arbitrator to the Finder contract that stores the addresses of the rest of the UMA contracts. The Finder address can be fetched from the relevant networks file, if you are on a live network, or you can provide your own Finder instance if deploying UMA protocol in your own sandboxed testing environment.
+
+_currency parameter in the constructor identifies the token used for settlement of insurance claims, as well as the bond currency for proposals and disputes. This token should be approved as whitelisted UMA collateral. Please check Approved Collateral Types for production networks or call getWhitelist() on the Address Whitelist contract for any of the test networks.
+
+Alternatively, you can approve a new token address with addToWhitelist method in the Address Whitelist contract if working in a sandboxed UMA environment.
+
+_timer is used only when running unit tests locally to simulate the advancement of time. For all the public networks (including testnets) the zero address should be used.
+
+Copy
+```
+constructor(
+        FinderInterface _finder,
+        address _currency,
+        address _timer
+    ) Testable(_timerAddress) {
+        finder =_finderAddress;
+        currency = IERC20(_currency);
+        oo = OptimisticOracleV2Interface(finder.getImplementationAddress(OracleInterfaces.OptimisticOracleV2));
+    }
+```
+
+As part of initialization, the oo variable is set to the address of the OptimisticOracleV2 implementation as discovered through getImplementationAddress method in the Finder contract.
+
+#### Issuing insurance
+issueInsurance method allows any insurer to deposit insuredAmount of currency tokens by designating an insurance beneficiary (insuredAddress) and defining the insured event (insuredEvent). Before calling this method, the insurer should have approved this contract to spend the required amount of currency tokens.
+
+Copy
+```
+function issueInsurance(
+        string calldata insuredEvent,
+        address insuredAddress,
+        uint256 insuredAmount
+    ) external returns (bytes32 policyId) ...
+```
+
+Internally, the issued policy is stored in the insurancePolicies mapping using the calculated policyId key that is generated by hashing the current block number with the provided insurance parameters in the internal _getPolicyId function.
+
+After pulling insuredAmount from the caller in the issueInsurance method, the contract emits a PolicyIssued event including the policyId parameter that should be used when claiming insurance.
+
+#### Submitting insurance claim
+Anyone can submit an insurance claim on the issued policy by calling the submitClaim method with the relevant policyId parameter. This method will initiate both a data request and proposal with the Optimistic Oracle. A proposal bond is required, hence the caller should have approved this contract to spend the required amount of currency tokens for the proposal bond.
+
+Copy
+```
+function submitClaim(bytes32 policyId) ...
+```
+
+After checking that the policyId represents a valid unclaimed insurance policy, the contract gets the current timestamp and composes ancillaryData that will be required for making requests and proposals to the Optimistic Oracle:
+
+Copy
+```
+uint256 timestamp = getCurrentTime(); // note that `getCurrentTime` is exported from testable to enable easy time manipulation.
+        bytes memory ancillaryData = abi.encodePacked(ancillaryDataHead, claimedPolicy.insuredEvent, ancillaryDataTail);
+        bytes32 claimId = _getClaimId(timestamp, ancillaryData);
+        insuranceClaims[claimId] = policyId;
+```
+
+The resulting timestamp and ancillaryData parameters are hashed in the internal _getClaimId method that is used as a key when storing the linked policyId in the insuranceClaims mapping. This information will be required when receiving a callback from the Optimistic Oracle.
+
+The concatenated ancillaryData will have a valid question as specified in UMIP-107 for YES_OR_NO_QUERY price identifier.
+
+An Optimistic Oracle data request is initiated without providing any proposer reward since the proposal will be done within the submitClaim method:
+
+Copy
+```
+oo.requestPrice(priceIdentifier, timestamp, ancillaryData, currency, 0);
+```
+
+Before the proposal is made, the Optimistic Oracle allows the requesting contract (this Insurance Arbitrator) to set additional parameters like bonding, liveness, and callback settings. This requires passing the same priceIdentifier, timestamp, and ancillaryData parameters to identify the request.
+
+Total bond to be pulled from the claim initiator consists of the Optimistic Oracle proposer bond and final fee for the relevant currency token. This contract sets the proposer bond as a fixed percentage (constant oracleBondPercentage) from insuredAmount. When calling the setBond method, the Optimistic Oracle calculates and returns the total bond that would be pulled when making the proposal:
+
+Copy
+```
+uint256 proposerBond = (claimedPolicy.insuredAmount * oracleBondPercentage) / 1e18;
+        uint256 totalBond = oo.setBond(priceIdentifier, timestamp, ancillaryData, proposerBond);
+```
+
+Optimistic Oracle liveness is set by calling the setCustomLiveness method. This contract uses 24 hours so that verifiers have sufficient time to check the claim, but one can adjust the optimisticOracleLivenessTime constant for testing. (You probably don't want to wait a full day to resolve your test requests!)
+
+Copy
+```
+oo.setCustomLiveness(priceIdentifier, timestamp, ancillaryData, optimisticOracleLivenessTime);
+```
+
+In contrast to earlier versions, the Optimistic Oracle V2 by default does not use callbacks and requesting contracts have to explicitly subscribe to them if intending to perform any logic when a data request has changed state. Here, in calling setCallbacks, this contract only subscribes to a callback for settlement, as implemented in the priceSettled method. (Note: Subscribing to any other callbacks that are not implemented in the requesting contract would make data requests unresolvable.)
+
+Copy
+```
+oo.setCallbacks(priceIdentifier, timestamp, ancillaryData, false, false, true);
+```
+
+After totalBond amount of currency token is pulled from the claim initiator and approved to be taken by Optimistic Oracle, this contract proposes 1e18 representing an answer of YES to the raised question. Requesting and proposing affirmative answers atomically allows us to reduce the number of steps taken by end users and it is most likely expected that the insured beneficiary would be initiating the claim.
+
+Copy
+```
+oo.proposePriceFor(msg.sender, address(this), priceIdentifier, timestamp, ancillaryData, int256(1e18));
+```
+
+#### Disputing insurance claim
+For the sake of simplicity this contract does not implement a dispute method, but the disputer can dispute the submitted claim directly through Optimistic Oracle before the liveness passes by calling its disputePrice method:
+
+Copy
+```
+function disputePrice(
+        address requester,
+        bytes32 identifier,
+        uint256 timestamp,
+        bytes memory ancillaryData
+    ) ...
+```
+
+The disputer should pass the address of this Insurance Arbitrator contract as requester and all the other parameters from the original request when the claim was initiated as emitted by the Optimistic Oracle in its RequestPrice event.
+
+If the claim is disputed, the request is escalated to the UMA DVM and it can be settled only after UMA voters have resolved it. To learn more about the DVM, see the docs section on the DVM: how does UMA's DVM work.
+
+#### Settling insurance claim
+Similar to disputes, claim settlement should be initiated through the Optimistic Oracle contract by calling its settle method with the same parameters:
+
+Copy
+```
+function settle(
+        address requester,
+        bytes32 identifier,
+        uint256 timestamp,
+        bytes memory ancillaryData
+    ) ...
+```
+
+In case the liveness has expired or a dispute has been resolved by the UMA DVM, this call would initiate a priceSettled callback in the Insurance Arbitrator contract:
+
+Copy
+```
+function priceSettled(
+        bytes32, // identifier passed by Optimistic Oracle, but not used here as it is always the same.
+        uint256 timestamp,
+        bytes memory ancillaryData,
+        int256 price
+    ) ...
+```
+
+Based on the received callback parameters, this contract can identify the relevant claimId that is used to get the stored insurance policy:
+
+Copy
+```
+bytes32 claimId = _getClaimId(timestamp, ancillaryData);
+```
+
+Importantly, all callbacks should be restricted to accept calls only from the Optimistic Oracle to avoid someone spoofing a resolved answer:
+
+Copy
+```
+require(address(oo) == msg.sender, "Unauthorized callback");
+```
+
+Depending on the resolved answer, this contract would either pay out the insured beneficiary and delete the insurance (in case of 1e18 representing the answer YES, the insurance claim was valid) or reject the payout and re-open the policy for any subsequent claims:
+
+Copy
+```
+// Deletes insurance policy and transfers claim amount if the claim was confirmed.
+        if (price == 1e18) {
+            delete insurancePolicies[policyId];
+            currency.safeTransfer(claimedPolicy.insuredAddress, claimedPolicy.insuredAmount);
+
+            emit ClaimAccepted(claimId, policyId);
+            // Otherwise just reset the flag so that repeated claims can be made.
+        } else {
+            insurancePolicies[policyId].claimInitiated = false;
+
+            emit ClaimRejected(claimId, policyId);
+        }
+```
+
+### Tests and deployment
+All the unit tests covering the functionality described above are available here. To execute all of them, run:
+
+Copy
+```
+yarn test test/InsuranceArbitrator/*
+```
+
+Before deploying the contract check the comments on available environment variables in the deployment script.
+
+In the case of the Görli testnet, the defaults would use the Finder instance that references the Mock Oracle implementation for resolving DVM requests. This exposes a pushPrice method to be used for simulating a resolved answer in case of disputed proposals. Also, the default Görli deployment would use the already whitelisted TestnetERC20 currency that can be minted by anyone using its allocateTo method.
+
+To deploy the Insurance Arbitrator contract on Görli, run:
+
+Copy
+```
+NODE_URL_5=YOUR_GOERLI_NODE MNEMONIC=YOUR_MNEMONIC yarn hardhat deploy --network goerli --tags InsuranceArbitrator
+```
+
+Optionally you can verify the deployed contract on Etherscan:
+
+Copy
+```
+ETHERSCAN_API_KEY=YOUR_API_KEY yarn hardhat etherscan-verify --network goerli --license AGPL-3.0 --force-license --solc-input
+```
+
+### Interacting with deployed contract
+The following section provide instructions on how to interact with the deployed contract from the Hardhat console, though one can also use it for guidance for interacting through another interface (e.g. Remix or Etherscan).
+
+Start Hardhat console with:
+
+Copy
+```
+NODE_URL_5=YOUR_GOERLI_NODE MNEMONIC=YOUR_MNEMONIC yarn hardhat console --network goerli
+```
+
+#### Initial setup
+From the Hardhat console, start by adding the required getAbi dependency for interacting with UMA contracts and use the first two accounts as insurer and insured beneficiary:
+
+Copy
+```
+const { getAbi } = require("@uma/contracts-node");
+const [insurer, insured] = await ethers.getSigners();
+```
+
+Grab the deployed Insurance Arbitrator contract:
+
+Copy
+```
+const insuranceArbitratorDeployment = await deployments.get("InsuranceArbitrator");
+const insuranceArbitrator = new ethers.Contract(
+	insuranceArbitratorDeployment.address,
+	insuranceArbitratorDeployment.abi,
+	ethers.provider
+);
+```
+
+#### Issue insurance
+Assuming TestnetERC20 was used as currency when deploying, mint the required insurance amount (e.g. 10,000 TEST tokens) and approve the Insurance Arbitrator to pull them:
+
+Copy
+```
+const insuredAmount = ethers.utils.parseEther("10000");
+const currency = new ethers.Contract(await insuranceArbitrator.currency(), getAbi("TestnetERC20"), ethers.provider);
+await (await currency.connect(insurer).allocateTo(insurer.address, insuredAmount)).wait();
+await (await currency.connect(insurer).approve(insuranceArbitrator.address, insuredAmount)).wait();
+```
+
+Issue the insurance policy and grab the resulting policyId from the emitted PolicyIssued event:
+
+Copy
+```
+const issueReceipt = await (await insuranceArbitrator.connect(insurer).issueInsurance(
+	"Bad things have happened",
+	insured.address,
+	insuredAmount
+)).wait();
+const policyId = (await insuranceArbitrator.queryFilter(
+	"PolicyIssued",
+	issueReceipt.blockNumber,
+	issueReceipt.blockNumber
+))[0].args.policyId;
+```
+
+#### Submit insurance claim
+First calculate the expected proposer bond:
+
+Copy
+```
+const proposerBond = insuredAmount.mul(await insuranceArbitrator.oracleBondPercentage()).div(ethers.utils.parseEther("1"));
+```
+
+Fetch the expected final fee from the Store contract (which is discovered through the Finder):
+
+Copy
+```
+const finder = new ethers.Contract(await insuranceArbitrator.finder(), getAbi("Finder"), ethers.provider);
+const store = new ethers.Contract(await finder.getImplementationAddress(
+	ethers.utils.formatBytes32String("Store")),
+	getAbi("Store"),
+	ethers.provider);
+const finalFee = (await store.computeFinalFee(currency.address)).rawValue;
+```
+
+Calculate the expected total bond and provide funding/approval for the insured claimant:
+
+Copy
+```
+const totalBond = proposerBond.add(finalFee);
+await (await currency.connect(insured).allocateTo(insured.address, totalBond)).wait();
+await (await currency.connect(insured).approve(insuranceArbitrator.address, totalBond)).wait();
+```
+
+Now initiate the insurance claim and grab request details from the RequestPrice event emitted by the Optimistic Oracle:
+
+Copy
+```
+const oo = new ethers.Contract(await insuranceArbitrator.oo(), getAbi("OptimisticOracleV2"), ethers.provider);
+const claimReceipt = await (await insuranceArbitrator.connect(insured).submitClaim(policyId)).wait();
+const request = (await oo.queryFilter("RequestPrice", claimReceipt.blockNumber, claimReceipt.blockNumber))[0].args;
+```
+
+#### Dispute insurance claim
+Before liveness passes, the insurer can dispute the claim through the Optimistic Oracle. First, they must fund and approve with the same bonding amount:
+
+Copy
+```
+await (await currency.connect(insurer).allocateTo(insurer.address, totalBond)).wait();
+await (await currency.connect(insurer).approve(oo.address, totalBond)).wait();
+```
+
+If you are on a testnet like Göerli, in order to simulate UMA voting on a testnet, you can use the Mock Oracle:
+
+Copy
+```
+const mockOracle = new ethers.Contract(await finder.getImplementationAddress(
+	ethers.utils.formatBytes32String("Oracle")),
+	getAbi("MockOracleAncillary"),
+	ethers.provider);
+```
+
+Now initiate the dispute and grab the vote request details from the PriceRequestAdded event emitted by the Mock Oracle:
+
+Copy
+```
+const disputeReceipt = await (await oo.connect(insurer).disputePrice(
+	request.requester,
+	request.identifier,
+	request.timestamp,
+	request.ancillaryData
+)).wait();
+const voteRequest = (await mockOracle.queryFilter(
+	"PriceRequestAdded",
+	disputeReceipt.blockNumber,
+	disputeReceipt.blockNumber
+))[0].args;
+```
+
+#### Settle insurance claim
+Before settling the claim, we can take a look at the vote request as seen by UMA voters:
+
+Copy
+```
+console.log("identifier:", ethers.utils.parseBytes32String(voteRequest.identifier));
+console.log("time:", Number(voteRequest.time));
+console.log("ancillaryData:", ethers.utils.toUtf8String(voteRequest.ancillaryData));
+```
+
+The ancillaryData should start with q:"Had the following insured event occurred as of request timestamp: Bad things have happened?". It is then followed by the ooRequester key with our Insurance Arbitrator address in its value.
+
+In order to simulate YES as the resolved answer we would pass 1e18 as the price parameter in the Mock Oracle pushPrice method:
+
+Copy
+```
+await (await mockOracle.connect(insured).pushPrice(
+	voteRequest.identifier,
+	voteRequest.time,
+	voteRequest.ancillaryData,
+	ethers.utils.parseEther("1")
+)).wait();
+```
+
+Now we can settle the request through the Optimistic Oracle and observe the emitted ClaimAccepted from our Insurance Arbitrator contract:
+
+Copy
+```
+const settleReceipt = await (await oo.connect(insured).settle(
+	request.requester,
+	request.identifier,
+	request.timestamp,
+	request.ancillaryData
+)).wait();
+const claimSettlementEvent = (await insuranceArbitrator.queryFilter(
+	"ClaimAccepted",
+	settleReceipt.blockNumber,
+	settleReceipt.blockNumber
+))[0];
+console.log(claimSettlementEvent);
+```
+
+The above settlement transaction should also transfer insuredAmount tokens to the insured beneficiary as well as return the proposer bond to the claim initiator.
+
+Alternatively, if 0 value was resolved, the settlement transaction should emit the ClaimRejected event without paying out the insuredAmount and returning the bond to the disputer, along with half of the proposer's bond.
+
+/$[PreviousEvent-Based Prediction Market](/developers/optimistic-oracle/in-depth-tutorial-event-based-prediction-market)[NextOptimistic Oracle v3](/developers/optimistic-oracle-v3)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Optimistic Oracle v3
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle-v3
+Extraction Method: playwright
+
+1. Developers
+
+# Optimistic Oracle v3
+$This section showcases different design patterns for building contracts that integrate with the UMA Optimistic Oracle v3. These include:
+
+• A quick start tutorial showcasing the simplest possible OOv3 integration contract.
+• Building example contracts:Prediction marketInsurance contractA generic data assertion framework
+• A description of Escalation Managers and how they can be used.
+• Deploying sandboxed oracle environment for testing the dispute flow.
+
+/$[PreviousInsurance Claim Arbitration](/developers/optimistic-oracle/in-depth-tutorial-insurance-claims-arbitration)[NextQuick start](/developers/optimistic-oracle-v3/quick-start)Last updated 1 year ago
+
+Was this helpful?
+
+================================================================================
+
+# Quick start
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle-v3/quick-start
+Extraction Method: playwright
+
+1. Developers
+2. Optimistic Oracle v3
+
+# Quick start
+0 to 1 integration with the Optimistic Oracle V3.
+
+$The primary integration point into the UMA ecosystem is the Optimistic Oracle V3 (OOV3). The OOV3 is an oracle for arbitrary off-chain data which leverages an interactive escalation game between asserters and disputers and is secured by economic incentives. It differs from the Optimistic Oracle V2 (getting started can be found here) by being easier to reason about and simpler in integration points.
+
+This getting started tutorial will show you how to go from 0 to 1 with the OOV3 by executing the simplest possible assertion flow. Later in the docs you can find more information on how the OOV3 works and dig deeper into its mechanism and more sophisticated code examples.
+
+### A minimum viable OOV3 integration
+The OOV3 works by making a truth claim about the world, stating that something has happened or is true. Once asserted, the assertion enters a challenge period wherein someone can disagree with the assertion, by disputing it. If no one disputes it during the challenge window the statement is taken as true. If disputed, the outcome is arbitrated using the UMA DVM (more info on how this works here).
+
+In this tutorial you will be working through a simple smart contract that asserts the following truth: Statement: Argentina won the 2022 Fifa world cup in Qatar.
+
+Once through the challenge window, you will use the assertion in your resolution contract. This shows the full non-dispute lifecycle of an OOV3 data assertion. It will give you the basic intuition as to how the Optimistic Asserter works without much overhead and is a great starting point before digging deeper.  Let's get started!
+
+### Prerequisites
+To complete this tutorial you will need:
+
+1. Metamask installed in a Chromium based browser (such as Google Chrome) If you don't have it already, you can get Metamask here.
+2. A wallet set up in Metamask.
+3. Görli test ETH to send test transactions. You can get GETH from Alchemy's faucet.
+
+### Asserting a truth
+First, we will work through the basic flow for asserting a truth to the oracle. In this example, we are making a statement about the outcome of a sports event, but the statement could be much more complex; it could power any kind of smart contract system requiring data.
+
+The contract used in this tutorial is meant to be a simple data assertion flow. The contract exposes a simple assertTruth function which asserts the truth to the OA about the outcome of the world cup.
+
+1. Go to this example contract on Remix. This gives you the minimum assertion flow. Read the contract and the comments listed within.
+2. In the far left hand menu, click the link to deploy and run transactions (which looks like the Ethereum logo and a right arrow).
+3. In the "Environment" dropdown, choose "Injected Provider," and connect to your wallet. Make sure you are connected to Görli within your metamask wallet, that has Görli test ETH! You don't want to deploy to a real network and spend real gas, and the Görli Optimistic Oracle address hardcoded into the contract will not work on other networks.
+4. Under the "Contract" dropdown, select OOV3_GettingStarted.
+5. Click "Deploy" and confirm the transaction with your wallet.
+6. You should now see the OOV3_GettingStarted contract under "Deployed Contracts". Clicking the dropdown carrot will reveal buttons for each of the functions in the contract.
+7. Click assertTruth to request the data specified in the contract's ancillary data, asserting the truth about the outcome of the Fifa world cup. This will submit a data assertion to the Optimistic Asserter and the assertion will enter the challenge period.
+
+What we've done in the above steps is: a) deploy a smart contract and b) submit a "data assertion" to the Optimistic Oracle V3 through the call to the Optimistic Oracle V3's assertTruthWithDefaults function. Now, the assertion has entered the challenge window and can be disputed by someone who disagrees with the assertion. If you click the getAssertion you can see some of the fields that are associated with the assertion. For more details on what these fields mean you can look at the OOV3 interface here.
+
+The default liveness for an assertion is 120 seconds (2 minutes). Wait this time before going to the next step.
+
+### Settling the assertion
+Once the assertion has settled, and assuming no one has disputed it, we can settle it! Do the following:
+
+1. Click settleAndGetAssertionResult in remix. This will send a transaction to settle the assertion and return the settlement value.
+2. Wait for the transaction to mine.
+3. Once mined you can expand the transaction output block inline with the green tick arrow. If you scroll down here you can find some information about the assertion, such as the settlement value (which should be true as it was not disputed).
+
+1. Now, you can call getAssertion and getAssertionResult from remix and see the outputs. getAssertion has changed such the settled value is true and getAssertionResult now returns true as the assertion was deemed valid as it was not disputed.
+
+### Next Steps
+Hopefully you got a basic understanding of the Optimistic Oracle V3 request flow from this getting started guide. Note that this kind of example would not really work on mainnet as: a) there were no bonds for the asserter (and therefore no rewards for disputers) b) the challenge window was too short. The Optimistic Oracle V3 works due to economic incentives between the asserter and disputers, which was absent in this example to keep things simple. For some incentive compatible examples check out some of the example tutorials where we walk through more details on the functions discussed in this guide. Those can be found here.
+
+/$[PreviousOptimistic Oracle v3](/developers/optimistic-oracle-v3)[NextData Asserter](/developers/optimistic-oracle-v3/data-asserter)Last updated 1 month ago
+
+Was this helpful?
+
+================================================================================
+
+# Data Asserter
+
+Source: https://docs.uma.xyz/developers/optimistic-oracle-v3/data-asserter
+Extraction Method: playwright
+Components: code_block(26)
+
+1. Developers
+2. Optimistic Oracle v3
+
+# Data Asserter
+Using the Optimistic Oracle V3 to assert arbitrary off-chain data on-chain.
+
+$This section covers the Data Asserter contract, which is available in the Optimistic Oracle V3 quick-start repo. This tutorial shows an example of how to build an arbitrary data asserter contract, using the UMA Optimistic Oracle V3 (OOV3) contract. This enables you to assert to the correctness of some off-chain process and store the output on-chain. This tutorial acts as a starting point to show how the OOV3 can be flexibility used in a sample integration.
+
+### Data Asserter
+This smart contract allows data providers to assert the correctness of a data point, within any arbitrary data set, and bring the result on-chain. This contract is designed to be maximally open ended, enabling any kind of data to be asserted. For example, and for illustrative purposes of this tutorial, we will assert weather data on-chain. Note, though, that this kind of assertion flow and the associated OOV3 integration could build a wide range of assertions with arbitrary complexity. For example you could use the same structure to bring on-chain complex data associated with Beacon chain validator set to build a Liquid staking derivative, enable complex off-chain computation with on-chain outputs or anything that has a defined deterministic input output relationship.
+
+Anyone can assert a data point against the Data Asserter contract, with a known dataId and datapoint. Independent 3rd parties can then verify the correctness of this data against the dataId.
+
+For our example we will be asserting the output of a very simple numerical computation: 69+420. This is meant to show the basic idea without overcomplicating the off-chain part. Note, though, that the dataId prop used here could represent any kind of unique data identifier (a row in a database table, a validator address or a complex structure used to associate any kind of data to a given value.
+
+### Development environment
+This project uses forge as the Ethereum testing framework. You will also need to install Foundry, refer to Foundry installation documentation if you don’t have it already.
+
+You will also need git for cloning the repository, as well as bash shell and jq tool in order to parse transaction outputs when interacting with deployed contracts.
+
+Clone the UMA Optimist

@@ -1,0 +1,1198 @@
+{
+  "metadata": {
+    "platform": "gitbook",
+    "confidence": 0.8,
+    "extraction_method": "playwright",
+    "component_types": [
+      "code_block"
+    ],
+    "completeness_score": 0.98,
+    "scraping_duration": 46.09,
+    "timestamp": "2025-06-30 09:14:48",
+    "source_url": "https://docs.ambient.finance",
+    "total_pages": 45,
+    "successful_pages": 44,
+    "failed_pages": 1
+  },
+  "navigation": {
+    "structure": [
+      {
+        "title": "Introduction to Ambient",
+        "url": "https://docs.ambient.finance",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Account Abstraction",
+        "url": "https://docs.ambient.finance/concepts/account-abstraction",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "AMMs",
+        "url": "https://docs.ambient.finance/concepts/amms",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Concentrated Liquidity",
+        "url": "https://docs.ambient.finance/concepts/concentrated-liquidity",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Governance & Policy",
+        "url": "https://docs.ambient.finance/concepts/governance-and-policy",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Knockout Liquidity",
+        "url": "https://docs.ambient.finance/concepts/knockout-liquidity",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Permissioned Pools",
+        "url": "https://docs.ambient.finance/concepts/permissioned-pools",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Surplus Collateral",
+        "url": "https://docs.ambient.finance/concepts/surplus-collateral",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Deployed Contracts",
+        "url": "https://docs.ambient.finance/developers/deployed-contracts",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "DEX Contract Interface",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Flat LP Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/flat-lp-calls",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Knockout LP Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/knockout-lp-calls",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Long Form Orders",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/long-form-orders",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Pool Initialization",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/pool-initialization",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Relayer Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/relayer-calls",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Router Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/router-calls",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Surplus Collateral",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/surplus-collateral",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Swaps",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Hot Path Swap Migration",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps/hot-path-swap-migration",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Directly Calling CrocSwapDex",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps/hot-path-swap-migration/directly-calling-crocswapdex",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "External Swap Router",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps/hot-path-swap-migration/external-swap-router",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "userCmd Callpaths",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/usercmd-callpaths",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Libraries and APIs",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Indexer API",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis/indexer-api",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "SDK",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis/sdk",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Subgraph",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis/subgraph",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Logs and Queries",
+        "url": "https://docs.ambient.finance/developers/logs-and-queries",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Query Contracts",
+        "url": "https://docs.ambient.finance/developers/query-contracts",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "CrocImpact Contract",
+        "url": "https://docs.ambient.finance/developers/query-contracts/crocimpact-contract",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "CrocQuery Contract",
+        "url": "https://docs.ambient.finance/developers/query-contracts/crocquery-contract",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Token Transfers",
+        "url": "https://docs.ambient.finance/developers/token-transfers",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Type Conventions",
+        "url": "https://docs.ambient.finance/developers/type-conventions",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Emergency",
+        "url": "https://docs.ambient.finance/governance-and-policy/emergency",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Ops & Treasury Multisigs",
+        "url": "https://docs.ambient.finance/governance-and-policy/ops-and-treasury-multisigs",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Policy",
+        "url": "https://docs.ambient.finance/governance-and-policy/policy",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Upgrading Code",
+        "url": "https://docs.ambient.finance/governance-and-policy/upgrading-code",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Dynamic Fees",
+        "url": "https://docs.ambient.finance/users/dynamic-fees",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "External Routers",
+        "url": "https://docs.ambient.finance/users/external-routers",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Gasless Transactions",
+        "url": "https://docs.ambient.finance/users/gasless-transactions",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Initializing Pools",
+        "url": "https://docs.ambient.finance/users/initializing-pools",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Knockout Positions",
+        "url": "https://docs.ambient.finance/users/knockout-positions",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "LP Positions",
+        "url": "https://docs.ambient.finance/users/lp-positions",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Surplus Collateral",
+        "url": "https://docs.ambient.finance/users/surplus-collateral",
+        "level": 0,
+        "children": []
+      },
+      {
+        "title": "Swaps",
+        "url": "https://docs.ambient.finance/users/swaps",
+        "level": 0,
+        "children": []
+      }
+    ],
+    "total_pages": 44,
+    "discovery_method": "multi_strategy"
+  },
+  "content": {
+    "pages": [
+      {
+        "title": "Introduction to Ambient",
+        "url": "https://docs.ambient.finance",
+        "level": 0,
+        "components": [],
+        "raw_content": "# Introduction to Ambient\n$Ambient (formerly CrocSwap) is a decentralized exchange (DEX) protocol that allows for two-sided AMMs combining concentrated and ambient constant-product liquidity on any arbitrary pair of blockchain assets.\n\nAmbient runs the entire DEX inside a single smart contract, where individual AMM pools are lightweight data structures instead of separate smart contracts. This and other design decisions makes Ambient the most efficient Ethereum-based DEX in existence.\n\nA hosted version of the Ambient frontend is available here\n\n## Advantages\nAmbient is developed as an entirely new codebase with best engineering practices and innovative smart contract architecture choices in mind. This gives it a number of core advantages over competing DEXs:\n\n• Substantial gas savings compared to other leading DEXs\n• Combines concentrated (i.e. \"UniV3 style\"), ambient (i.e. \"UniV2 style\"), and knockout liquidity (behaves like limit orders which atomically fill and lock in a position in a single direction) within the same pool all on a single liquidity curve.\n• Dynamically adjusted pool fees, maximizing LP returns relative to market conditions and demand for liquidity.\n• Fees accumulated by concentrated LP positions auto re-invest back into the pool as ambient liquidity. Users earn compounded even without manually harvesting positions.\n• JIT (just-in-time) liquidity attacks are prevented through the use of minimum TTL parameters on concentrated liquidity positions. Ordinary LP positions therefore earn higher fees.\n• Ability for users to pre-fund tokens at the DEX in the form of \"surplus collateral\". Much higher efficiency for active traders by deferring token transfers to net settlement.\n• \"Gasless\" transactions, where the user pays in the swapped token instead gas, through EIP-712 off-chain standard.\n• Unique support for \"permissioned pool\" primitive where the ability to govern and restrict a pool can be offloaded to general purpose smart contract oracles running inside or outside the protocol.\n\n/$[NextAMMs](/concepts/amms)Last updated 10 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "AMMs",
+        "url": "https://docs.ambient.finance/concepts/amms",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Concepts\n\n# AMMs\n$Liquidity in Ambient is provided through an automated market maker (AMM) mechanism. Unlike traditional limit order books (LOBs) liquidity is not provided by individual orders, but an aggregate pool of liquidity with capital provided by liquidity providers (LPs).\n\nEach liquidity pool in Ambient represents a two-sided market between a pair of fungible assets or tokens. At any given time, each pool has a single exchange rate determined by the ratio of virtual reserves committed to the pool. End users can swap one token in this pair for the other based on a deterministic formula.\n\nAmbient pools use a constant product market maker (CPMM) algorithm. The product of the two sides of the virtual reserves will stay constant regardless of the size or direction of the swap. (Excepting fees and collected and concentrated liquidity bumps.) When a swapper sends a quantity of base token to the pool, the pool returns a quantity of quote tokens based on this constant product relationship. Hence the pool's exchange rate will move to raise the exchange rate of quote tokens relative to base tokens.\n\nThis mechanism balances supply and demand by re-adjusting prices proportional to the size and direction of swaps. Because of this swappers do not receive the instantaneous exchange rate, but a slightly worse price depending how large their trade is relative to the liquidity in the pool. This difference is called price impact.\n\nIn addition swappers pay a liquidity fee proportional to the amount of notional they traded. Liquidity fees are re-distributed to LPs based on their pro-rata contribution to active liquidity in the pool. The fee rate varies based on the specific pool and may be adjusted depending on market conditions, but is typically in the range of 0-1%.\n\n/$[PreviousIntroduction to Ambient](/)[NextConcentrated Liquidity](/concepts/concentrated-liquidity)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Concentrated Liquidity",
+        "url": "https://docs.ambient.finance/concepts/concentrated-liquidity",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Concepts\n\n# Concentrated Liquidity\n$Concentrated liquidity allows a user to provide liquidity within an arbitrary pre-defined price range on a single AMM curve. This contrasts with ambient liquidity, where the liquidity remains active across all possible prices from zero to infinity.\n\nThe advantage of concentrated liquidity is primarily capital efficiency. The LP only has to commit collateral to support a restricted range of liquidity. For example a stablecoin pair that trades between $0.99-$1.01, it requires significantly less capital to provide concentrated liquidity in this range.\n\nThe downside of concentrated liquidity is that the position no longer accumulated fees if the curve price moves outside the range of the order. Therefore the concentrated LP either has to size their price range wisely, or periodically \"rebalance\" their order to move it back into range.\n\nAmbient also supports native ambient liquidity, which is distinct from \"full-range concentrated liquidity\". The first advantage is that instead of accumulating fees in a separate side-pocket, fees accumulated by ambient LP positions auto-compound back into the original position without any manual management. The second advantage is that minting and burning ambient LP positions requires significantly lower gas costs. The third is that all ambient LP positions on a given curve are naturally fungible and can be easily wrapped into \"LP tokens\".\n\n/$[PreviousAMMs](/concepts/amms)[NextKnockout Liquidity](/concepts/knockout-liquidity)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Knockout Liquidity",
+        "url": "https://docs.ambient.finance/concepts/knockout-liquidity",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Concepts\n\n# Knockout Liquidity\n$Knockout liquidity behaves identical to range-based concentrated liquidity, except the liquidity is atomically and permanently removed from the AMM curve at any point the curve price moves past the edge of the range. Knockout liquidity can either be set to remove when curve price falls below the bottom of the range (bids) or when curve price rises above the top of the range (asks).\n\nKnockout liquidity behaves somewhat similar to \"non-reversible limit orders\" found in traditional central limit order books. A user who wants to achieve directional execution at better than current market prices, can buy (sell) in the pool by placing a bid (ask) below (above) the current price. As long as the price at one point crosses this point the user's order will be filled. Unlike a vanilla concentrated liquidity range order, even if the price rises back over the fill price, the tokens the user bought will not convert back. Instead the user locks in the direction and price.\n\nFor this reason, knockout liquidity is a useful tool for users who want directional execution, but want to receive more advantageous prices than traditional swaps. A knockout liquidity order offers better prices from 1) waiting for a cheaper price, 2) receiving instead of paying swap fees, 3) avoiding price slippage on the AMM curve. The downside though is that if the curve price never ends up reaching the knockout price, the order may never get filled, and the user will have to cancel and re-adjust.\n\nIn practice knockout liquidity is subject to a few restrictions the user should be aware. First, unlike typical concentrated liquidity, the width of the range order is fixed (at a typically narrow width) for all knockout orders in the entire pool. Second, knockout bids must always be placed below the current curve price and knockout asks above the current curve price. Third, in order to be fully knocked out, the price must move fully through the entire range. It's possible for the order to be \"partially filled\" if the curve moves into the middle of the range. And to convert back if the price moves back out of the range without ever reaching the knockout price.\n\n/$[PreviousConcentrated Liquidity](/concepts/concentrated-liquidity)[NextGovernance & Policy](/concepts/governance-and-policy)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Governance & Policy",
+        "url": "https://docs.ambient.finance/concepts/governance-and-policy",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Concepts\n\n# Governance & Policy\n$Ambient protocol uses a three-layer division of responsibility:\n\nGovernance fills the traditional role of a DAO. It includes full power over the protocol, and is controlled by M-of-N multisigs and timelock resolutions.\n\nPolicy is an intermediate layer that sits between the DAO governance and the DEX contract itself. It can ether directly relay resolutions from the governance layer, or delegate limited administrative control of the DEX to external smart contract policy oracles explicitly installed by DAO governance.\n\nMechanism is the underlying DEX contract itself. CrocSwapDex (the core smart contract holding dex liquidity and positions) is built with tunable parameters that can be dynamically adjusted by external policy oracles. That allows the protocol to improve and experiment with new functionality in a way that's safer and more contained than directly upgrading the underlying DEX smart contract.\n\n/$[PreviousKnockout Liquidity](/concepts/knockout-liquidity)[NextSurplus Collateral](/concepts/surplus-collateral)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Surplus Collateral",
+        "url": "https://docs.ambient.finance/concepts/surplus-collateral",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Concepts\n\n# Surplus Collateral\n$Ambient provides the ability for users to directly deposit tokens in the DEX contract in the form of surplus collateral. Unlike collateral provided to support LP positions, surplus collateral sits idle and is not tied to any specific liquidity pool. At this point surplus collateral provides no yield, and will stay stable at its deposited amount without any rebalancing or loss.\n\nSurplus collateral can be thought of as a form of light-weight working capital, that's significantly more flexible and efficient than the traditional model of holding tokens outside the DEX. In instant settlement mode, a Ambient swap, mint or burn operation will directly pay or collect tokens from the user's wallet.\n\nSurplus collateral allows for debits or credits to be paid to the user's balance held inside the DEX contract. This avoids any token transfer associated with the swap, mint or burn, and instead involves a simple update of a single counter inside the DEX contract. An active trader can consolidate what would otherwise be a large number of token transfers across many trades, into a single net settlement at their convenience.\n\n/$[PreviousGovernance & Policy](/concepts/governance-and-policy)[NextPermissioned Pools](/concepts/permissioned-pools)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Permissioned Pools",
+        "url": "https://docs.ambient.finance/concepts/permissioned-pools",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Concepts\n\n# Permissioned Pools\n$The default pool type in Ambient is a permissionless pool. Permissionless pools allow any user to mint, burn or swap without any restrictions. Permissionless pool types also allow any user to initialize a pool for any arbitrary pair of tokens. Pool types in Ambient are 256-bit values, allowing for an essentially unlimited number of pool types.\n\nPermissioned pools operate with the same underlying AMM mechanics, but every mint, burn, swap and initialize action is gated by an external permission oracle. A permission oracle can be any arbitrary smart contract that implements the interface. The address of a pool's permission oracle is determistically fixed based on the value of the pool index number. Therefore the permission oracle is fixed ahead of time.\n\nPermission oracles may or may not also be set as policy oracles allowing them to dynamically and internally change the parameters (e.g. swap fee, concentrated liquidity tick spacing, etc.) in their own pool.\n\nCurrently permissioned pool types can only be created through protocol governance.\n\n/$[PreviousSurplus Collateral](/concepts/surplus-collateral)[NextAccount Abstraction](/concepts/account-abstraction)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Account Abstraction",
+        "url": "https://docs.ambient.finance/concepts/account-abstraction",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Concepts\n\n# Account Abstraction\n$All operations in the Ambient dex can be undertaken with account abstraction, where a user signs an operation off-chain and a third party relayer executes it on their behalf. Relayers can be made in any arbitrary token from a user's balance. There are multiple reasons why a user would want to do this:\n\n• Avoid the inconvenience of managing transactions\n• Pay an exact cost with easier to manage tokens (like USDC) instead of worrying about calculating gas fees.\n• Save on execution costs by having the relayer bundle their actions with other similar actions to amortize the gas cost.\n• Make a pre-signed transaction and save it for later\n\nThere are two types of account abstraction, one is immediate and the other is conditional. Immediate account abstraction occurs when a user signs an intention and sends it to a relayer with the hope of imminent and unconditional execution.\n\nConditional account abstraction is when a user signs a transaction but prefers for it to be executed only after some condition is met, such as a fixed time delay or a certain market condition such as a stop loss. All intentions in Ambient can be gated with a check to an arbitrary oracle contract with arbitrary calldata. E.g. to implement a stop loss, the intention can be signed with a call to an oracle that checks the Chainlink price has exceeded a given threshold.\n\nIntentions in Ambient use a multi-dimensional nonce system, so unlike Ethereum transactions they can be executed with arbitrary dependence and a user doesn't have to wait for one to finish before the next executes.\n\n/$[PreviousPermissioned Pools](/concepts/permissioned-pools)[NextSwaps](/users/swaps)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Swaps",
+        "url": "https://docs.ambient.finance/users/swaps",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# Swaps\n$The core functionality of Ambient is to allow users to exchange one type of token for another at fair market prices. If liquidity exists for a given pair in the DEX contract, then users will be able to swap between tokens. The frontend web app provides an interface for general-purpose swaps.\n\nIf adequate liquidity exists in a given for the pair, a swap will most likely be executed as a single hop. Single hops incur lower liquidity and gas fees, so are preferred. A multihop swap is when swaps across multiple pools are chained, usually in the case when there's little to no liquidity in any pair between the input and output token. The on-chain contracts take a pre-determined path. Finding a cost efficient price multihop path, or routing. Ambient provides an off-chain API for approximately optimal routing, but alternative clients are free to implement their own routing algorithms based on publicly available on-chain data.\n\nThe intermediate tokens in a multihop swap are those tokens in the middle of the path that are only temporarily held when swapping through a sequence of pairs. Unlike in other AMMs, intermediate tokens in Ambient are never transferred because settlement occurs based on the net debit agains the entire DEX protocol. This reduces both the amount of gas from unnecessary token transfers, as well as taxable/capital events on the intermediate tokens.\n\nIn addition to the input and output tokens, the user defines the following parameters on a per swap basis (with sensible defaults chosen by the front-end app):\n\n• Quantity to swap. This either be a fixed input quantity or fixed output quantity.\n• Slippage. The minimum possible output tokens or maximum possible input tokens the user is willing to accept. Past this point the swap transaction will revert.\n• Settlement. Swaps can either be settled directly with ERC20 tokens or to/from the user's surplus collateral balance at the DEX. A user can mix-and-match, i.e. pay input as ERC20 token transfer and receive output as surplus collateral.\n\n/$[PreviousAccount Abstraction](/concepts/account-abstraction)[NextLP Positions](/users/lp-positions)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "LP Positions",
+        "url": "https://docs.ambient.finance/users/lp-positions",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# LP Positions\n$Users can provide liquidity to Ambient by committing tokens to a specific pool. Liquidity providers (LPs) earn a yield on their capital generated by the swap fees paid into the pool. For receiving these fees, LPs must deal with the fact that the collateral they deposit is not fixed. LP positions continuously rebalance between the two tokens in the pair as swaps arrive in the pool.\n\nThis rebalance imposes a statistical cost on LPs in the form of impermanent loss (IL), which is the difference between the value of the rebalanced position vs. an equivalent static portfolio of the two assets. The larger the price ratio of the assets in the pool moves from the starting price, the larger IL cost the LP experiences.\n\nThere are two types of LP positions supported in Ambient: ambient liquidity and concentrated liquidity. Ambient liquidity is always active at every price point in the pool. This is recommended for users who want easy to manage positions that don't need to be manually managed. It's also recommended for users with smaller amounts of capital, since ambient liquidity has lower gas costs.\n\nConcentrated liquidity is created in a user-determined price range. Concentrated liquidity requires substantially more sophistication and manual management. Concentrated LPs are more capital efficient, generating higher fees for a fixed amount of capital. But this is only true when the current pool price is inside the LP's price range. Out-of-range LPs do not contributed to the active liquidity in the pool, and therefore do not earn any fees for the time they're out-of-range. However even out-of-range LPs suffer from a form of statistical IL. For this reason it is imperative for yield-seeking concentrated LPs to minimize the time their positions spend out of range.\n\n### Minting\nMinting is the process of creating a new LP position or committing additional capital to a pre-existing LP position. Ordinary users can use the frontend web app to mint both concentrated and ambient liquidity\n\nUsers who want to mint an LP position have the following parameters to choose from:\n\n• The token pair to provide liquidity on.\n• Concentrated or ambient liquidity type\n• Lower and upper price range that the LP is active across (concentrated liquidity only)\n• Deposit quantity. Can be fixed in terms of either side of the pair.\n• Maximum slippage.\n• Settlement type. Deposits can be made directly from ERC20 token or from the user's surplus collateral held at the DEX.\n\nAmbient LP position can be minted in the form of ERC20 LP tokens or as native lightweight entries inside the DEX contract. We recommend only using LP tokens when there's a specific need, as native LP positions incur a lower gas cost.\n\n### Managing LP Positions\nUsers can view their existing LP positions through the web frontend\n\nUsers can remove or burn liquidity in an specific position. This removes the liquidity from the pool and pays back the underlying collateral (based on the current pool's price) to the user. The token collateral can either be paid back to the user's wallet or deposited into the user's surplus collateral balance at the DEX.\n\nOut of range positions can be re-positioned back into range with a single transaction. Under the hood this combines a burn, swap, and mint operation into a single transaction.\n\n/$[PreviousSwaps](/users/swaps)[NextSurplus Collateral](/users/surplus-collateral)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Surplus Collateral",
+        "url": "https://docs.ambient.finance/users/surplus-collateral",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# Surplus Collateral\n$Users can directly deposit a static balance of tokens at the DEX contract. Surplus collateral can be used as a form of lightweight working capital with lower overhead and transaction costs than dealing with ERC20 token transfers on every swap, mint and burn operation.\n\nSurplus collateral can either be directly deposited by a user by sending tokens directly to the DEX contract. Or it can be received as the output of a swap, burn or harvest operation. Surplus collateral can either be directly withdrawn, in which case the user receives the underlying tokens back to their wallet. Or it can be paid as the input into a swap or mint operation.\n\nSurplus collateral can also be directly transferred between users.\n\n/$[PreviousLP Positions](/users/lp-positions)[NextDynamic Fees](/users/dynamic-fees)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Dynamic Fees",
+        "url": "https://docs.ambient.finance/users/dynamic-fees",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# Dynamic Fees\n$Unlike traditional AMMs, Ambient allows for dynamic liquidity fees. That involves periodically adjusting the fees in a pool over time to reflect changing market conditions.\n\nSome AMMs support multiple fee tiers across the same pair. Initially Ambient will run with a single pool type with a dynamically adjusted liquidity fee. That assures that all LPs receive the market-optimal fee tier without having to manually move positions between pools.\n\nPool fee tier is titrated by an external policy oracle, which can be continuously update over time without any changes to the underlying DEX smart contract. The general idea is that lower fee tiers tend to out-perform during periods of market calm, as most swappers patiently route to the lowest cost pools. In contrast during periods of high volatility, demand for liquidity runs hot. Swappers will pay high cost to access immediate liquidity when.\n\nThe current fee tier model utilizes the fixed tier Uniswap V3 pools as a guineau pig. The policy oracle snapshots the accumulated returns to in-range liquidity every 60 minutes. The Ambient fee tier for that pair is dynamically toggled to whichever liquidity UniV3 pool is performing best over recent history.\n\n/$[PreviousSurplus Collateral](/users/surplus-collateral)[NextKnockout Positions](/users/knockout-positions)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Knockout Positions",
+        "url": "https://docs.ambient.finance/users/knockout-positions",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# Knockout Positions\n$Knockout LP positions provides an analogous facility for AMMs to reversible limit orders in CLOBs.  At a high level, users can think of knockout LP positions as a way for patient traders to get cheap directional execution. Users can either place bids below the current price, which commit base tokens that convert to quote tokens. Or they can place asks above the current price, which commit ask tokens that convert to base tokens.\n\nKnockout LP positions behave different than traditional concentrated LP positions, once they're fully filled the position has locked in the position at a fixed price. Traditional LP positions are not practical for directional execution, because if/when the price moves back up the tokens the user bought get sold back to the pool.\n\n### Versus Limit Orders\nFrom a high level perspective, users familiar with limit orders can mostly think of knockout LP positions as equivalent. First, unlike limit orders which occupy a single price, knockout LP positions occupy a small range. This range is typically on the order of 0.64% for volatile pairs and 0.01% for stable pairs. Traders with very precise execution targets should be aware.\n\nSecond a knockout order only locks in the position if/when the curve price moves fully through the range order. Once the price moves through the end of the range, the order will be filled and all the base tokens posted to the knockout bid will have fully traded into quote tokens. And vice versa for knockout asks. That makes it possible for a knockout order to be \"partially filled\" if the price is currently in the middle of the range. If the user removes the knockout LP position, they'll receive back both a proportional mixture of the converted tokens and and the remaining unconverted tokens.\n\nThe user should be aware that unlike a true limit order, partial fills in a knockout LP position are reversible. The converted tokens only become non reversible at the point when the order has fully filled, i.e. when the curve price touches the end of the range.\n\nThird, unlike most limit order books, knockout LP positions are not based on a first-in-first-out (FIFO) queue. All in-range liquidity, both knockout and classical, participates equally relative to its pro-rata contribution to aggregate active liquidity. Therefore there is no advantage to \"low-latency\" or layering the book to try to gain preferential execution relative to other.\n\nFourth,  while in range knockout LP positions earn the liquidity fee paid by swappers. This can be thought of as analogous to \"maker rebates\" in a LOB. Like a \"maker rebate\", this earned fee is at least proportional to the notional size of the order times the liquidity fee of the pool. Unlike limit orders, knockout LP positions can earn multiples more than this, depending how lone the curve price stays in range.\n\n### Post-Fill\nAfter a knockout position has been filled, the converted tokens are locked in and the liquidity is no longer active in the curve. To retrieve the token the user must claim the position, which returns the converted tokens and the accumulated liquidity fees. In the protocol this is done by posting a Merkle proof related to the underlying transaction, but the Ambient frontend handles that complexity under the hood.\n\n/$[PreviousDynamic Fees](/users/dynamic-fees)[NextInitializing Pools](/users/initializing-pools)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Initializing Pools",
+        "url": "https://docs.ambient.finance/users/initializing-pools",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# Initializing Pools\n$Any user can initialize a pool for an arbitrary pair of tokens. The user who initializes the pool selects the starting price.\n\nTo prevent spam for pools on non-existent tokens or pools with drastically skewed prices, the user must permanently burn a small but economically meaningless quantity of both tokens in the pool.\n\n/$[PreviousKnockout Positions](/users/knockout-positions)[NextGasless Transactions](/users/gasless-transactions)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Gasless Transactions",
+        "url": "https://docs.ambient.finance/users/gasless-transactions",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# Gasless Transactions\n$All operations inside Ambient can be executed in the form of \"gasless\" transactions. This facility allows the user to sign an EIP-712 message off-chain. The message includes an optional tip for the relayer who actually sends the Ethereum transaction and pays the gas. The action is evaluated as if the user directly called the DEX contract from their own wallet.\n\nThis option allows users to pay for Ambient trades with arbitrary tokens in their wallet or from their DEX positions. The relayer pays for the gas, avoiding the need for the user to keep any Ethereum in their wallet. Both swaps and LP positions can be executed with gasless transactions.\n\nRelayers tips are generally less expensive and easier to pay when paid directly from a user's pre-existing surplus collateral balance. As such we suggest users that heavily utilize this feature to maintain at least a small balance of working collateral at the dex.\n\n/$[PreviousInitializing Pools](/users/initializing-pools)[NextExternal Routers](/users/external-routers)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "External Routers",
+        "url": "https://docs.ambient.finance/users/external-routers",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Users\n\n# External Routers\n$Generally most operations can be carried out by directly interacting with the single DEX contract, obviating the need for the typical router contracts seen in most AMM designs.\n\nHowever Ambient does support the ability for users to approve external contracts to call operations on their behalf. This is useful for cases where a user wants bespoke logic, or wants to use Ambient through another protocol.\n\nUsers can approve an external contract address to call Ambient on their behalf for a fixed or unlimited number of times. Users should be very careful before approving any router contract, as it can execute arbitrary logic, including taking their positions on its own behalf.\n\n/$[PreviousGasless Transactions](/users/gasless-transactions)[NextOps & Treasury Multisigs](/governance-and-policy/ops-and-treasury-multisigs)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Ops & Treasury Multisigs",
+        "url": "https://docs.ambient.finance/governance-and-policy/ops-and-treasury-multisigs",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Governance & Policy\n\n# Ops & Treasury Multisigs\n$Governance of the Ambient protocol is ultimately controlled by the DAO multisigs. There are two primary multisig authorities, ops multisig and treasury multisig.\n\nOps multisig is meant for the day-to-day administration of the protocol. Ops has a restricted set of power, but more flexibility and speed. Ops multisig combines a Gnosis Safe behind a 12 hour timelock. Abilities of the ops multisig include:\n\n• Set and revise pool parameters (e.g. liquidity fees, tick spacing, JIT thresholds, etc.)\n• Initialize new pool type templates\n• Set, turn on or turn off the protocol fee\n• Set the sub-tick size price improvement token size threshold\n• Set the minimum liquidity commitment for newly initialized pool types.\n• Install policy oracle conduits with any power the ops multisig has.\n\nTreasury multisig is reserved for more serious administrative actions. However it requires a higher degree of commitment and longer delay. Treasury multisig combines a Gnosis Safe behind a 5 day timelock. In addition to the standard ops multisig powers, the treasury multisig can also:\n\n• Upgrade the code in the DEX contract\n• Transfer authority of the DEX to a new policy controller contract\n• Collect the accumulated protocol fees in the DEX\n• Forcibly uninstall a policy oracle before its expiry time\n• Forcibly convert a permissioned pool to a permissionless pool (in case of misbehaving permission oracle)\n\n### Treasury Multisig\nTreasury multisig is currently implemented as a 2-of-3 Gnosis Safe behind an OpenZeppelin timelock. The signers on the safe are three independent members of the project\n\n• @0xdoug\n• @miyuki_eto\n• @benwolski\n\nThe timelock is currently set to a delay of 2 days\n\nThe contracts are available here:\n\n• Gnosis Safe - 0xDBD8D583a18C99e7f5191351E6E739AF8e62DaC3\n• Timelock - 0x7237C120FCA2081f1A36AB933B065389174962B7\n\n### Ops Multisig\nOps multisig is currently implemented as a 2-of-3 Gnosis Safe behind an OpenZeppelin timelock. The signers on the safe are three independent members of the project\n\n• @0xdoug\n• @miyuki_eto\n• @benwolski\n\nThe timelock is currently set to a delay of 2 days\n\nThe contracts are available here:\n\n• Gnosis Safe - 0x9fACdcfb3b58D85d0440aF292D64480Ad2503A6e\n• Timelock - 0x41114A13230625A2735FaA7183e528Ed2538cB7b\n\n/$[PreviousExternal Routers](/users/external-routers)[NextPolicy](/governance-and-policy/policy)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Policy",
+        "url": "https://docs.ambient.finance/governance-and-policy/policy",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Governance & Policy\n\n# Policy\n$The policy controller is an intermediate layer that sits between DAO governance and the DEX contract itself. Policy is coordinated by the CrocPolicy smart contract which has direct administrative authority over the DEX contract. Governance decisions are called as resolutions in the policy contract, which directly pass through an arbitrary protocol commands to the DEX contract interface.\n\nProtocol commands can be invoked with or without escalated privilege (sudo mode). Sudo mode is required for all major operations in the CrocSwapDexcontract, including upgrading code, transferring authority to a new controller or disbursing accumulated protocol fees. Only the treasury and emergency multisigs can call protocol commands in sudo mode.\n\nThe policy layer can also delegate a restricted set of administrative controls on the CrocSwapDex contract to external policy oracles. Governance can install a policy conduit which defines a narrow mapping between a fixed address and a narrow subset of protocol commands. The policy oracle can then independently and directly invoke these protocol commands.\n\nThe purpose of a policy oracle is to dynamically extend the base capabilities of the protocol in a modular, safely contained and pre-defined avenue without having to directly upgrade the underlying DEX contract code. An example of a policy oracle is a smart contract that dynamically adjusts the liquidity fee in a pool based on market conditions. This allows governance to offload that responsibility to a deterministic oracle.\n\n/$[PreviousOps & Treasury Multisigs](/governance-and-policy/ops-and-treasury-multisigs)[NextUpgrading Code](/governance-and-policy/upgrading-code)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Upgrading Code",
+        "url": "https://docs.ambient.finance/governance-and-policy/upgrading-code",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Governance & Policy\n\n# Upgrading Code\n$The base layer CrocSwapDex contract is built with an upgradeable architecture. New functionality can be added by installing additional proxy contracts. Broken or sub-optimal functionality can be fixed by re-installing existing proxy contracts. With 65,000 slots for unique proxy contracts, upgradeability is practically unlimited.\n\nHowever since all proxy contracts have full access to the DEX contract's state and funds, introducing new code upgrades is an extremely careful process. Only the fully privileged treasury multisig can upgrade code. And then only after an extensive timelock, which gives all users with funds at the DEX time to carefully evaluate their comfort with the newly introduced code.\n\n/$[PreviousPolicy](/governance-and-policy/policy)[NextEmergency](/governance-and-policy/emergency)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Emergency",
+        "url": "https://docs.ambient.finance/governance-and-policy/emergency",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Governance & Policy\n\n# Emergency\n$In addition to the standard ops and treasury multisigs, Ambient governance includes an emergency authority reserved for unexpected cases when user funds are in immediate danger of loss.\n\nEmergency authority is delegated at the CrocPolicy contract and has the following powers:\n\n• Force the DEX contract into safe mode, where all user operations (including swaps, mints, burns, deposits and withdraws) are frozen until treasury authority disables safe mode.\n• Forcibly uninstall a policy oracle\n• Standard ops multisig abilities\n\nEmergency authority power is delegated to the treasury multisig and has the ability to execute with a 30 second timelock for the ability to execute near immediately.\n\n/$[PreviousUpgrading Code](/governance-and-policy/upgrading-code)[NextDeployed Contracts](/developers/deployed-contracts)Last updated 4 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Deployed Contracts",
+        "url": "https://docs.ambient.finance/developers/deployed-contracts",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n\n# Deployed Contracts\n$\n## Swell Chain\nAddressCrocSwapDex\n\n0xaAAaAaaa82812F0a1f274016514ba2cA933bF24D\n\nCrocPolicy\n\n0x79Cf6E6aF136B04C145f330509AD547b0D7eF6e9\n\nCrocQuery\n\n0xaab17419F062bB28CdBE82f9FC05E7C47C3F6194\n\nCrocImpact\n\n0xd83eF4d0e968A96329aC297bBf049CDdaC7E0362\n\nCrocSwapRouter\n\n0x983a06261aE018FEFA16e1E95c7fda13a2eB1038\n\n## Blast\nAddressCrocSwapDex\n\n0xaAaaaAAAFfe404EE9433EEf0094b6382D81fb958\n\nCrocPolicy\n\n0x503E3DfDdD22D1c4A9787D2DAc8643AFc58c162C\n\nCrocQuery\n\n0xA3BD3bE19012De72190c885FB270beb93e36a8A7\n\nCrocImpact\n\n0x6A699AB45ADce02891E6115b81Dfb46CAa5efDb9\n\nCrocSwapRouter\n\n0xaab17419F062bB28CdBE82f9FC05E7C47C3F6194\n\nCrocSwapRouterBypass\n\n0xd83eF4d0e968A96329aC297bBf049CDdaC7E0362\n\nBlast Points Operator\n\n0xd45C74BFB150Bc2Cb94e471638283e99E4Da14EB\n\n#### Governance Contracts\nAddressTreasury Multisig\n\n0xc73C8C60ea7d7f4338F9A8542927F4F1471e36ed\n\nTreasury Timelock\n\n0x19D005f3d4A9C5B0211457339dDa9822Dc2dEE94\n\n## Mainnet\nAddressCrocSwapDex\n\n0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\n\nCrocPolicy\n\n0x0b6CD0ECb176cb39Ad99B3A0E4294167a80B68a3\n\nCrocQuery\n\n0xCA00926b6190c2C59336E73F02569c356d7B6b56\n\nCrocImpact\n\n0x3e3EDd3eD7621891E574E5d7f47b1f30A994c0D0\n\nCrocSwapRouter\n\n0x533E164ded63f4c55E83E1f409BDf2BaC5278035\n\nCriocSwapRouterBypass\n\n0xa3e58B0cB05447398358B6C59E4B2465342EFEd2\n\n#### Governance Contracts\nAddressOps Multisig\n\n0x9fACdcfb3b58D85d0440aF292D64480Ad2503A6e\n\nOps Timelock\n\n0x41114A13230625A2735FaA7183e528Ed2538cB7b\n\nTreasury Multisig\n\n0xDBD8D583a18C99e7f5191351E6E739AF8e62DaC3\n\nTreasury Timelock\n\n0x7237C120FCA2081f1A36AB933B065389174962B7\n\n## Scroll\nAddressCrocSwapDex\n\n0xaaaaAAAACB71BF2C8CaE522EA5fa455571A74106\n\nCrocPolicy\n\n0x70b161F2f0A18Bd1865021F25f9e895021E9DC4f\n\nCrocQuery\n\n0x62223e90605845Cf5CC6DAE6E0de4CDA130d6DDf\n\nCrocImpact\n\n0xc2c301759B5e0C385a38e678014868A33E2F3ae3\n\nCrocSwapRouter\n\n0xfB5f26851E03449A0403Ca945eBB4201415fd1fc\n\nCriocSwapRouterBypass\n\n0xED5535C6237f72BD9b4fDEAa3b6D8d9998b4C4e4\n\n#### Governance contracts\nAddressOps Multisig\n\n0x1E0cc2fbEb09e320223A380357978d651ed652bC\n\nOps Timelock\n\n0xDb0eE1193C4D05eb644efb2a1db13275b8F5994f\n\nTreasury Multisig\n\n0x81956099675d25363d17B983125dD99269A9f26F\n\nTreasury Timelock\n\n0x51D3BA9CA9a120dA0BCf8b487Bd42878758f7916\n\n/$[PreviousEmergency](/governance-and-policy/emergency)[NextToken Transfers](/developers/token-transfers)Last updated 4 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Token Transfers",
+        "url": "https://docs.ambient.finance/developers/token-transfers",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n\n# Token Transfers\n$\n### ERC20 Tokens\nStandard ERC20 token transfers to and from the DEX contract are paid to users with transfer() calls and collected from users with transferFrom()calls. Users need to approve() or permit() against the CrocSwapDex contract for any tokens they're planning to deposit or sell in a swap.\n\nTokens being received from the DEX do not require any approval calls. Tokens that are traded through the surplus collateral facility do not recall any approval. For example a short-term speculator could buy a token, have it settle to their surplus collateral deposit, and sell it back for USDC without ever needing to approve the token.\n\n### Native Ethereum\nAmbient supports the use of the chain's native token (e.g. ETH on Ethereum) without resorting to ERC20 wrappers.\n\nNative ETH paid by the DEX to the user is sent directly to the user's wallet address.\n\nNative ETH deposited or swapped into the DEX must be sent in the msg.value of the contract call or transaction. If the user knows the exact quantity of ETH required by the transaction they can set msg.value exactly. Otherwise the user should attach the upper-bound of the ETH debit they expect the contract to incur. All DEX transactions involving ETH will refund any overpaid amount in msg.value to the end-user.\n\nWARNING: ETH refunds for msg.value will not be paid for any transaction not involving native ETH. (E.g. a swap between USDC and DAI.) msg.value should only be attached on transactions involving ETH deposits or pools.\n\n/$[PreviousDeployed Contracts](/developers/deployed-contracts)[NextType Conventions](/developers/type-conventions)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Type Conventions",
+        "url": "https://docs.ambient.finance/developers/type-conventions",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n\n# Type Conventions\n$Regardless of command type of callpath Ambient employs a series of standard conventions when representing various parameters.\n\n### Tokens\nTokens are represented as 160-bit Ethereum addresses. For standard ERC20 token types the address of the token tracker.\n\nFor the native currency of the chain (e.g. ETH for Ethereum, MATIC for Polygon, AVAX for Polygon), this is always represented as the 0x0 address. Ambient does not use WETH or wrappers on chain native tokens. Users should always use the zero address for ETH of the chain's native token.\n\nVirtual tokens are represented as the trailing 160 bits of the keccak256 hash of the virtual token tracker address and the virtual token salt. Hence virtual tokens are represented in address space, but the address will always be empty.\n\nPairs are represented as the joint combination of a base token and a quote token. For a given pair, the lower address must always be used as the base token of the pair. (Hence chain native ETH will always be the base token).\n\n### Pool Type Index\nAn essentially unlimited number of pools can be supported for any given pairs. Pool types map to specific properties of a pool, such as fee rate, tick size and whether the pool is permissioned. Pool type indexes apply consistently across any possible pair.\n\nPool index is a 256-bit number chosen arbitrarily by protocol governance. Pool type index is fixed for the lifetime of any given pool. For permissioned pools the leading 160-bits of the pool index is the address of the permission oracle.\n\nCurrently Ambient only has one pool type index initialized and it is 420\n\n### Token Quantities\nToken quantities are represented as either signed or unsigned 128-bit integers. Note that token quantities are raw values, and do not normalize for the ERC20 token decimal value.\n\nSigned token quantities indicate the direction of the flow relative to the pool. Negative token quantities indicate a credit received by the user from the pool. Positive token quantities indicate a debit paid to the pool by the user.\n\n### Prices\nAll curve prices are represented on chain as fixed-point Q64.64 representations of the square root. Curve prices always represent the instantaneous exchange rate between the raw tokens and do not normalize for the ERC20 token decimals.\n\nThe SDK contains helper functions for correctly converting to/from floating point prices to Croc native Q64.64 price root representations.\n\n### Ticks\nTicks are represented as signed 24-bit integers that deterministically map to/from curve prices. The tick value is represented as a function of price (P):\n\nlog1.0001Plog_{1.0001}Plog1.0001​P\n\n### Settlement Flags\nSettlement flags are a light-weight way to indicate trade two-sided trade settlement. Settlement flags are a single 8-bit integer. Flag values are mapped to the following:\n\n• 0x1 Indicates that the base side of the pair should be settled with surplus collateral\n• 0x2 Indicates that the quote side of the pair should be settled with surplus collateral\n\nAll remaining bits are currently unused, but may be in the future. As such the client should set all other bits to 0 for future backwards compatibility.\n\n### Pool Liquidity Fees\nPool liquidity fees (or \"swap fees\") are represented as unsigned 16-bit integers, and represent units of 0.0001%.\n\n/$[PreviousToken Transfers](/developers/token-transfers)[NextDEX Contract Interface](/developers/dex-contract-interface)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "DEX Contract Interface",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n\n# DEX Contract Interface\n$The CrocSwapDex contract is a thin low-level interface. It's designed with the principal of maximizing flexibility, efficiency, and future upgradeability on-chain, by delegating more complexity to off-chain clients.\n\nThe DEX contract ABI exposes five Solidity methods:\n\n• swap() - The sole \"vanilla\" Solidity method that accepts standard argument types. Because swaps are the most common operation this method runs purely in the \"hot-path\" without any calls to proxy sidecar contracts.\n• userCmd() - Single point of entry for all possible user commands. Accepts a callpath index which maps to the specific proxy sidecar contract and an arbitrary byte string which is specifically structured for that specific sidecar.\n• userCmdRouter() - Same as userCmd() but called by an external router contract on behalf of an end user. The user must have previosuly approved the router contract.\n• userCmdRelayer() - Same as userCmd() but executes a command signed by a user off-chain with the EIP-712 standard.\n• protocolCmd() - Executes a protocol administrative command. This call can only be made the protocol authority contract.\n• readSlot() - Low-level view method for reading an arbitrary slot location in DEX contract storage. This only accepts the raw slot location, in most cases ordinary users are better off using the higher level CrocQuery contract to query information.\n\n/$[PreviousType Conventions](/developers/type-conventions)[NextuserCmd Callpaths](/developers/dex-contract-interface/usercmd-callpaths)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "userCmd Callpaths",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/usercmd-callpaths",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function userCmd (\n  uint16 callpath, \n  bytes calldata cmd)\n  public payable returns (bytes memory)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# userCmd Callpaths\n$The standard call to CrocSwapDex is run through userCmd()\n\nThe method call follows the below generalized format:\n\nCopy\n```\nfunction userCmd (\n  uint16 callpath, \n  bytes calldata cmd)\n  public payable returns (bytes memory)\n```\n\ncallpath is a 16-bit index that identifies the specific proxy contract the command call is forwarded to through DELEGATECALL.\n\ncmd is the raw bytestring that's passed unmodified to the specific callpath. The format of this bytestring is dependent on the specific callpath.\n\nEvery call returns the raw bytestring returned by the raw callpath, which may or may not be empty.\n\n/$[PreviousDEX Contract Interface](/developers/dex-contract-interface)[NextSwaps](/developers/dex-contract-interface/swaps)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Swaps",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": " function swap (\n   address base, \n   address quote,\n   uint256 poolIdx, \n   bool isBuy, \n   bool inBaseQty, \n   uint128 qty, \n   uint16 tip,\n   uint128 limitPrice, \n   uint128 minOut,\n   uint8 settleFlags) \n   public payable \n   returns (int128 baseFlow,\n            int128 quoteFlow)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(1, abi.encode(\n    base, \n    quote, \n    poolIdx,\n    isBuy, \n    inBaseQty,\n    qty,\n    tip,\n    limitPrice,\n    minOut,\n    settleFlags))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Swaps\n$\n### Hot Path\nThe most common operation on a DEX is a vanilla swap. Therefore CrocSwapDex contains the entire logic for a full swap inside the core contract. This avoids the gas overhead of DELEGATECALL to another proxy contract.\n\nNote: Hot path swaps are not guaranteed to be available. Any integrations using Hot path swap should include a fallback to a cold path swap call. (Or just use cold path swap exclusively).\n\nHot path swaps are currently closed on the Ethereum and Scroll deployment. See sectionCold Path for how to format using this callpath.\n\nThe hotpath swap method is\n\nCopy\n```\nfunction swap (\n   address base, \n   address quote,\n   uint256 poolIdx, \n   bool isBuy, \n   bool inBaseQty, \n   uint128 qty, \n   uint16 tip,\n   uint128 limitPrice, \n   uint128 minOut,\n   uint8 settleFlags) \n   public payable \n   returns (int128 baseFlow,\n            int128 quoteFlow)\n```\n\nThe parameter arguments are as follows:\n\n• base - The address of the base token or virtual token\n• quote - The address of the quote token or virtual token\n• poolIdx - The arbitrary index of the pool type the user is swapping on.\n• isBuy - True if the user wants to pay base token and receive quote token. False if the user wants to receive base token and pay quote token\n• inBaseQty - True if the quantity field is fixed in base token, false in quote token. (Regardless of whether they're being paid or receive)\n• qty - The quantity of the fixed side of the swap.\n• tip - If zero the user accepts the standard swap fee rate in the pool. If non-zero the user agrees  to pay up to this swap fee rate to the pool's LPs. In standard cases this should be 0.\n• limitPrice - Represents the worse possible price the user is willing to accept. If buying this represents an upper bound. For information on how to set this value or encode prices see Note on limitPrice\n• minOut - Minimum (maximum) expected output (input) of the token being bought (sold). Exceeding this value will revert the transaction.\n• settleFlags - Flag indicating how the user wants to settle the traded tokens for this swap. For standard direct transfer of tokens to/from the caller's wallet, this should be set with a value of 0. (seeType Conventions)\n\nThe return value is the token flows associated with the swap for the base and quote token side of the pool. Negative indicates a credit that the caller received, positive indicates a debit that the caller paid.\n\n#### Note on limitPrice\nLimit price is based on the price of the curve, not the fill price of the swap. If the swap pushes the price of the curve to the limit price, then the swap will stop and leave the remaining quantity unfilled (rather than reverting the transaction). Traditional slippage limits should be set with the minOut parameter.\n\nPrice value is based on a specific encoding of the square root of the pool price in Q64.64 fixed point format. For more information on encoding see Type Conventions\n\nUsing a meaningful value here is not necessary if the caller is uninterested in partial fills and slippage is set with minOut parameter value. In this case this value can be set to \"max values\" below based on the direction of the swap:\n\n• isBuy=false : 65538\n• isBuy=true : 21267430153580247136652501917186561137\n\n### Cold Path\nThe same swap functionality is available using the standard userCmd() method call rather than swap() call. The behavior is identical, except the swap code is called on a proxy contract which imposes an overhead of approximately 5000 gas.\n\nThe swap path is called with callpath index 1. The bytestring command is just the standard ABI packing of the above swap parameters:\n\nCopy\n```\nuserCmd(1, abi.encode(\n    base, \n    quote, \n    poolIdx,\n    isBuy, \n    inBaseQty,\n    qty,\n    tip,\n    limitPrice,\n    minOut,\n    settleFlags))\n```\n\nThe parameter arguments are as follows:\n\n• base - The address of the base token or virtual token\n• quote - The address of the quote token or virtual token\n• poolIdx - The arbitrary index of the pool type the user is swapping on.\n• isBuy - True if the user wants to pay base token and receive quote token. False if the user wants to receive base token and pay quote token\n• inBaseQty - True if the quantity field is fixed in base token, false in quote token. (Regardless of whether they're being paid or receive)\n• qty - The quantity of the fixed side of the swap.\n• tip - If zero the user accepts the standard swap fee rate in the pool. If non-zero the user agrees  to pay up to this swap fee rate to the pool's LPs. In standard cases this should be 0.\n• limitPrice - Represents the worse possible price the user is willing to accept. If buying this represents an upper bound. For information on how to set this value or encode prices see Note on limitPrice\n• minOut - Minimum (maximum) expected output (input) of the token being bought (sold). Exceeding this value will revert the transaction.\n• settleFlags - Flag indicating how the user wants to settle the traded tokens for this swap. For standard direct transfer of tokens to/from the caller's wallet, this should be set with a value of 0. (seeType Conventions)\n\n/$[PrevioususerCmd Callpaths](/developers/dex-contract-interface/usercmd-callpaths)[NextHot Path Swap Migration](/developers/dex-contract-interface/swaps/hot-path-swap-migration)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Hot Path Swap Migration",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps/hot-path-swap-migration",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n3. Swaps\n\n# Hot Path Swap Migration\n$As of February 26 2024, integrations previously utilizing the swap() method on Ethereum and Scroll network will find that callpath reverts on all transactions.\n\nThe core swap callpath has been upgraded from the base deployment on Ethereum and Scroll. Therefore calls made directly to swap() will fail, since that that callpath uses deprecated swap code. Swap calls made to swap() instead of userCmd() will now universally revert.\n\nAny external integrators or bots will need to migrate how their swap calls are made. Any external smart contracts routing swaps will need to migrate the swap call.\n\nUsers of the Ambient frontend or the latest version Crocswap SDK do not need to take any action. Swap logic in the frontend and SDK will automatically use the updated callpath. No other transaction types are affected.\n\nTransitioning existing integrations should be simple and straightforward. The below options describe three possible options, and users are free to use whichever they prefer.\n\n## Option 1: Direct call to CrocSwapDex\nThe most gas efficient way to swap is to directly call the main dex contract with userCmd(), but the upgraded swap path requires a different slightly different format to encode arguments. The Cold Path section of the Swaps documents how to call swaps using this logic. Migration specific example is provided in the below page:\n\nDirectly Calling CrocSwapDex\n\n## Option 2: External Router\nThis is the simplest and easiest migration option. Callers will simply need to call the same ABI compatible swap()function on a new contract address. However it is the highest gas cost. More details are provided in the below page:\n\nExternal Swap Router\n\n## Future Deployments and Upgrades\nThis migration requirement will not affect future deployments, and swap() callpath will still be available on future networks such as Blast mainnet.\n\nAny future upgrades to swap callpath will use the same proxy callpath, so any of the above migration options will remain available and open in perpetuity.\n\n/$[PreviousSwaps](/developers/dex-contract-interface/swaps)[NextDirectly Calling CrocSwapDex](/developers/dex-contract-interface/swaps/hot-path-swap-migration/directly-calling-crocswapdex)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Directly Calling CrocSwapDex",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps/hot-path-swap-migration/directly-calling-crocswapdex",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "// Ethereum\naddress dex = 0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\n\nuint16 SWAP_PROXY = 1\n\nCrocSwapDex(dex).userCmd(SWAP_PROXY, abi.encode(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags));\n\n------------------------------------------------------------\n// Scroll\naddress dex = 0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\n\nuint16 SWAP_PROXY = 1\n\nCrocSwapDex(dex).userCmd(SWAP_PROXY, abi.encode(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags));",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "const { ethers } = require('ethers');\nimport { AbiCoder } from \"ethers/lib/utils\";\n\nconst provider = new ethers.providers.JsonRpcProvider(...);\n\nconst routerAbi = ... // See below\n\nconst etherDexAddr = \"0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\"\nconst scrollDexAddr = \"0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\"\n\nconst contract = new ethers.Contract(etherRouterAddr, routerAbi, provider);\n\nconst abi = new ethers.utils.AbiCoder()\nconst cmd = abi.encode([\n\t\"address\", \n\t\"address\", \n\t\"uint256\", \n\t\"bool\", \n\t\"bool\", \n\t\"uint128\", \n\t\"uint16\", \n\t\"uint128\", \n\t\"uint128\", \n\t\"uint8\"], \n[\n\tbase, \n  quote,\n  420, \n  isBuy, \n  inBaseQty, \n  qty, \n  0,\n  limitPrice, \n  minOut,\n  settleFlags])\n\ncontract.userCmd(1, cmd)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "[{\n      \"inputs\": [\n        {\n          \"internalType\": \"uint16\",\n          \"name\": \"callpath\",\n          \"type\": \"uint16\"\n        },\n        {\n          \"internalType\": \"bytes\",\n          \"name\": \"cmd\",\n          \"type\": \"bytes\"\n        }\n      ],\n      \"name\": \"userCmd\",\n      \"outputs\": [\n        {\n          \"internalType\": \"bytes\",\n          \"name\": \"\",\n          \"type\": \"bytes\"\n        }\n      ],\n      \"stateMutability\": \"payable\",\n      \"type\": \"function\"\n    }]",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n3. Swaps\n4. Hot Path Swap Migration\n\n# Directly Calling CrocSwapDex\n$The most gas efficient approach is for users to directly call the CrocSwapDex contract. However with the swap path upgrade, swappers must use the userCmd()function.\n\nThis method takes the same arguments as swap()but requires pre-formatting the arguments to the call into an ABI byte array. userCmd() should be called with a proxy index of 1 (the swap callapth) and the standard swap arguments ABI encoded.\n\n### Solidity\nCopy\n```\n// Ethereum\naddress dex = 0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\n\nuint16 SWAP_PROXY = 1\n\nCrocSwapDex(dex).userCmd(SWAP_PROXY, abi.encode(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags));\n\n------------------------------------------------------------\n// Scroll\naddress dex = 0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\n\nuint16 SWAP_PROXY = 1\n\nCrocSwapDex(dex).userCmd(SWAP_PROXY, abi.encode(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags));\n```\n\n### Javascript\nCopy\n```\nconst { ethers } = require('ethers');\nimport { AbiCoder } from \"ethers/lib/utils\";\n\nconst provider = new ethers.providers.JsonRpcProvider(...);\n\nconst routerAbi = ... // See below\n\nconst etherDexAddr = \"0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\"\nconst scrollDexAddr = \"0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688\"\n\nconst contract = new ethers.Contract(etherRouterAddr, routerAbi, provider);\n\nconst abi = new ethers.utils.AbiCoder()\nconst cmd = abi.encode([\n\t\"address\", \n\t\"address\", \n\t\"uint256\", \n\t\"bool\", \n\t\"bool\", \n\t\"uint128\", \n\t\"uint16\", \n\t\"uint128\", \n\t\"uint128\", \n\t\"uint8\"], \n[\n\tbase, \n  quote,\n  420, \n  isBuy, \n  inBaseQty, \n  qty, \n  0,\n  limitPrice, \n  minOut,\n  settleFlags])\n\ncontract.userCmd(1, cmd)\n```\n\n#### ABI\nCopy\n```\n[{\n      \"inputs\": [\n        {\n          \"internalType\": \"uint16\",\n          \"name\": \"callpath\",\n          \"type\": \"uint16\"\n        },\n        {\n          \"internalType\": \"bytes\",\n          \"name\": \"cmd\",\n          \"type\": \"bytes\"\n        }\n      ],\n      \"name\": \"userCmd\",\n      \"outputs\": [\n        {\n          \"internalType\": \"bytes\",\n          \"name\": \"\",\n          \"type\": \"bytes\"\n        }\n      ],\n      \"stateMutability\": \"payable\",\n      \"type\": \"function\"\n    }]\n```\n\n/$[PreviousHot Path Swap Migration](/developers/dex-contract-interface/swaps/hot-path-swap-migration)[NextExternal Swap Router](/developers/dex-contract-interface/swaps/hot-path-swap-migration/external-swap-router)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "External Swap Router",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/swaps/hot-path-swap-migration/external-swap-router",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "// Ethereum\naddress router = 0x533E164ded63f4c55E83E1f409BDf2BaC5278035;\nCrocSwapRouter(router).swap(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags);\n\n//Scroll\naddress router = 0xfB5f26851E03449A0403Ca945eBB4201415fd1fc;\nCrocSwapRouter(router).swap(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags);",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "const { ethers } = require('ethers');\n\nconst provider = new ethers.providers.JsonRpcProvider(...);\n\nconst routerAbi = ... // See below\n\nconst etherRouterAddr = \"0x533E164ded63f4c55E83E1f409BDf2BaC5278035\"\nconst scrollRouterAddr = \"0xfB5f26851E03449A0403Ca945eBB4201415fd1fc\"\n\nconst contract = new ethers.Contract(etherRouterAddr, routerAbi, provider);\n\ncontract.swap(\n\tbaseAddress, \n  quoteAddress,\n  420, \n  isBuy, \n  inBaseQty, \n  qty, \n  0,\n  limitPrice, \n  minOut,\n  0);",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "[\n    {\n      \"inputs\": [\n        {\n          \"internalType\": \"address\",\n          \"name\": \"base\",\n          \"type\": \"address\"\n        },\n        {\n          \"internalType\": \"address\",\n          \"name\": \"quote\",\n          \"type\": \"address\"\n        },\n        {\n          \"internalType\": \"uint256\",\n          \"name\": \"poolIdx\",\n          \"type\": \"uint256\"\n        },\n        {\n          \"internalType\": \"bool\",\n          \"name\": \"isBuy\",\n          \"type\": \"bool\"\n        },\n        {\n          \"internalType\": \"bool\",\n          \"name\": \"inBaseQty\",\n          \"type\": \"bool\"\n        },\n        {\n          \"internalType\": \"uint128\",\n          \"name\": \"qty\",\n          \"type\": \"uint128\"\n        },\n        {\n          \"internalType\": \"uint16\",\n          \"name\": \"tip\",\n          \"type\": \"uint16\"\n        },\n        {\n          \"internalType\": \"uint128\",\n          \"name\": \"limitPrice\",\n          \"type\": \"uint128\"\n        },\n        {\n          \"internalType\": \"uint128\",\n          \"name\": \"minOut\",\n          \"type\": \"uint128\"\n        },\n        {\n          \"internalType\": \"uint8\",\n          \"name\": \"reserveFlags\",\n          \"type\": \"uint8\"\n        }\n      ],\n      \"name\": \"swap\",\n      \"outputs\": [\n        {\n          \"internalType\": \"int128\",\n          \"name\": \"baseFlow\",\n          \"type\": \"int128\"\n        },\n        {\n          \"internalType\": \"int128\",\n          \"name\": \"quoteFlow\",\n          \"type\": \"int128\"\n        }\n      ],\n      \"stateMutability\": \"payable\",\n      \"type\": \"function\"\n    },\n  ]",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n3. Swaps\n4. Hot Path Swap Migration\n\n# External Swap Router\n$\n## External Router Migration\nThe CrocSwapRouter contract exposes an ABI compatible swap() function that works with the upgraded swap callpath. This option will add approximately 60,000 gas to swap calls compared to direct swap calls.\n\nThe contract is deployed at\n\nEthereum: 0x533E164ded63f4c55E83E1f409BDf2BaC5278035\n\nScroll: 0xfB5f26851E03449A0403Ca945eBB4201415fd1fc\n\n### Solidity Example\nCopy\n```\n// Ethereum\naddress router = 0x533E164ded63f4c55E83E1f409BDf2BaC5278035;\nCrocSwapRouter(router).swap(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags);\n\n//Scroll\naddress router = 0xfB5f26851E03449A0403Ca945eBB4201415fd1fc;\nCrocSwapRouter(router).swap(\n\tbase, \n  quote,\n  poolIdx, \n  isBuy, \n  inBaseQty, \n  qty, \n  tip,\n  limitPrice, \n  minOut,\n  settleFlags);\n```\n\n### Javascript Example\nThe below example uses an Ethers provider to send a swap to the router contract:\n\nCopy\n```\nconst { ethers } = require('ethers');\n\nconst provider = new ethers.providers.JsonRpcProvider(...);\n\nconst routerAbi = ... // See below\n\nconst etherRouterAddr = \"0x533E164ded63f4c55E83E1f409BDf2BaC5278035\"\nconst scrollRouterAddr = \"0xfB5f26851E03449A0403Ca945eBB4201415fd1fc\"\n\nconst contract = new ethers.Contract(etherRouterAddr, routerAbi, provider);\n\ncontract.swap(\n\tbaseAddress, \n  quoteAddress,\n  420, \n  isBuy, \n  inBaseQty, \n  qty, \n  0,\n  limitPrice, \n  minOut,\n  0);\n```\n\n#### ABI\nFor an ABI to call swap on the contract, you can use the below JSON\n\nCopy\n```\n[\n    {\n      \"inputs\": [\n        {\n          \"internalType\": \"address\",\n          \"name\": \"base\",\n          \"type\": \"address\"\n        },\n        {\n          \"internalType\": \"address\",\n          \"name\": \"quote\",\n          \"type\": \"address\"\n        },\n        {\n          \"internalType\": \"uint256\",\n          \"name\": \"poolIdx\",\n          \"type\": \"uint256\"\n        },\n        {\n          \"internalType\": \"bool\",\n          \"name\": \"isBuy\",\n          \"type\": \"bool\"\n        },\n        {\n          \"internalType\": \"bool\",\n          \"name\": \"inBaseQty\",\n          \"type\": \"bool\"\n        },\n        {\n          \"internalType\": \"uint128\",\n          \"name\": \"qty\",\n          \"type\": \"uint128\"\n        },\n        {\n          \"internalType\": \"uint16\",\n          \"name\": \"tip\",\n          \"type\": \"uint16\"\n        },\n        {\n          \"internalType\": \"uint128\",\n          \"name\": \"limitPrice\",\n          \"type\": \"uint128\"\n        },\n        {\n          \"internalType\": \"uint128\",\n          \"name\": \"minOut\",\n          \"type\": \"uint128\"\n        },\n        {\n          \"internalType\": \"uint8\",\n          \"name\": \"reserveFlags\",\n          \"type\": \"uint8\"\n        }\n      ],\n      \"name\": \"swap\",\n      \"outputs\": [\n        {\n          \"internalType\": \"int128\",\n          \"name\": \"baseFlow\",\n          \"type\": \"int128\"\n        },\n        {\n          \"internalType\": \"int128\",\n          \"name\": \"quoteFlow\",\n          \"type\": \"int128\"\n        }\n      ],\n      \"stateMutability\": \"payable\",\n      \"type\": \"function\"\n    },\n  ]\n```\n\n### Notes\nUsers will need to approve any tokens being sent to the CrocSwapRouter contract address\n\nSwapping to/from dex balance surplus collateral is not available through this contract.\n\n/$[PreviousDirectly Calling CrocSwapDex](/developers/dex-contract-interface/swaps/hot-path-swap-migration/directly-calling-crocswapdex)[NextFlat LP Calls](/developers/dex-contract-interface/flat-lp-calls)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Flat LP Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/flat-lp-calls",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(2, abi.encode(\n  code,         // uint8\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  bidTick,      // int24\n  askTick,      // int24\n  qty,          // uint128\n  limitLower,   // uint128\n  limitHigher,  // uint128\n  settleFlags,  // uint8\n  lpConduit     // address\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Flat LP Calls\n$Simple LP operations should use flat calls for gas efficiency. Supported flat operations are:\n\n• Mint ambient liquidity\n• Mint concentrated liquidity\n• Burn ambient liquidity\n• Burn concentrated liquidity\n• Harvest accumulated fees in concentrated liquidity\n\nFlat LP calls use callpath index 2:\n\nCopy\n```\nuserCmd(2, abi.encode(\n  code,         // uint8\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  bidTick,      // int24\n  askTick,      // int24\n  qty,          // uint128\n  limitLower,   // uint128\n  limitHigher,  // uint128\n  settleFlags,  // uint8\n  lpConduit     // address\n))\n```\n\nThe call code specifies the type of LP action according to the following codes:\n\n• Mint concentrated liquidity:1 - Fixed in liquidity units11 - Fixed in base tokens12 - Fixed in quote tokens\n• Burn concentrated liquidity:2 - Fixed in liquidity units21 - Fixed in base tokens22 - Fixed in quote tokens\n• Mint ambient liquidity3 - Fixed in liquidity units31 - Fixed in base tokens32 - Fixed in quote tokens\n• Burn ambient liquidity4 - Fixed in liquidity units41 - Fixed in base tokens42 - Fixed in quote tokens\n• 5 - Harvest accumulated fees (concentrated liquidity)\n\nThe remaining parameters are\n\n• base - The address of the base token or virtual token\n• quote - The address of the quote token or virtual token\n• poolIdx - The arbitrary index of the pool type the user is swapping on.\n• bidTick - The tick index of the lower range of the LP position (ignored for ambient liquidity operations)\n• askTick - The tick index of the lower range of the LP position (ignored for ambient liquidity operations)\n• qty - The size of the liquidity being added or removed. Fixed in terms of liquidity units, base token deposit or quote token deposit. Ignored for harvest calls.\n• limitLower - The minimum acceptable curve price. If the price of the pool is below this threshold the transaction will revert.\n• limitUpper - The maximum acceptable curve price. If the price of the pool is above this threshold the transaction will revert.\n• settleFlags - Flag indicating how the user wants to settle the traded tokens for this swap (seeType Conventions)\n• lpConduit - The address of the tracker the liquidity is deposited at. E.g. the LP token tracken if the user is creating ERC20 LP tokens. If LP position is stored natively at the exhange this should be to address(0)\n\n/$[PreviousExternal Swap Router](/developers/dex-contract-interface/swaps/hot-path-swap-migration/external-swap-router)[NextLong Form Orders](/developers/dex-contract-interface/long-form-orders)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Long Form Orders",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/long-form-orders",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(4, order)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Long Form Orders\n$Long form orders allow callers to execute an arbitrary sequence of individual swaps, mints and burns within and across pools in a single contract. It also allows for callers to net out any token flows between multiple pools, avoiding gas overhead and increasing capital efficiency.\n\nLong form orders are called with callpath index 4:\n\nCopy\n```\nuserCmd(4, order)\n```\n\nTo support arbitrarily complex sequence of calls the encoding format of the long form order uses a custom bytestring format.\n\n### Encoding Format\nThe input argument for this method is a binary encoding, but with several nested variable length array fields. Each array field is preceded by a count field that must allign with the number of elements in the array. The nested structure is visualized below.\n\n(In the below and following diagrams all primitive type fields are marked with their Solidity type and byte size.)\n\nVisualized in the above diagram are the following nested layers.\n\nThe base layer order directive is composed of the following sub-fields:\n\n• Settlement directive (opening): The user directive for settling collateral related to flows in the first token of the first pair.\n• Hop directives array: An array of directives, constituting a chain of hops, each corresponding to a sequence of overlapping pairs.\n\nEach hop directive (second layer) is composed of the following sub-fields:\n\n• Pool directives array: An array of one or more directives, each corresponding to a set of tradable actions to take place on a single liquidity pool type within the pair.\n• Settlement directive: The user directive for settling related to flows in the second token of the pair. Along with the previous settlement directive (either the previous hop in the chain or the top-layer opening settlement directive), this defines the token pair over which this hop takes place on.\n• Price improve flags: Flags indicating if the user is requesting off-grid price improvement and on which side.\n\nPool directives (third layer) are arranged as a compose of the following:\n\n• Pool type index: Index of the pool type that the trading actions should be applied to. This index is set by the protocol and corresponds to market parameters such as fee rate, grid size, etc.\n• Ambient liquidity directive: A directive defining any net mint or burn actions (if any) to take on ambient liquidity in the pool\n• Range liquidity directives: An array (possibly empty) of directives related to minting or burning concentrated liquidity range orders\n• Swap directive: A directive specifying the net swap action (if any) to take on the pool\n• Chaining flags: A set of flags related to how the pool chains rolling flow between pairs.\n\nRange order directives (fourth layer) are a composite of the following sub-fields:\n\n• Open tick: The price tick index on one side of the range order\n• Close bookend array: The reason this is an array is because it allows us to economically encode multiple range orders sharing a single boundary on one side.\n\nThe remaining sections decompose the composite fields not broken down by the original visualization.\n\n#### Settlement Directive\nDescribes the settlement directive from both the opening of the top-layer order directive as well as at each hop in the chain.\n\n• Token: The address of the token for this leg of the chain. (Or 0x0 for pairs with native Ethereum legs)\n• Limit Qty: The user's minimal-acceptable quantity for net flows on this leg. Worse than this threshold will revert the entire transaction\n• Dust threshold: The quantity threshold below which the user requests to skip the token transfer (usually to save gas on economically meaningless flows)\n• Surplus collateral flag: If true, the user requests to first settle any flows using their surplus collateral balance at the exchange.\n\n#### Ambient Liquidity Directive\n\n• Is Add: If true indicates that this action is to mint liquidity. If false, burns liquidity.\n• Liquidity: The total amount of liquidity to mint or burn. (Or zero if no action)\n\n#### Swap Directive\n\n• Mask: Unusued. Always set to zero.\n• Flags: Bit flag field with two flags:Is Buy: Indicates swap will convert base-side token to quote-side token. (By convention CrocSwap internally always defines the base side as the token with the lexically smaller address in the pair.)In Base Qty: The quantity field of the swa is denominated in the pair's base-side token.\n• Qty: The quantity to swap (final result could be smaller if swap hits the limit price).\n• Limit Price: The worse price up to which the user is willing to trade. Note that this represents the price on the margin, for this reason the average fill price of the swap will always be better than this limit price.\n\n#### Range Bookend Directive\nDescribes the range directive bookend that, when attached to an open tick index defines a single liquidity range order.\n\n• Close tick: The price tick index on the opposite side of the range order.\n• Is Add: If true indicates that the order is minting liquidity. If false, burning.\n• Liquidity: The amount of liquidity to mint/burn.\n\n#### Price Improve Flags\n\n• Is Enabled: If true the user is requesting off-grid price improvement. (Normally disabled unless used to save on gas.)\n• Use base side: If enabled the user is requesting that price improve collateral threshold is based on the base-side token in the pair. (Be aware by convention CrocSwap internally always defines the base side as the token with the lexically smaller address in the pair.)\n\n#### Chaining Flag\n\n• Exit side: If true, indicates whether any gap back fills should use the second token in the pair\n• Swap Defer: If true, the swap directive is executed after the liquidity directives. Default is to execute before.\n• Offset surplus: If true, any gap backfills should be offset by the client's pre-existing surplus collateral held at the exchange.\n\n#### Field Encoding\nThe long-form order directive contains four distinct types of fields:\n\n• Composite fields: Composed of multiple sub-fields in a pre-determined arrangement. Composite fields can be nested.\n• Arrays: Contain 0, 1 or more (up to 256) elements of the same type.\n• Primitives: A single address or value representing a specific Solidity type that can be encoded in 32 bytes or less\n• Flags: One or more boolean flags that are packed bitwise into a single byte.\n\nAll array fields conform to the following structure:\n\nStarts with a length premable: a single uint8 byte that encodes the length of the array. If the length is zero, that's the entire field. Otherwise there is N sequential elements of the sub-type of the array.\n\nValid primitive types are the following, along with the number of bytes they're encoded over. All primitives are big-Endian, and any bytes in excess of the size type should be padded with zero. Unlike Solidity's abi.encode, smaller types do not use a full 32 bytes to avoid needlessly bloating the transaction data on large order directives.\n\n• uint8: 1 byte\n• uint3: 3 bytes\n• int3: 3 bytes\n• address: 32 bytes\n• int128: 32 bytes\n• uint128: 32 bytes\n• uint256: 32 bytes\n• int256: 32 bytes\n\nFlags are always encoded big-endian and padded with zeros for any unused bits in the field.\n\n/$[PreviousFlat LP Calls](/developers/dex-contract-interface/flat-lp-calls)[NextKnockout LP Calls](/developers/dex-contract-interface/knockout-lp-calls)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Knockout LP Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/knockout-lp-calls",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(7, abi.encode(\n  code,         // uint8\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  settleFlags,  // uint8\n  args          // bytes\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(7, abi.encode(\n  91,  \n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    qty,        // uint128       \n    insideMid   // bool\n  )\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(7, abi.encode(\n  92,\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    qty,        // uint128     \n    inLiqQty,   // bool  \n    insideMid   // bool\n  )\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(7, abi.encode(\n  94,\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    pivotTime  // uint32\n  )\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(7, abi.encode(\n  93,\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    merkleRoot  // uint160\n    merkleProof // uint96[]\n  )\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Knockout LP Calls\n$Knockout liquidity positions behave analogously to limit orders in traditional limit order books. At this point the sole route for users to interact with knockout liquidity is through the knockout liquidity call path. This path supports the following transaction types:\n\n• Mint an open knockout liquidity position\n• Burn an unfilled or partially filled knockout liquidity position\n• Claim a fully filled knockout liquidity position\n• Recover a fully filled knockout liquidity position. (Forfeits accumulated fees but requires no Merkle proof)\n\nKnockout LP calls use callpath index 7:\n\nCopy\n```\nuserCmd(7, abi.encode(\n  code,         // uint8\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  settleFlags,  // uint8\n  args          // bytes\n))\n```\n\nThe call code specifies the type of LP action according to the following codes:\n\n• 91 - Mint knockout liquidity\n• 92 - Burn open knockout liquidity\n• 93 - Claim filled knockout liquidity\n• 94 - Recover filled knockout liquidity\n\nThe remaining parameters are\n\n• base - The address of the base token or virtual token\n• quote - The address of the quote token or virtual token\n• poolIdx - The arbitrary index of the pool type the user is swapping on.\n• lowTick - The tick index of the lower range of the LP position\n• highTick - The tick index of the upper range of the LP position\n• qty - The size of the liquidity being added or removed. Fixed in terms of liquidity units, base token deposit or quote token deposit.\n• settleFlags - Flag indicating how the user wants to settle the traded tokens for this swap (seeType Conventions)\n• args - Additional ABI encoded args specific to the particular operation being called\n\n### Mint Calls\nMint calls create a new open knockout liquidity position. The process is similar to the classical concentrated range LP mint. Knockout LP positions impose additional restrictions compared to classical concentrated LP positions:\n\n• The pool must explicitly enable knockout liquidity\n• The width of the position (tick difference between ask and bid tick) must exactly match the pool's knockout width parameter.\n• Knockout bids must be placed below the pool's current price. Knockout asks must be placed above the pool's current price.\n\nThe specific mint call is structured as follows:\n\nCopy\n```\nuserCmd(7, abi.encode(\n  91,  \n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    qty,        // uint128       \n    insideMid   // bool\n  )\n))\n```\n\nThe additional args include:\n\n• qty - The size of the LP positions in terms of tokens. Base tokens for bid orders (knockout liquidity below the curve price) and quote tokens for ask orders (knockout liquidity above the curve price)\n• insideMid - If false, the curve's current price must be outside the order range. If true, the mint can occur with the curve price inside the range. (This should almost always be set to false.)\n\n### Burn Calls\nBurn calls will remove the liquidity associated with an open knockout LP position. It can only be called for liquidity that hasn't previously been fully filled. It behaves similar to burning a classical concentrated LP position.\n\nThe specific burn call is structured as follows:\n\nCopy\n```\nuserCmd(7, abi.encode(\n  92,\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    qty,        // uint128     \n    inLiqQty,   // bool  \n    insideMid   // bool\n  )\n))\n```\n\nThe additional args include:\n\n• qty - The amount of the LP position to burn in terms of tokens. Base tokens for bid orders (knockout liquidity below the curve price) and quote tokens for ask orders (knockout liquidity above the curve price)\n• inLiqQty - If true qty is argument denominated in the form of sqrt(X*Y) liquidity instead of token amount.\n• insideMid - If false, the curve's current price must be outside the order range. If true, the burn can occur with the curve price inside the range. True allows for burns when the order has been partially filled.\n\n### Recover Call\nRecover calls will reclaim the converted tokens on a knockout LP position that has been fully filled and de-activated. A recover call will not reclaim the liquidity fees accumulated by the position, however all of the underlying position will still be returned. The primary purpose to use recover instead of claim is to avoid posting the Merkle proof when accumulated fees are small relative to the cost of the calldata.\n\nThe specific recover call is structured as follows:\n\nCopy\n```\nuserCmd(7, abi.encode(\n  94,\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    pivotTime  // uint32\n  )\n))\n```\n\nThe additional args include:\n\n• pivotTime - The block time that either the knockout LP tranche was minted at. (The SDK provides a function to easily query this value.)\n\n### Claim Call\nClaim calls will reclaim the converted tokens on a knockout LP position that has been fully filled and de-activated. A claim call will reclaim the underlying filled liquidity position as well as any accumulated rewards that the position collected while in range.\n\nThe specific recover call is structured as follows:\n\nCopy\n```\nuserCmd(7, abi.encode(\n  93,\n  base,         // address\n  quote,        // address\n  poolIdx,      // uint256\n  lowTick,      // int24\n  highTick,     // int24\n  isBid,        // bool\n  abi.encode(\n    merkleRoot  // uint160\n    merkleProof // uint96[]\n  )\n))\n```\n\nThe additional args include:\n\n• merkleRoot - The Merkle root of the knockout tick at the time the position was minted\n• merkleProof - A Merkle proof starting at the posted root that must hash to the current Merkle state of the knockout tick\n\n#### Merkle Proof\nWhen a given tick with active knockout LP positions is crossed, the protocol snapshots the accumulated in-range fees associated with the position. To reduce gas costs and on-chain storage requirements, each snapshot is appended as an hashed entry to a Merkle chain rooted at the specific tick location. Successive knockout events occuring at the same tick will hash onto the previous chain's entry.\n\nTherefore to prove the fee snapshot, the user must supply a valid Merkle proof at the time of the claim call, since the snapshot is not directly accessible on-chain. Each knockout event emits an EVM log event (CrocKnockoutCross). The event logs can be indexed off-chain to construct the Merkle proof. The SDK and Subgraph manifest provides functionality for doing this.\n\n/$[PreviousLong Form Orders](/developers/dex-contract-interface/long-form-orders)[NextPool Initialization](/developers/dex-contract-interface/pool-initialization)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Pool Initialization",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/pool-initialization",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(1, abi.encode(\n  71,        // Fixed initPool subcode  \n  base,      // address\n  quote,     // address\n  poolIdx,   // uint256\n  price      // uint128\n)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Pool Initialization\n$Pools can be initialized for a given pair by using callpath index 0:\n\nCopy\n```\nuserCmd(1, abi.encode(\n  71,        // Fixed initPool subcode  \n  base,      // address\n  quote,     // address\n  poolIdx,   // uint256\n  price      // uint128\n)\n```\n\nIn addition to the fixed initPool command sub-code (71), the following parameters are passed to initialize a pool:\n\n• base - The address of the base token or virtual token\n• quote - The address of the quote token or virtual token\n• poolIdx - The arbitrary index of the pool type the user is swapping on.\n• price - The initial price in the pool. Represented as Q64.64 square root (see Type Conventions for description of how to represent prices)\n\nInitializing a pool will require a permanent commitment of a small amount of base and quote tokens (based on the set newPoolLiquidity in the CrocSwapDex contract). Pool initialization will always try funding based on the user's surplus collateral. If insufficient will try to collect tokens directly.\n\nTherefore user must either fund their surplus collateral, approve ERC20 tokens, or send sufficient quantity in msg.value of the call. (See Token Transfers for more information on these mechanics.)\n\n/$[PreviousKnockout LP Calls](/developers/dex-contract-interface/knockout-lp-calls)[NextSurplus Collateral](/developers/dex-contract-interface/surplus-collateral)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Surplus Collateral",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/surplus-collateral",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(1, abi.encode(\n    73,     // Fixed sub-command code\n    recv,   // address\n    value,  // uint128\n    token   // address\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(0, abi.encode(\n    83,     // Fixed sub-command code\n    recv,       // address\n    value,      // uint128\n    token,      // address\n    deadline,   // uint256\n    v,          // uint8\n    r,          // bytes32\n    s           // bytes32\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(0, abi.encode(\n    74,     // Fixed sub-command code\n    recv,   // address\n    value,  // uint128\n    token   // address\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(0, abi.encode(\n    75,     // Fixed sub-command code\n    recv,   // address\n    value,  // uint128\n    token   // address\n))",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Surplus Collateral\n$In addition to paying and receiving surplus collateral in the input/output of swap, mint and burn calls user can directly deposit, withdraw or transfer their surplus collateral balance.\n\nAll of these surplus collateral use callpath 0 with specific\n\n### Deposits\nTo deposit surplus collateral, the user should call the following user command:\n\nCopy\n```\nuserCmd(1, abi.encode(\n    73,     // Fixed sub-command code\n    recv,   // address\n    value,  // uint128\n    token   // address\n))\n```\n\n• recv - The address the surplus collateral will be credited\n• value - The total amount deposited\n• token - The address of the ERC20 token deposited or address(0) for native Ethereum)\n\nNote that deposit will use transferFrom() in to deposit the surplus collateral, so the user must approve or permit at least value amount of the token. In the case of native Ethereum, the deposit is collected from msg.value so the user must attach at least the amount matching the value parameter to the Ethereum transaction.\n\nFor EIP-2612 compliant tokens, users can deposit using an off-chain permit signature avoiding the need to approve the DEX contract:\n\nCopy\n```\nuserCmd(0, abi.encode(\n    83,     // Fixed sub-command code\n    recv,       // address\n    value,      // uint128\n    token,      // address\n    deadline,   // uint256\n    v,          // uint8\n    r,          // bytes32\n    s           // bytes32\n))\n```\n\n• deadline - The deadline for the permit call\n• v, r, s - The EIP-712 signature to be passed directly to the token contract\n\n### Withdraw\nTo withdraw surplus collateral, the user should call the following user command:\n\nCopy\n```\nuserCmd(0, abi.encode(\n    74,     // Fixed sub-command code\n    recv,   // address\n    value,  // uint128\n    token   // address\n))\n```\n\n• recv - The address the surplus collateral will be sent to\n• value - The total amount to withdraw from surplus collateral. 0 is treated as a magic value that will withdraw the entire balance.\n• token - The address of the ERC20 token or address(0) for native Ethereum)\n\n### Transfer\nUsers can also bilaterally transfer surplus liquidity between owner addresses:\n\nCopy\n```\nuserCmd(0, abi.encode(\n    75,     // Fixed sub-command code\n    recv,   // address\n    value,  // uint128\n    token   // address\n))\n```\n\n• recv - The address the surplus collateral will be transferred to\n• value - The total amount to transfer from surplus collateral. 0 is treated as a magic value that will withdraw the entire balance.\n• token - The address of the ERC20 token or address(0) for native Ethereum\n\n/$[PreviousPool Initialization](/developers/dex-contract-interface/pool-initialization)[NextRouter Calls](/developers/dex-contract-interface/router-calls)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Router Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/router-calls",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function userCmdRouter (\n  uint16 callpathIdx, \n  bytes calldata cmd, \n  address client)\n  returns (bytes memory)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "userCmd(0, abi.encode(\n  72,         // Fixed initPool subcode  \n  router,     // address\n  nCalls,     // uint32\n  callpaths,  // uint16[]\n)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Router Calls\n$The base userCmd() treates the calling address (msg.sender) as the owner of the call for crediting/debiting the output/input of transactions and assigning ownership of LP positions and surplus collateral. However Ambient supports allowing for a third-party smart contract (router) to execute arbitrary commands on the user's behalf.\n\n### Invocation\nIn most cases whatever the user wants to do can be accomplished by directly calling the CrocSwapDex contract. But Ambient also allows users to authorize an intermediate smart contract to call Ambient on their behalf. Router calls on behalf of users will execute as if a user had directly called userCmd on the Ambient contract. The method to do this is:\n\nCopy\n```\nfunction userCmdRouter (\n  uint16 callpathIdx, \n  bytes calldata cmd, \n  address client)\n  returns (bytes memory)\n```\n\ncallpathIdx and cmd are the same parameters that would be passed to the standard userCmd and will behave identically.\n\nclient is the address of the end user the router is calling on behalf.\n\n### Approval\nBefore a router call is invoked, the user must previously approve the specific smart contract address making the call. Otherwise the contract call will revert. The user must either directly call the approve command.\n\nCopy\n```\nuserCmd(0, abi.encode(\n  72,         // Fixed initPool subcode  \n  router,     // address\n  nCalls,     // uint32\n  callpaths,  // uint16[]\n)\n```\n\nnCalls is the number of calls the router is approved to make on a user's behalf. Setting this value to the 32-bit maximum will approve the router for an unlimited number of calls (which reduces the gas overhead from decrementing a router's call count). To revoke approval, this value can be set to 0.\n\ncallpaths are the proxy index calls the router contract is approved for. For example to only approve the router contract to perform swaps this value would be set to [1] (the swap proxy contract index)\n\n/$[PreviousSurplus Collateral](/developers/dex-contract-interface/surplus-collateral)[NextRelayer Calls](/developers/dex-contract-interface/relayer-calls)Last updated 8 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Relayer Calls",
+        "url": "https://docs.ambient.finance/developers/dex-contract-interface/relayer-calls",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function userCmdRelayer (\n  uint16 callpathIdx, \n  bytes cmd, \n  bytes conds,\n  bytes tip,\n  bytes signature)\n  returns (bytes memory)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "conds = abi.encode(\n  deadline,    // uint48 \n  alive,       // uint48\n  salt,        // bytes32\n  nonce,       // uint32\n  relayer)     // address ",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "tip = abi.encode(\n  token,     // address\n  amount,    // uint128\n  recv)      // address ",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "signature = abi.encode(\n  v,       // uint8\n  r,       // uint256\n  s)       // uint256  ",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "const domain = {\n  name: \"CrocSwap\",\n  chainId: [chain ID],\n  verifyingContract: [CrocSwapDex contract address],\n  version: \"1.0\"\n}",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "CrocRelayerCall: [\n  { name: \"callpath\", type: \"uint8\"},\n  { name: \"cmd\", type: \"bytes\" },\n  { name: \"conds\", type: \"bytes\" },\n  { name: \"tip\", type: \"bytes\" }\n]",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. DEX Contract Interface\n\n# Relayer Calls\n$Relayer calls allow an end-user to sign a Ambient command using an off-chain EIP-712 signature. This signed command can then be executed inside an Ethereum transaction sent by a third-party relayer. The user can optionally \"tip\" the relayer to compensate for the gas cost.\n\nCopy\n```\nfunction userCmdRelayer (\n  uint16 callpathIdx, \n  bytes cmd, \n  bytes conds,\n  bytes tip,\n  bytes signature)\n  returns (bytes memory)\n```\n\ncallpathIdx and cmd are the same parameters that would be passed to the standard userCmd and will behave identically.\n\n#### Conds\nconds is a bytestring encoded in a fixed format that governs the conditions of the relayer call. If any of the set conditions are not met at execution call, the transaction will fail. The bytestring is encoded as follows\n\nCopy\n```\nconds = abi.encode(\n  deadline,    // uint48 \n  alive,       // uint48\n  salt,        // bytes32\n  nonce,       // uint32\n  relayer)     // address\n```\n\nblock.timestamp must occur before deadline and after alive\n\nnonce defines a user-specific relayer nonce that increments by one on every relayer call. The user's current on-chain nonce must match the condition or the transaction will falt. This is to prevent replay attacks. Every unique value of salt defines a unique nonce track (that starts at 0), this allows for multidimensional nonces.\n\nrelayer restricts the address of the relayer that can execute the command. Either msg.sender or tx.origin must match this address or the contract call will revert. If this value is set to address(0) the condition is unenforced.\n\n#### tip\nThe bytestring of tip can either be empty (in which case no tip is paid to the relayer) or can be set using the following fixed encoding scheme:\n\nCopy\n```\ntip = abi.encode(\n  token,     // address\n  amount,    // uint128\n  recv)      // address\n```\n\ntoken is the token the tip is being paid in. amount is the total amount of the token being paid as a tip to relayer.\n\nrecv is the recipient of the relayer tip. It can either be set to a specific address (either EOA or smart contract), or can be generically paid based on the following magic values:\n\n• address(256) - Tip is paid to the msg.sender of the contract caller\n• address(512) - Tip is paid to the tx.origin of the Ethereum transaction.\n\nTips are always paid from the surplus collateral balance of the end-user. If the end-user has insufficient surplus collateral the contract call will revert.\n\n#### signature\nThis is the EIP-712 signature of the command and conditions. It is constructed from the standard v, r, and s recovery signature as follows:\n\nCopy\n```\nsignature = abi.encode(\n  v,       // uint8\n  r,       // uint256\n  s)       // uint256\n```\n\nThe signature is constructed using the EIP-712 standard. The EIP-712 domain hash is constructed as:\n\nCopy\n```\nconst domain = {\n  name: \"CrocSwap\",\n  chainId: [chain ID],\n  verifyingContract: [CrocSwapDex contract address],\n  version: \"1.0\"\n}\n```\n\nThe typed content hash is constructed as\n\nCopy\n```\nCrocRelayerCall: [\n  { name: \"callpath\", type: \"uint8\"},\n  { name: \"cmd\", type: \"bytes\" },\n  { name: \"conds\", type: \"bytes\" },\n  { name: \"tip\", type: \"bytes\" }\n]\n```\n\n/$[PreviousRouter Calls](/developers/dex-contract-interface/router-calls)[NextQuery Contracts](/developers/query-contracts)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Query Contracts",
+        "url": "https://docs.ambient.finance/developers/query-contracts",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n\n# Query Contracts\n$Ambient protocol has additional stateless query contracts to provide easy and convenient access to contract data in a simple way. Because all methods in these contracts are view type, they can be called in either an on-chain or off-chain contract.\n\nAdditional or future versions of these contracts may be deployed over time, but existing query contracts are immutable and will always be available on-chain at current address with full backwards compatibility.\n\nThe two available query contracts are\n\n• CrocSwapQuery - Suite of methods to query liquidity positions, curve liquidity and prices, and user dex balances\n• CrocImpact - Calculates price impact of a given swap operation\n\n/$[PreviousRelayer Calls](/developers/dex-contract-interface/relayer-calls)[NextCrocQuery Contract](/developers/query-contracts/crocquery-contract)Last updated 2 years ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "CrocQuery Contract",
+        "url": "https://docs.ambient.finance/developers/query-contracts/crocquery-contract",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function queryPrice (address base, \n                     address quote, \n                     uint256 poolIdx) \n   public view returns (uint128)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function queryCurveTick (address base, \n                         address quote, \n                         uint256 poolIdx) \n   public view returns (int24)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function queryLiquidity (address base, \n                         address quote, \n                         uint256 poolIdx) \n   public view returns (uint128)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function queryAmbientTokens (address owner, \n                             address base, \n                             address quote,\n                             uint256 poolIdx)\n        public view returns (uint128 liq, \n                             uint128 baseQty, \n                             uint128 quoteQty) ",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function queryAmbientTokens (address owner, \n                             address base, \n                             address quote,\n                             uint256 poolIdx,\n                             int24 lowerTick,\n                             int24 uppeTick)\n        public view returns (uint128 liq, \n                             uint128 baseQty, \n                             uint128 quoteQty) ",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          },
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": "function queryKnockoutTokens (address owner, \n                              address base, \n                              address quote,\n                              uint256 poolIdx, \n                              uint32 pivot, \n                              bool isBid,\n                              int24 lowerTick, \n                              int24 upperTick)\n        public view returns (uint128 liq, \n                             uint128 baseQty, \n                             uint128 quoteQty, \n                             bool knockedOut) ",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. Query Contracts\n\n# CrocQuery Contract\n$The CrocQuery contract provides a set of convenient view functions for querying the state of pool parameters, liquidity curves, tick boundaries, user LP positions, and user surplus collateral positions within the core CrocSwapDex contract.\n\nThe CrocQuery contract can be found at\n\nMainnet: 0xCA00926b6190c2C59336E73F02569c356d7B6b56\n\nScroll: 0x62223e90605845Cf5CC6DAE6E0de4CDA130d6DDf\n\n### Pool Price\nThe below functions are used to query the pool's instantenous price and prick tick respectively.\n\nCopy\n```\nfunction queryPrice (address base, \n                     address quote, \n                     uint256 poolIdx) \n   public view returns (uint128)\n```\n\nThe parameter types are as follows:\n\n• base - The address of the base-side token in the pool's pair (always the smaller address)\n• quote - The address of the quote-side token in the pool's pair\n• poolIdx - The pool type index. (Defaults to 420 for standard pools)\n\nReturn value is the current price of the pool, where price is represented as a Q64.64 fixed point representation of the square-root of the current base to quote exchange rate in the pool.\n\nCopy\n```\nfunction queryCurveTick (address base, \n                         address quote, \n                         uint256 poolIdx) \n   public view returns (int24)\n```\n\nThe parameter types are as follows:\n\n• base - The address of the base-side token in the pool's pair (always the smaller address)\n• quote - The address of the quote-side token in the pool's pair\n• poolIdx - The pool type index. (Defaults to 420 for standard pools)\n\nReturn value is the current price tick of the pool, where tick is defined as the floor of the base 1.0001 logarithm of the pool price.\n\n### Pool Liquidity\nThe queryLiquidity function returns the liquidity in a pool at its current tick. This can be used to estimate a price impact for small swaps, assuming they don't cross a tick boundary.\n\nCopy\n```\nfunction queryLiquidity (address base, \n                         address quote, \n                         uint256 poolIdx) \n   public view returns (uint128)\n```\n\nThe parameter types are as follows:\n\n• base - The address of the base-side token in the pool's pair (always the smaller address)\n• quote - The address of the quote-side token in the pool's pair\n• poolIdx - The pool type index. (Defaults to 420 for standard pools)\n\nReturn value is the current liquidity in the pool, where liquidity is represented as the square-root of the full-range equivalent of the product of the base and quote virtual liquidity in the pool.\n\n### Ambient Liquidity Positions\nThe below function returns information associated with a full range ambient liquidity position\n\nCopy\n```\nfunction queryAmbientTokens (address owner, \n                             address base, \n                             address quote,\n                             uint256 poolIdx)\n        public view returns (uint128 liq, \n                             uint128 baseQty, \n                             uint128 quoteQty)\n```\n\nThe parameter types are as follows:\n\n• owner - The address of the position's owner\n• base - The address of the base-side token in the pool's pair (always the smaller address)\n• quote - The address of the quote-side token in the pool's pair\n• poolIdx - The pool type index. (Defaults to 420 for standard pools)\n\nReturn values are as follows:\n\n• liq - The full range liquidity contribution of this position as the square root of the base and quote tokens\n• baseQty - The total amount of base side tokens currently owned by this position\n• quoteQty The total amount of quote side tokens currently owned by this position\n\n### Range Liquidity Positions\nThe below function returns information associated with a concrentrated range liquidity position\n\nCopy\n```\nfunction queryAmbientTokens (address owner, \n                             address base, \n                             address quote,\n                             uint256 poolIdx,\n                             int24 lowerTick,\n                             int24 uppeTick)\n        public view returns (uint128 liq, \n                             uint128 baseQty, \n                             uint128 quoteQty)\n```\n\nThe parameter types are as follows:\n\n• owner - The address of the position's owner\n• base - The address of the base-side token in the pool's pair (always the smaller address)\n• quote - The address of the quote-side token in the pool's pair\n• poolIdx - The pool type index. (Defaults to 420 for standard pools)\n• lowerTick - The tick index of the lower boundary of the range position\n• upperTick - The tick index of the upper boundary of the range position\n\nReturn values are as follows:\n\n• liq - The in-range liquidity contribution of this position as the square root of the virtual base and quote tokens\n• baseQty - The total amount of base side tokens currently owned by this position\n• quoteQty The total amount of quote side tokens currently owned by this position\n\n### Range Liquidity Positions\nThe below function returns information associated with a knockout liquidity or limit order position\n\nCopy\n```\nfunction queryKnockoutTokens (address owner, \n                              address base, \n                              address quote,\n                              uint256 poolIdx, \n                              uint32 pivot, \n                              bool isBid,\n                              int24 lowerTick, \n                              int24 upperTick)\n        public view returns (uint128 liq, \n                             uint128 baseQty, \n                             uint128 quoteQty, \n                             bool knockedOut)\n```\n\nThe parameter types are as follows:\n\n• owner - The address of the position's owner\n• base - The address of the base-side token in the pool's pair (always the smaller address)\n• quote - The address of the quote-side token in the pool's pair\n• poolIdx - The pool type index. (Defaults to 420 for standard pools)\n• pivot - The EVM tick of when the limit order tick was created (used to distinguish knockout orders created at different times)\n• isBid - If true, indicates the this was a limit order swapping base tokens for quote tokens. Vice versa if otherwise\n• lowerTick - The tick index of the lower boundary of the range position\n• upperTick - The tick index of the upper boundary of the range position\n\nReturn values are as follows:\n\n• liq - The in-range liquidity contribution of this position as the square root of the virtual base and quote tokens\n• baseQty - The total amount of base side tokens currently owned by this position\n• quoteQty The total amount of quote side tokens currently owned by this position\n• knockedOut - If true, indicates that the order has been atomically knocked out and the position is locked and no longer active on the liquidity curve.\n\n/$[PreviousQuery Contracts](/developers/query-contracts)[NextCrocImpact Contract](/developers/query-contracts/crocimpact-contract)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "CrocImpact Contract",
+        "url": "https://docs.ambient.finance/developers/query-contracts/crocimpact-contract",
+        "level": 0,
+        "components": [
+          {
+            "type": "code_block",
+            "properties": {
+              "language": "",
+              "content": " function calcImpact (\n   address base, \n   address quote,\n   uint256 poolIdx, \n   bool isBuy, \n   bool inBaseQty, \n   uint128 qty, \n   uint16 tip,\n   uint128 limitPrice, \n   public view \n   returns (int128 baseFlow,\n            int128 quoteFlow,\n            uint128 finalPrice)",
+              "line_numbers": false,
+              "copy_button": false
+            },
+            "features": []
+          }
+        ],
+        "raw_content": "1. Developers\n2. Query Contracts\n\n# CrocImpact Contract\n$The CrocImpact contract provides a simple way to calculate the price impact, and resulting token flows associated with a hypothetical swap.\n\nThe CrocImpact is deployed at the following address:\n\nMainnet: 0x3e3EDd3eD7621891E574E5d7f47b1f30A994c0D0\n\nScroll: 0xc2c301759B5e0C385a38e678014868A33E2F3ae3\n\nNote that calling this contract does not execute a swap. It merely returns the token quantities that would be paid/received if a swap was to be executed at the current chain state. If being calculated off-chain, note that the it's possible that the state of the curve could change between the time the function is called and the time the actual swap transaction arrives on-chain.\n\nThe contract has a single public method:\n\nCopy\n```\nfunction calcImpact (\n   address base, \n   address quote,\n   uint256 poolIdx, \n   bool isBuy, \n   bool inBaseQty, \n   uint128 qty, \n   uint16 tip,\n   uint128 limitPrice, \n   public view \n   returns (int128 baseFlow,\n            int128 quoteFlow,\n            uint128 finalPrice)\n```\n\nThe parameter arguments are as follows:\n\n• base - The address of the base token or virtual token\n• quote - The address of the quote token or virtual token\n• poolIdx - The arbitrary index of the pool type the user is swapping on. The primary pool index on mainnet deployment is 420.\n• isBuy - True if the user wants to pay base token and receive quote token. False if the user wants to receive base token and pay quote token\n• inBaseQty - True if the quantity field is fixed in base token, false in quote token. (Regardless of whether they're being paid or receive)\n• qty - The quantity of the fixed side of the swap.\n• tip - If zero the user accepts the standard swap fee rate in the pool. If non-zero the user agrees  to pay up to this swap fee rate to the pool's LPs. In standard cases this should be 0.\n• limitPrice - Represents the worse possible price the user is willing to accept. If buying this represents an upper bound.\n\nThe return value is the following:\n\n• baseFlow - The base side token flows the swap would pay/receive to the caller. Negative quantity indicate a credit received by the user from the pool. Positive quantity indicates a debit paid to the pool by the user.\n• quoteFlow - The quote side token flows the swap would pay/receive to the caller. Same negative/positive convention as baseFlow return value\n• finalPrice - The final price the pool would arrive at after the swap was executed. Note this is the post-swap pool price, not the realized price the swapper pays. The latter can be calculated by dividing base and quote token flows from above.\n\nMore information on type conventions for these arguments can be found on Type Conventions page\n\n/$[PreviousCrocQuery Contract](/developers/query-contracts/crocquery-contract)[NextLogs and Queries](/developers/logs-and-queries)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Logs and Queries",
+        "url": "https://docs.ambient.finance/developers/logs-and-queries",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n\n# Logs and Queries\n$As a design principal, Ambient generally runs with minimal to no log events for normal operations.  This is to economize on the gas costs of common operations.\n\nInstead, because of its single contract design and simplified storage layout, tracing is easily done by tracing for state differences at the CrocSwapDex contract address. Ambient provides an off-chain API for history and position monitoring.\n\n/$[PreviousCrocImpact Contract](/developers/query-contracts/crocimpact-contract)[NextLibraries and APIs](/developers/libraries-and-apis)Last updated 10 months ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Libraries and APIs",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n\n# Libraries and APIs\n$Ambient has developed a suite of develop tooling around the CrocSwap protocol. Available resources include:\n\n#### SDK\nSDK libraries for interacting with the on-chain contracts can be found at Github here:\nhttps://github.com/CrocSwap/sdk\n\n#### Indexer API\nA backend API\n\n/$[PreviousLogs and Queries](/developers/logs-and-queries)[NextSDK](/developers/libraries-and-apis/sdk)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "SDK",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis/sdk",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n2. Libraries and APIs\n\n# SDK\n$Typescript SDK library for interacting with the on-chain contracts is available in the NPM package @crocswap/sdk and can be found on Github\n\nCurrently the SDK is only available in Typescript/Javascript.\n\n/$[PreviousLibraries and APIs](/developers/libraries-and-apis)[NextIndexer API](/developers/libraries-and-apis/indexer-api)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Indexer API",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis/indexer-api",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n2. Libraries and APIs\n\n# Indexer API\n$A convenient API for retrieving open positions, transaction history, price history, pool statistics, and other on-chain information in convenient form is both available for easy and convenient self-hosting, as well as being centrally hosted by the Ambient project.\n\nMore information about the available endpoints can be found in the graphcache-go project repo here:\n\nhttps://github.com/CrocSwap/graphcache-go\n\nA centrally hosted version of the API is available from:\n\nMainnet: https://ambindexer.net/gcgo/\n\nScroll: https://ambindexer.net/scroll-gcgo\n\nRunning the indexer is light weight and can be done on most desktop machines. More instructions for running the indexer locally are in the linked Github repo.\n\n/$[PreviousSDK](/developers/libraries-and-apis/sdk)[NextSubgraph](/developers/libraries-and-apis/subgraph)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      },
+      {
+        "title": "Subgraph",
+        "url": "https://docs.ambient.finance/developers/libraries-and-apis/subgraph",
+        "level": 0,
+        "components": [],
+        "raw_content": "1. Developers\n2. Libraries and APIs\n\n# Subgraph\n$A subgraph covering a comprehensive suite of dex activity exists at \n\nhttps://thegraph.com/hosted-service/subgraph/crocswap/croc-mainnet \n\nThe repository for the Ambient subgraph code is available at\n\nhttps://github.com/CrocSwap/croc-subgraph\n\nIn many cases users may want to consider using the Indexer API as it has the same data but in a more normalized format.\n\n/$[PreviousIndexer API](/developers/libraries-and-apis/indexer-api)Last updated 1 year ago",
+        "markdown_content": null,
+        "interactive_elements": [],
+        "extraction_method": "playwright",
+        "source_format": "html_rendered",
+        "completeness_score": 1.0
+      }
+    ]
+  },
+  "failed_pages": [
+    {
+      "url": "https://docs.ambient.finance/",
+      "error": "Duplicate content"
+    }
+  ]
+}
